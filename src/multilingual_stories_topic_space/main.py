@@ -1,6 +1,5 @@
 import re
 from collections import Counter
-from itertools import combinations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -15,7 +14,7 @@ from src.model.model import (
     DeBerta,
     Qwen,
     XLM_RoBerta,
-    evaluate_cross_lingual_similarity,
+    compute_pairwise_language_similarities,
     visualize_multilingual_models_single_plot,
 )
 
@@ -27,11 +26,9 @@ def calculate_topic_jsd(lda_model, topic_id_1, topic_id_2, num_words=None):
     if num_words is None:
         num_words = len(lda_model.id2word)
 
-    # Get word distributions across the vocabulary for both topics
     term_dist_1 = lda_model.get_topic_terms(topic_id_1, topn=num_words)
     term_dist_2 = lda_model.get_topic_terms(topic_id_2, topn=num_words)
 
-    # Reconstruct dense probability vectors mapping word_id -> probability
     p = np.zeros(len(lda_model.id2word))
     q = np.zeros(len(lda_model.id2word))
 
@@ -40,7 +37,6 @@ def calculate_topic_jsd(lda_model, topic_id_1, topic_id_2, num_words=None):
     for word_id, prob in term_dist_2:
         q[word_id] = prob
 
-    # scipy returns the square root (JS Distance). Square it to get pure Divergence bounded [0, 1]
     js_distance = jensenshannon(p, q, base=2)
     js_divergence = js_distance ** 2
 
@@ -51,23 +47,19 @@ def evaluate_embedding_space_cca(embeddings_model1, embeddings_model2, n_compone
     Performs CCA between two different LLM embedding configurations
     for the exact same dataset array.
     """
-    # Initialize CCA configuration
     cca = CCA(n_components=n_components)
 
-    # Fit and transform both embedding spaces into maximized canonical space
     X_c, Y_c = cca.fit_transform(embeddings_model1, embeddings_model2)
 
-    # Track the canonical correlations across components
     correlations = []
     for i in range(n_components):
         corr_matrix = np.corrcoef(X_c[:, i], Y_c[:, i])
-        # Extract the off-diagonal correlation value
         correlations.append(corr_matrix[0, 1])
 
     return correlations
 
+
 def parse_silhouette_scores(log_file_path):
-    # Regex pattern to match lines like: [Acholi] DeBERTa Silhouette Score: 0.1994
     pattern = re.compile(r"\[(.*?)\]\s+(.*?)\s+Silhouette\s+Score:\s+([\d\.]+)")
     data = []
 
@@ -88,14 +80,11 @@ def parse_silhouette_scores(log_file_path):
 
     df = pd.DataFrame(data)
 
-    # Pivot the table so models are columns and languages are rows
     pivot_df = df.pivot(index="Language", columns="Model", values="Silhouette Score").reset_index()
 
-    # Print Markdown table to console
     print("\n### Silhouette Scores Table\n")
-    print(pivot_df.to_markdown(index=False))
+    print(pivot_df.to_latex(index=False))
 
-    # Export to CSV
     output_csv = "silhouette_scores_table.csv"
     pivot_df.to_csv(output_csv, index=False)
     print(f"\nSaved table to {output_csv}")
@@ -110,8 +99,7 @@ def setup(data_amount: str = "some"):
     else:
         raise Exception("Either: 'some' or 'all'")
 
-
-def main(just_graph:bool=False, lda:bool=False, parse_out:bool=False, full_pass:bool=False):
+def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
     print("Initializing models...")
     deberta = DeBerta()
     qwen = Qwen()
@@ -120,7 +108,7 @@ def main(just_graph:bool=False, lda:bool=False, parse_out:bool=False, full_pass:
     models = {
         "DeBERTa": deberta,
         "Qwen": qwen,
-        "XLM-RoBERTa": roberta
+        "XLM-RoBERTa": roberta,
     }
 
     print("Fetching data...")
@@ -137,11 +125,8 @@ def main(just_graph:bool=False, lda:bool=False, parse_out:bool=False, full_pass:
             print(f"\n--- LDA Topics & Categorization for {lang} ---")
             try:
                 lda_instance = LDA(docs=texts, num_topics=5)
-
-                # Print topics cleanly
                 topics = lda_instance.lda_model.print_topics(-1)
 
-                # Run classification for each model using the correct instance, texts, and corpus
                 print(f"  Running DeBERTa classification for {lang}...")
                 deberta_assignments = deberta.lda_category(data=texts, lda_model=lda_instance.lda_model, corpus=lda_instance.corpus)
                 deberta_assignment.extend(deberta_assignments)
@@ -156,17 +141,17 @@ def main(just_graph:bool=False, lda:bool=False, parse_out:bool=False, full_pass:
 
             except Exception as e:
                 print(f"  Could not train/categorize LDA for {lang}: {e}")
+
         topic_counts_deberta = Counter(deberta_assignment)
         topic_counts_roberta = Counter(roberta_assignment)
         topic_counts_qwen = Counter(qwen_assignment)
 
-        # Sort them by topic ID for plotting
         fig, axes = plt.subplots(1, 3, figsize=(15, 5), sharey=True)
 
         counts_dict = {
             "DeBERTa": topic_counts_deberta,
             "XLM-RoBERTa": topic_counts_roberta,
-            "Qwen": topic_counts_qwen
+            "Qwen": topic_counts_qwen,
         }
 
         for ax, (model_name, t_counts) in zip(axes, counts_dict.items()):
@@ -198,8 +183,8 @@ def main(just_graph:bool=False, lda:bool=False, parse_out:bool=False, full_pass:
             print(f"[{lang}] DeBERTa vs Qwen CCA Correlations: {cca_corrs_dq}")
             print(f"[{lang}] DeBERTa vs XLM-RoBERTa CCA Correlations: {cca_corrs_dr}")
 
-    if just_graph:
-        print("Running individual model visualizations...")
+    if full_pass:
+        print("Running individual model silhouette evaluations...")
         for lang, texts in data_dict.items():
             if not texts:
                 continue
@@ -207,31 +192,33 @@ def main(just_graph:bool=False, lda:bool=False, parse_out:bool=False, full_pass:
             qwen.visualize_embeddings(texts, lang, f"qwen_{lang.lower()}_space")
             roberta.visualize_embeddings(texts, lang, f"xlmr_{lang.lower()}_space")
 
-        print("\nEvaluating Cross-Lingual Similarities for All Language Pairs...")
-        langs = list(data_dict.keys())
+        print("\nGenerating combined model comparative UMAP scatterplots...")
+        visualize_multilingual_models_single_plot(data_dict, models)
 
+        print("\nEvaluating Cross-Lingual Cosine Similarities Across Models...")
+        all_sim_dfs = []
         for model_name, model_instance in models.items():
-            print(f"\n--- Model: {model_name} ---")
-
-            # Cache model embeddings per language to avoid redundant computations
             lang_embeddings = {}
             for lang, texts in data_dict.items():
                 if not texts:
                     continue
-                # Optional: slice texts[:100] if memory/time is constrained for large models like Qwen
                 lang_embeddings[lang] = model_instance.get_embeddings(texts)
 
-            valid_langs = list(lang_embeddings.keys())
+            sim_df = compute_pairwise_language_similarities(lang_embeddings)
+            if not sim_df.empty:
+                sim_df.insert(0, "model", model_name)
+                all_sim_dfs.append(sim_df)
+                print(f"\n--- Cosine Similarity ({model_name}) ---")
+                for _, row in sim_df.iterrows():
+                    print(
+                        f"  {row['lang1']} vs {row['lang2']} | "
+                        f"Mean Sim: {row['mean_cosine_similarity']:.4f} | "
+                        f"Centroid Sim: {row['centroid_cosine_similarity']:.4f}"
+                    )
 
-            for lang1, lang2 in combinations(valid_langs, 2):
-                similarity_matrix = evaluate_cross_lingual_similarity(
-                    lang_embeddings[lang1],
-                    lang_embeddings[lang2]
-                )
-                print(f"  {lang1} vs {lang2} | Similarity Matrix Shape: {similarity_matrix.shape} | Mean Cosine Similarity: {np.mean(similarity_matrix):.4f}")
-
-        print("\nGenerating combined model comparative scatterplots...")
-    elif full_pass:
-        visualize_multilingual_models_single_plot(data_dict, models)
+        if all_sim_dfs:
+            combined_sim_df = pd.concat(all_sim_dfs, ignore_index=True)
+            combined_sim_df.to_csv("cross_lingual_cosine_similarity.csv", index=False)
+            print("\nSaved cosine similarities to cross_lingual_cosine_similarity.csv")
 
     print("Done!")

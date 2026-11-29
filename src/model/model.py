@@ -1,5 +1,8 @@
+from itertools import combinations
+
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import torch
 import umap
 from sklearn.cluster import KMeans
@@ -18,12 +21,42 @@ def evaluate_cross_lingual_similarity(embeddings_lang1, embeddings_lang2):
     Computes the cosine similarity matrix between two language embedding spaces.
     Safely handles both 2D arrays (document collections) and 1D arrays (centroids or single vectors).
     """
-    # Ensure inputs are 2D arrays (n_samples, n_features)
     X = np.atleast_2d(embeddings_lang1)
     Y = np.atleast_2d(embeddings_lang2)
 
     similarity_matrix = cosine_similarity(X, Y)
     return similarity_matrix
+
+
+def compute_pairwise_language_similarities(lang_embeddings: dict[str, np.ndarray]) -> pd.DataFrame:
+    """
+    Computes both full-matrix mean cosine similarity and centroid cosine similarity
+    for every pair of languages in `lang_embeddings`.
+    """
+    rows = []
+    valid_langs = [lang for lang, emb in lang_embeddings.items() if emb is not None and len(emb) > 0]
+
+    for lang1, lang2 in combinations(valid_langs, 2):
+        emb1 = np.atleast_2d(lang_embeddings[lang1])
+        emb2 = np.atleast_2d(lang_embeddings[lang2])
+
+        sim_matrix = cosine_similarity(emb1, emb2)
+        mean_sim = float(np.mean(sim_matrix))
+
+        centroid1 = np.mean(emb1, axis=0, keepdims=True)
+        centroid2 = np.mean(emb2, axis=0, keepdims=True)
+        centroid_sim = float(cosine_similarity(centroid1, centroid2)[0, 0])
+
+        rows.append({
+            "lang1": lang1,
+            "lang2": lang2,
+            "n_lang1": len(emb1),
+            "n_lang2": len(emb2),
+            "mean_cosine_similarity": mean_sim,
+            "centroid_cosine_similarity": centroid_sim,
+        })
+
+    return pd.DataFrame(rows)
 
 
 class DeBerta:
@@ -65,7 +98,6 @@ class DeBerta:
     def lda_category(self, data, lda_model, corpus):
         embeddings = self.get_embeddings(data)
 
-        # Map documents to their dominant LDA topic
         topic_docs = {}
         for idx, doc_bow in enumerate(corpus):
             topics = lda_model.get_document_topics(doc_bow)
@@ -76,13 +108,11 @@ class DeBerta:
                 topic_docs[dominant_topic] = []
             topic_docs[dominant_topic].append(embeddings[idx])
 
-        # Compute centroids for each topic
         topic_centroids = {
             topic: np.mean(vecs, axis=0)
             for topic, vecs in topic_docs.items() if vecs
         }
 
-        # Assign stories to the nearest topic centroid
         assignments = []
         for emb in embeddings:
             best_topic = -1
@@ -95,6 +125,7 @@ class DeBerta:
             assignments.append(best_topic)
 
         return assignments
+
 
 class Qwen:
     def __init__(self):
@@ -136,7 +167,6 @@ class Qwen:
     def lda_category(self, data, lda_model, corpus):
         embeddings = self.get_embeddings(data)
 
-        # Map documents to their dominant LDA topic
         topic_docs = {}
         for idx, doc_bow in enumerate(corpus):
             topics = lda_model.get_document_topics(doc_bow)
@@ -147,13 +177,11 @@ class Qwen:
                 topic_docs[dominant_topic] = []
             topic_docs[dominant_topic].append(embeddings[idx])
 
-        # Compute centroids for each topic
         topic_centroids = {
             topic: np.mean(vecs, axis=0)
             for topic, vecs in topic_docs.items() if vecs
         }
 
-        # Assign stories to the nearest topic centroid
         assignments = []
         for emb in embeddings:
             best_topic = -1
@@ -166,6 +194,7 @@ class Qwen:
             assignments.append(best_topic)
 
         return assignments
+
 
 class XLM_RoBerta:
     def __init__(self) -> None:
@@ -210,7 +239,6 @@ class XLM_RoBerta:
     def lda_category(self, data, lda_model, corpus):
         embeddings = self.get_embeddings(data)
 
-        # Map documents to their dominant LDA topic
         topic_docs = {}
         for idx, doc_bow in enumerate(corpus):
             topics = lda_model.get_document_topics(doc_bow)
@@ -221,13 +249,11 @@ class XLM_RoBerta:
                 topic_docs[dominant_topic] = []
             topic_docs[dominant_topic].append(embeddings[idx])
 
-        # Compute centroids for each topic
         topic_centroids = {
             topic: np.mean(vecs, axis=0)
             for topic, vecs in topic_docs.items() if vecs
         }
 
-        # Assign stories to the nearest topic centroid
         assignments = []
         for emb in embeddings:
             best_topic = -1
@@ -240,6 +266,7 @@ class XLM_RoBerta:
             assignments.append(best_topic)
 
         return assignments
+
 
 def visualize_multilingual_models_single_plot(
     langs_data: dict,
@@ -274,7 +301,6 @@ def visualize_multilingual_models_single_plot(
         scaler = StandardScaler()
         X_scaled = scaler.fit_transform(model_matrix)
 
-        # Replaced PCA with UMAP for non-linear embedding separation
         reducer = umap.UMAP(n_neighbors=15, min_dist=0.1, metric='cosine', random_state=42)
         X_reduced = reducer.fit_transform(X_scaled)
 
@@ -302,7 +328,6 @@ def visualize_multilingual_models_single_plot(
 
     handles, labels = axes[0].get_legend_handles_labels()
 
-    # Create a single figure-level legend placed at the top or bottom
     fig.legend(
         handles,
         labels,
@@ -311,11 +336,9 @@ def visualize_multilingual_models_single_plot(
         bbox_to_anchor=(0.5, -0.02)
     )
 
-    # Adjust the bottom margin of the figure to make room for the legend
     fig.subplots_adjust(bottom=0.2)
     plt.suptitle("Cross-Lingual Embedding Space Comparison Across Models (UMAP)", fontsize=14)
 
-    # Adjust layout to provide padding for the external legends
     plt.subplots_adjust(right=0.82, wspace=0.3)
     plt.savefig(f"./{output_name}.png", dpi=300, bbox_inches="tight")
     plt.close()

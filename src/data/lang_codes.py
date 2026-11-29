@@ -57,3 +57,8 @@ RIDDLE_LANG_CODE = {
     "Ukrainian": "ukr",
     "Cantonese": "yue",
 }
+
+# Maps ISO code -> language name (preferring first occurrence on collisions like 'lug'/'orm')
+RIDDLE_CODE_TO_LANG = {}
+for lang_name, iso_code in RIDDLE_LANG_CODE.items():
+    RIDDLE_CODE_TO_LANG.setdefault(iso_code.lower(), lang_name)
