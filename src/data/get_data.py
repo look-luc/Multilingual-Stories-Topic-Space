@@ -54,9 +54,9 @@ def get_all_data():
         "Tamazight-NLP/1002-Amazigh-Proverbs",
         split="train",
         streaming=True,
-    )
+    ).rename_column("amazight", "text")
     data_dict["Amazight"] = [
-        ex["amazight"] for ex in amazight if isinstance(ex, dict) and ex.get("amazight")
+        ex["text"] for ex in amazight if isinstance(ex, dict) and ex.get("text")
     ]
 
     ds_yor = load_dataset(
@@ -80,13 +80,13 @@ def get_all_data():
         "UUAMNI/ilubench",
         "probes",
         streaming=True,
-    )
+    ).rename_column("proverb_ig", "text")
     igbo_proverbs = []
     for _, ds_split in ds_ilubench.items():
         igbo_proverbs.extend(
-            ex["proverb_ig"]
+            ex["text"]
             for ex in ds_split
-            if isinstance(ex, dict) and ex.get("proverb_ig")
+            if isinstance(ex, dict) and ex.get("text")
         )
     data_dict["Igbo"] = igbo_proverbs
 
@@ -94,9 +94,9 @@ def get_all_data():
         "mamakobe/luhya-multilingual-dataset",
         split="train",
         streaming=True,
-    )
+    ).rename_column("luhya_text", "text")
     data_dict["Luyia"] = [
-        ex["luhya_text"] for ex in ds_luyia if isinstance(ex, dict) and ex.get("luhya_text")
+        ex["text"] for ex in ds_luyia if isinstance(ex, dict) and ex.get("text")
     ]
 
     ds_rukiga = load_dataset(
