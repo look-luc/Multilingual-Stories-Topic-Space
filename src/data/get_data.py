@@ -54,7 +54,7 @@ def get_all_data():
         "Tamazight-NLP/1002-Amazigh-Proverbs",
         split="train",
         streaming=True,
-    ).rename_column("amazight", "text")
+    ).rename_column("amazigh", "text")
     data_dict["Amazight"] = [
         ex["text"] for ex in amazight if isinstance(ex, dict) and ex.get("text")
     ]

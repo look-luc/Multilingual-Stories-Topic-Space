@@ -229,7 +229,7 @@ Language Models}
     Waxal \citep{waxal2026} consists of transcribed African ASR speech, whereas Deepon
     Halder \citep{multilingual_tinystories_2026} and Dxniz \citep{dxniz2026tinystoriesmultilingual}
     are LLM-generated synthetic children's fiction. So these two mismatch could
-    cause some under 
+    cause some under
 
     \section{Results}
     \label{sec:results}
@@ -267,53 +267,63 @@ Language Models}
     the projected linear combination of the first language and the projected linear
     combination of the second language. The later might not be feasible. It would
     need to be evaluated further to double check if this correlation is actually 1.0.
-    Regardless, we can see that the stories are very close to a single topic entirely.
+    Having this score for about $36\%$ of the comparisons, which could mean collinearity
+    on the comparisons. There could be overfitting from high dimensionality. This
+    score could even be an exact linear overlap between the comparison of two models,
+    this could be done without having a meaningful real-world relationship. Regardless,
+    we can see that the stories are very close to a single topic entirely.
 
     \section{Conclusion}
     In this work, we saw that pre-trained language models represent cross-lingual
-    topic spaces stories. If we look back to the hypothesis, the embedding
-    similarity shows partial support for language-family and geographic
-    clustering. However, the low silhouette scores across all three models shows
-    that the clusters are weakly separated. This substantial overlap near decision
-    boundaries rather than forming distinct clusters. Although, sharing encoder architectures,
-    DeBERTa and XLM-RoBERTa produce different embedding spaces from compared to
-    the Qwen2.5 model.
+    topic spaces stories. If we look back to the hypothesis, the embedding similarity
+    shows partial support for language-family and geographic clustering. However,
+    the low silhouette scores across all three models shows that the clusters are
+    weakly separated. This substantial overlap near decision boundaries rather
+    than forming distinct clusters. Although, sharing encoder architectures, DeBERTa
+    and XLM-RoBERTa produce different embedding spaces from compared to the Qwen2.5
+    model.
 
-    When looking at the topic alignment against the LDA baseline, the models
-    remarkably categorize the stories into one specific topic. The JSD score of $0
-    .3759$ between the top two topics can indicating this moderate thematic overlap
-    alongside distinct cultural or lexical variations. We can conclude that the
-    pre-trained models can capture the broad regional area of a set of languages,
-    but when it comes to categorizing the stories, there is a weak clustering
-    separation and a divergance in the latent spaces. This suggests that they are
-    relying on the raw embeddings/zero-instruction outputs that introduces risks of
-    flattening the cultural nuances of these low/medium resourced language storytelling.
-    Some future work could be explore targeted instruction tuning and culturally
-    grounded pre-training for non-western languages, this would aim to improve cross-lingual
-    topic representation and reduce any biases in the downstream summarization and
-    translation.
+    When looking at the topic alignment against the LDA baseline, the models remarkably
+    categorize the stories into one specific topic. The JSD score of $0.3759$
+    between the top two topics can indicating this moderate thematic overlap
+    alongside distinct cultural or lexical variations. We can conclude that the pre-trained
+    models can capture the broad regional area of a set of languages, but when
+    it comes to categorizing the stories, there is a weak clustering separation and
+    a divergance in the latent spaces. This suggests that they are relying on
+    the raw embeddings/zero-instruction outputs that introduces risks of
+    flattening the cultural nuances of these low/medium resourced language
+    storytelling. Some future work could be explore targeted instruction tuning and
+    culturally grounded pre-training for non-western languages, this would aim
+    to improve cross-lingual topic representation and reduce any biases in the
+    downstream summarization and translation.
 
     \subsection{Limitations}
-    There are a few limitations that need to be into consideration. Whitespace
-    tokenization from the LDA model does not perform morphological stemming or
-    script-specific segmentation. The JSD score was evaluated between Topic 0 and
-    Topic 1 on a single language distribution rather than averaged across all $10$
-    topic pairs and all 24 languages. The last limitations that has came up is
-    mixing spoken ASR transcripts with synthetic children's stories conflates
-    genre/domain effects with language family effects. This mixing would come up in
-    the under-representation of actual story telling, especially with the
-    synthetic. This mixing would not be a good representation of the different span
-    of types of storytelling.
+    There are a few limitations that need to be into consideration. Whitespace tokenization
+    from the LDA model does not perform morphological stemming or script-specific
+    segmentation. The JSD score was evaluated between Topic 0 and Topic 1 on a
+    single language distribution rather than averaged across all $10$ topic
+    pairs and all 24 languages. The last limitations that has came up is mixing spoken
+    ASR transcripts with synthetic children's stories conflates genre/domain effects
+    with language family effects. This mixing would come up in the under-representation
+    of actual story telling, especially with the synthetic. This mixing would
+    not be a good representation of the different span of types of storytelling.
+
+    Looking at the CCA scores, as stated in \autoref{sec:results}, we do see a
+    good amount of languages producing exactly $1.000000$ which could not
+    produce a representation of the linear alignment and correlation between our
+    topics.
 
     \subsection{Future work}
-    Some future work that would be interesting to conduct is to test some instruction
-    prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather than relying on extracting
-    the raw embeddings/zero-instruction outputs. Another work that could be done
-    is comparing a language specific LDA against a shared multilingual topic
-    baseline model to see whether a topic collapse, e.g. concentration in Topic
-    1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
-    assignment, or truely model bias. A final future work would be evaluating
-    downstream impact on low-resource translation and/or summarization.
+    Some future work that would be interesting to conduct is to test some
+    instruction prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather
+    than relying on extracting the raw embeddings/zero-instruction outputs. Another
+    work that could be done is comparing a language specific LDA against a shared
+    multilingual topic baseline model to see whether a topic collapse, e.g. concentration
+    in Topic 1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
+    assignment, or truely model bias. A final future work would be evaluating downstream
+    impact on low-resource translation and/or summarization. Continuing with
+    this study, looking at how to improve the metrics would provide a better picture
+    if the models show bias for low-/med-resourced languages.
 
     \bibliography{custom}
 
