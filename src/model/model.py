@@ -241,92 +241,144 @@ def visualize_multilingual_models_single_plot(
     output_name: str = "multilingual_models_embedding_space",
     precomputed_embeddings: dict[str, dict[str, np.ndarray]] | None = None,
     pca_dims: int = 50,
+    max_points_per_lang: int = 250,
+    show_centroids: bool = True,
+    annotate_centroids: bool = False,
+    seed: int = 42,
 ):
     """
-    Visualizes multilingual embeddings for each model in separate subplots
-    using UMAP for dimensionality reduction and externalizing the legend.
+    Visualizes multilingual embeddings across models using balanced per-language
+    sampling, distinct color/marker combinations, and language centroids.
     """
-    fig, axes = plt.subplots(1, len(models_dict), figsize=(7 * len(models_dict), 6), squeeze=False)
+    rng = np.random.default_rng(seed)
+    fig, axes = plt.subplots(1, len(models_dict), figsize=(8 * len(models_dict), 6.5), squeeze=False)
     axes = axes.flatten()
 
+    base_colors = np.vstack([
+        plt.cm.tab20.colors,
+        plt.cm.tab20b.colors,
+        plt.cm.tab20c.colors,
+    ])
     markers = ["o", "s", "^", "D", "v", "<", ">", "p", "*", "h", "X", "P"]
 
     for model_idx, (model_name, model_instance) in enumerate(models_dict.items()):
         ax = axes[model_idx]
-        print(f"Preparing UMAP projection for {model_name}...", flush=True)
+        print(f"Preparing balanced UMAP projection for {model_name}...", flush=True)
 
-        model_embeddings = []
+        sampled_embeddings = []
         lang_tracking = []
+
         for lang_name, texts in langs_data.items():
             if not texts:
                 continue
-            if precomputed_embeddings and model_name in precomputed_embeddings and lang_name in precomputed_embeddings[model_name]:
+            if (
+                precomputed_embeddings
+                and model_name in precomputed_embeddings
+                and lang_name in precomputed_embeddings[model_name]
+            ):
                 emb = precomputed_embeddings[model_name][lang_name]
             else:
                 emb = model_instance.get_embeddings(texts)
-            if len(emb) == 0:
-                continue
-            model_embeddings.append(emb)
-            lang_tracking.append((lang_name, len(emb)))
 
-        if not model_embeddings:
+            if emb is None or len(emb) == 0:
+                continue
+
+            if len(emb) > max_points_per_lang:
+                chosen_idx = rng.choice(len(emb), size=max_points_per_lang, replace=False)
+                emb_sampled = emb[chosen_idx]
+            else:
+                emb_sampled = emb
+
+            sampled_embeddings.append(emb_sampled)
+            lang_tracking.append((lang_name, len(emb_sampled), len(emb)))
+
+        if not sampled_embeddings:
             continue
 
-        model_matrix = np.concatenate(model_embeddings, axis=0)
+        model_matrix = np.concatenate(sampled_embeddings, axis=0)
         scaler = StandardScaler()
         X_scaled = scaler.fit_transform(model_matrix)
 
         max_pca = min(pca_dims, X_scaled.shape[0], X_scaled.shape[1])
         if max_pca >= 2:
-            X_for_umap = PCA(n_components=max_pca, random_state=42).fit_transform(X_scaled)
+            X_for_umap = PCA(n_components=max_pca, random_state=seed).fit_transform(X_scaled)
         else:
             X_for_umap = X_scaled
 
         n_neighbors = min(15, max(2, len(X_for_umap) - 1))
         reducer = umap.UMAP(
             n_neighbors=n_neighbors,
-            min_dist=0.1,
+            min_dist=0.15,
             metric="cosine",
-            random_state=42,
+            random_state=seed,
             init="random",
         )
         X_reduced = reducer.fit_transform(X_for_umap)
 
         start_idx = 0
-        for lang_idx, (lang_name, count) in enumerate(lang_tracking):
+        for lang_idx, (lang_name, count, total_count) in enumerate(lang_tracking):
             end_idx = start_idx + count
             lang_coords = X_reduced[start_idx:end_idx]
             start_idx = end_idx
 
+            color = base_colors[lang_idx % len(base_colors)]
             marker = markers[lang_idx % len(markers)]
+            is_low_count = total_count < max_points_per_lang
+
             ax.scatter(
                 lang_coords[:, 0],
                 lang_coords[:, 1],
-                alpha=0.6,
-                s=15,
+                color=color,
+                alpha=0.55 if is_low_count else 0.25,
+                s=22 if is_low_count else 12,
                 marker=marker,
-                label=lang_name,
+                zorder=3 if is_low_count else 2,
+                label=f"{lang_name} (n={total_count})",
             )
 
-        ax.set_title(f"{model_name}", fontsize=12)
+            if show_centroids and len(lang_coords) > 0:
+                cx, cy = np.mean(lang_coords, axis=0)
+                ax.scatter(
+                    [cx],
+                    [cy],
+                    color=color,
+                    edgecolor="black",
+                    linewidth=0.8,
+                    s=75,
+                    marker=marker,
+                    zorder=5,
+                )
+                if annotate_centroids:
+                    ax.text(
+                        cx,
+                        cy,
+                        lang_name,
+                        fontsize=7,
+                        fontweight="bold",
+                        color="black",
+                        zorder=6,
+                    )
+
+        ax.set_title(f"{model_name} (cap={max_points_per_lang}/lang)", fontsize=12)
         ax.set_xlabel("UMAP Dimension 1")
         ax.set_ylabel("UMAP Dimension 2")
-        ax.grid(True, linestyle="--", alpha=0.5)
+        ax.grid(True, linestyle="--", alpha=0.4)
 
     handles, labels = axes[0].get_legend_handles_labels()
+    ncols = 5 if len(labels) > 25 else 3
 
     fig.legend(
         handles,
         labels,
         loc="upper center",
-        ncol=3,
+        ncol=ncols,
+        fontsize=8,
+        markerscale=1.3,
         bbox_to_anchor=(0.5, -0.02),
     )
 
-    fig.subplots_adjust(bottom=0.2)
     plt.suptitle("Cross-Lingual Embedding Space Comparison Across Models (UMAP)", fontsize=14)
-
-    plt.subplots_adjust(right=0.82, wspace=0.3)
+    fig.subplots_adjust(bottom=0.25, wspace=0.25)
     plt.savefig(f"./{output_name}.png", dpi=300, bbox_inches="tight")
     plt.close()
     print(f"Saved combined multilingual UMAP scatterplot to {output_name}.png", flush=True)
