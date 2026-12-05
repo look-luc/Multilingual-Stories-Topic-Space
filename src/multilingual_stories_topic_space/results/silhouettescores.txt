@@ -1,0 +1,165 @@
+[Acholi] DeBERTa Silhouette Score: 0.2008
+[Acholi] Qwen Silhouette Score: 0.0991
+[Acholi] XLM-RoBERTa Silhouette Score: 0.0438
+[Luganda] DeBERTa Silhouette Score: 0.1920
+[Luganda] Qwen Silhouette Score: 0.0716
+[Luganda] XLM-RoBERTa Silhouette Score: 0.0861
+[Masaaba] DeBERTa Silhouette Score: 0.1797
+[Masaaba] Qwen Silhouette Score: 0.0825
+[Masaaba] XLM-RoBERTa Silhouette Score: 0.0814
+[Nyankole] DeBERTa Silhouette Score: 0.1927
+[Nyankole] Qwen Silhouette Score: 0.1209
+[Nyankole] XLM-RoBERTa Silhouette Score: 0.0865
+[Soga] DeBERTa Silhouette Score: 0.1911
+[Soga] Qwen Silhouette Score: 0.1169
+[Soga] XLM-RoBERTa Silhouette Score: 0.0946
+[Akan] DeBERTa Silhouette Score: 0.1893
+[Akan] Qwen Silhouette Score: 0.1300
+[Akan] XLM-RoBERTa Silhouette Score: 0.0651
+[Ewe] DeBERTa Silhouette Score: 0.1797
+[Ewe] Qwen Silhouette Score: 0.0632
+[Ewe] XLM-RoBERTa Silhouette Score: 0.0519
+[Dagbani] DeBERTa Silhouette Score: 0.2280
+[Dagbani] Qwen Silhouette Score: 0.0728
+[Dagbani] XLM-RoBERTa Silhouette Score: 0.0509
+[Dagaare] DeBERTa Silhouette Score: 0.2157
+[Dagaare] Qwen Silhouette Score: 0.1205
+[Dagaare] XLM-RoBERTa Silhouette Score: 0.1104
+[Ikposo] DeBERTa Silhouette Score: 0.2186
+[Ikposo] Qwen Silhouette Score: 0.1859
+[Ikposo] XLM-RoBERTa Silhouette Score: 0.2134
+[Fula] DeBERTa Silhouette Score: 0.2003
+[Fula] Qwen Silhouette Score: 0.1160
+[Fula] XLM-RoBERTa Silhouette Score: 0.0810
+[Lingala] DeBERTa Silhouette Score: 0.1874
+[Lingala] Qwen Silhouette Score: 0.1159
+[Lingala] XLM-RoBERTa Silhouette Score: 0.0942
+[Shona] DeBERTa Silhouette Score: 0.1972
+[Shona] Qwen Silhouette Score: 0.0973
+[Shona] XLM-RoBERTa Silhouette Score: 0.0570
+[Malagasy] DeBERTa Silhouette Score: 0.1757
+[Malagasy] Qwen Silhouette Score: 0.0907
+[Malagasy] XLM-RoBERTa Silhouette Score: 0.1268
+[Amharic] DeBERTa Silhouette Score: 0.1550
+[Amharic] Qwen Silhouette Score: 0.0413
+[Amharic] XLM-RoBERTa Silhouette Score: 0.0858
+[Oromo] DeBERTa Silhouette Score: 0.2316
+[Oromo] Qwen Silhouette Score: 0.0751
+[Oromo] XLM-RoBERTa Silhouette Score: 0.0941
+[Sidama] DeBERTa Silhouette Score: 0.3443
+[Sidama] Qwen Silhouette Score: 0.1244
+[Sidama] XLM-RoBERTa Silhouette Score: 0.0590
+[Tigrinya] DeBERTa Silhouette Score: 0.2119
+[Tigrinya] Qwen Silhouette Score: 0.0523
+[Tigrinya] XLM-RoBERTa Silhouette Score: 0.0941
+[Wolaytta] DeBERTa Silhouette Score: 0.2010
+[Wolaytta] Qwen Silhouette Score: 0.1341
+[Wolaytta] XLM-RoBERTa Silhouette Score: 0.0474
+[Amazight] DeBERTa Silhouette Score: 0.1647
+[Amazight] Qwen Silhouette Score: 0.0437
+[Amazight] XLM-RoBERTa Silhouette Score: 0.4937
+[Yoruba proverb] DeBERTa Silhouette Score: 0.1991
+[Yoruba proverb] Qwen Silhouette Score: 0.0859
+[Yoruba proverb] XLM-RoBERTa Silhouette Score: 0.0947
+[Igbo] DeBERTa Silhouette Score: 0.1771
+[Igbo] Qwen Silhouette Score: 0.1615
+[Igbo] XLM-RoBERTa Silhouette Score: 0.1345
+[Luyia] DeBERTa Silhouette Score: 0.1686
+[Luyia] Qwen Silhouette Score: 0.3651
+[Luyia] XLM-RoBERTa Silhouette Score: 0.1772
+[Rukiga] DeBERTa Silhouette Score: 0.1138
+[Rukiga] Qwen Silhouette Score: 0.1227
+[Rukiga] XLM-RoBERTa Silhouette Score: 0.0834
+[Egyptian Arabic] DeBERTa Silhouette Score: 0.1397
+[Egyptian Arabic] Qwen Silhouette Score: 0.0946
+[Egyptian Arabic] XLM-RoBERTa Silhouette Score: 0.0950
+[Levantine Arabic] DeBERTa Silhouette Score: 0.1558
+[Levantine Arabic] Qwen Silhouette Score: 0.0928
+[Levantine Arabic] XLM-RoBERTa Silhouette Score: 0.0870
+[Moroccan Arabic] DeBERTa Silhouette Score: 0.1517
+[Moroccan Arabic] Qwen Silhouette Score: 0.1109
+[Moroccan Arabic] XLM-RoBERTa Silhouette Score: 0.0983
+[Sudanese Arabic] DeBERTa Silhouette Score: 0.2286
+[Sudanese Arabic] Qwen Silhouette Score: 0.0974
+[Sudanese Arabic] XLM-RoBERTa Silhouette Score: 0.1427
+[Assamese] DeBERTa Silhouette Score: 0.1759
+[Assamese] Qwen Silhouette Score: 0.0583
+[Assamese] XLM-RoBERTa Silhouette Score: 0.0786
+[Belarusian] DeBERTa Silhouette Score: 0.1269
+[Belarusian] Qwen Silhouette Score: 0.0955
+[Belarusian] XLM-RoBERTa Silhouette Score: 0.0752
+[Buginese] DeBERTa Silhouette Score: 0.1881
+[Buginese] Qwen Silhouette Score: 0.1032
+[Buginese] XLM-RoBERTa Silhouette Score: 0.3938
+[Bulgarian] DeBERTa Silhouette Score: 0.1630
+[Bulgarian] Qwen Silhouette Score: 0.0950
+[Bulgarian] XLM-RoBERTa Silhouette Score: 0.0411
+[Cantonese] DeBERTa Silhouette Score: 0.1627
+[Cantonese] Qwen Silhouette Score: 0.1654
+[Cantonese] XLM-RoBERTa Silhouette Score: 0.1499
+[Catalan] DeBERTa Silhouette Score: 0.1893
+[Catalan] Qwen Silhouette Score: 0.0756
+[Catalan] XLM-RoBERTa Silhouette Score: 0.1591
+[Gujarati] DeBERTa Silhouette Score: 0.1851
+[Gujarati] Qwen Silhouette Score: 0.0427
+[Gujarati] XLM-RoBERTa Silhouette Score: 0.0434
+[Hungarian] DeBERTa Silhouette Score: 0.1697
+[Hungarian] Qwen Silhouette Score: 0.0697
+[Hungarian] XLM-RoBERTa Silhouette Score: 0.0647
+[Kannada] DeBERTa Silhouette Score: 0.1651
+[Kannada] Qwen Silhouette Score: 0.0408
+[Kannada] XLM-RoBERTa Silhouette Score: 0.0950
+[Konkani] DeBERTa Silhouette Score: 0.1398
+[Konkani] Qwen Silhouette Score: 0.0701
+[Konkani] XLM-RoBERTa Silhouette Score: 0.0677
+[Luxembourgish] DeBERTa Silhouette Score: 0.2129
+[Luxembourgish] Qwen Silhouette Score: 0.1278
+[Luxembourgish] XLM-RoBERTa Silhouette Score: 0.0872
+[Malayalam] DeBERTa Silhouette Score: 0.1728
+[Malayalam] Qwen Silhouette Score: 0.0914
+[Malayalam] XLM-RoBERTa Silhouette Score: 0.2605
+[Marathi] DeBERTa Silhouette Score: 0.1928
+[Marathi] Qwen Silhouette Score: 0.1061
+[Marathi] XLM-RoBERTa Silhouette Score: 0.0977
+[Mongondow] DeBERTa Silhouette Score: 0.1521
+[Mongondow] Qwen Silhouette Score: 0.1137
+[Mongondow] XLM-RoBERTa Silhouette Score: 0.0619
+[Nepali] DeBERTa Silhouette Score: 0.1466
+[Nepali] Qwen Silhouette Score: 0.0921
+[Nepali] XLM-RoBERTa Silhouette Score: 0.0616
+[Serbian] DeBERTa Silhouette Score: 0.1902
+[Serbian] Qwen Silhouette Score: 0.0954
+[Serbian] XLM-RoBERTa Silhouette Score: 0.1851
+[Sindhi] DeBERTa Silhouette Score: 0.1816
+[Sindhi] Qwen Silhouette Score: 0.0626
+[Sindhi] XLM-RoBERTa Silhouette Score: 0.0499
+[Sinhala] DeBERTa Silhouette Score: 0.1542
+[Sinhala] Qwen Silhouette Score: 0.0415
+[Sinhala] XLM-RoBERTa Silhouette Score: 0.0526
+[Swahili] DeBERTa Silhouette Score: 0.1799
+[Swahili] Qwen Silhouette Score: 0.1389
+[Swahili] XLM-RoBERTa Silhouette Score: 0.0901
+[Tamil] DeBERTa Silhouette Score: 0.1601
+[Tamil] Qwen Silhouette Score: 0.0814
+[Tamil] XLM-RoBERTa Silhouette Score: 0.0451
+[Telugu] DeBERTa Silhouette Score: 0.1675
+[Telugu] Qwen Silhouette Score: 0.0871
+[Telugu] XLM-RoBERTa Silhouette Score: 0.1940
+[Thai] DeBERTa Silhouette Score: 0.2089
+[Thai] Qwen Silhouette Score: 0.0920
+[Thai] XLM-RoBERTa Silhouette Score: 0.1481
+[Tunisian Arabic] DeBERTa Silhouette Score: 0.2020
+[Tunisian Arabic] Qwen Silhouette Score: 0.0695
+[Tunisian Arabic] XLM-RoBERTa Silhouette Score: 0.1396
+[Ukrainian] DeBERTa Silhouette Score: 0.1523
+[Ukrainian] Qwen Silhouette Score: 0.0957
+[Ukrainian] XLM-RoBERTa Silhouette Score: 0.1429
+[Urdu] DeBERTa Silhouette Score: 0.1917
+[Urdu] Qwen Silhouette Score: 0.0551
+[Urdu] XLM-RoBERTa Silhouette Score: 0.0558
+[Uzbek] DeBERTa Silhouette Score: 0.2234
+[Uzbek] Qwen Silhouette Score: 0.0977
+[Uzbek] XLM-RoBERTa Silhouette Score: 0.1167
+[Yoruba] DeBERTa Silhouette Score: 0.2364
+[Yoruba] Qwen Silhouette Score: 0.1604
+[Yoruba] XLM-RoBERTa Silhouette Score: 0.0900

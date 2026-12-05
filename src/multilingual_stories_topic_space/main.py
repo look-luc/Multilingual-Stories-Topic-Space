@@ -252,4 +252,7 @@ def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
             combined_sim_df.to_csv("cross_lingual_cosine_similarity.csv", index=False)
             print("\nSaved cosine similarities to cross_lingual_cosine_similarity.csv", flush=True)
 
+    if parse_out:
+        parse_silhouette_scores("./results/silhouettescores.txt")
+
     print("Done!", flush=True)
