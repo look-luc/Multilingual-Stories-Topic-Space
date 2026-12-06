@@ -1,6 +1,6 @@
 from datasets import Audio, concatenate_datasets, load_dataset
 
-from src.data.lang_codes import RIDDLE_CODE_TO_LANG, WAXAL_LANG_CODE
+from data.lang_codes import RIDDLE_CODE_TO_LANG, WAXAL_LANG_CODE
 
 
 def _load_waxal_lang(waxal_lang: str, waxal_code: str) -> list[str]:

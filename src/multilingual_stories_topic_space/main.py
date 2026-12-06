@@ -7,9 +7,9 @@ import pandas as pd
 from scipy.spatial.distance import jensenshannon
 from sklearn.cross_decomposition import CCA
 
-from src.data.get_data import get_all_data
-from src.model.LDA import LDA
-from src.model.model import (
+from data.get_data import get_all_data
+from model.LDA import LDA
+from model.model import (
     DeBerta,
     Qwen,
     XLM_RoBerta,
@@ -113,22 +113,22 @@ def _compute_all_embeddings(data_dict: dict, models: dict) -> dict[str, dict[str
 
 
 def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
-    print("Initializing models...", flush=True)
-    deberta = DeBerta()
-    qwen = Qwen()
-    roberta = XLM_RoBerta()
-
-    models = {
-        "DeBERTa": deberta,
-        "Qwen": qwen,
-        "XLM-RoBERTa": roberta,
-    }
-
-    print("Fetching data...", flush=True)
-    data_dict = setup("all")
-    emb_cache = _compute_all_embeddings(data_dict, models)
-
     if lda:
+        print("Initializing models...", flush=True)
+        deberta = DeBerta()
+        qwen = Qwen()
+        roberta = XLM_RoBerta()
+
+        models = {
+            "DeBERTa": deberta,
+            "Qwen": qwen,
+            "XLM-RoBERTa": roberta,
+        }
+
+        print("Fetching data...", flush=True)
+        data_dict = setup("all")
+        emb_cache = _compute_all_embeddings(data_dict, models)
+
         deberta_assignment = []
         qwen_assignment = []
         roberta_assignment = []
@@ -209,6 +209,21 @@ def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
         print("finished topic distribution bar graph at: lda_topic_dist.png", flush=True)
 
     if full_pass:
+        print("Initializing models...", flush=True)
+        deberta = DeBerta()
+        qwen = Qwen()
+        roberta = XLM_RoBerta()
+
+        models = {
+            "DeBERTa": deberta,
+            "Qwen": qwen,
+            "XLM-RoBERTa": roberta,
+        }
+
+        print("Fetching data...", flush=True)
+        data_dict = setup("all")
+        emb_cache = _compute_all_embeddings(data_dict, models)
+
         print("Running individual model silhouette evaluations...", flush=True)
         for lang, texts in data_dict.items():
             if not texts:
