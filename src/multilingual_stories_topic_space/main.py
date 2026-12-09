@@ -4,11 +4,10 @@ from collections import Counter
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.spatial.distance import jensenshannon
 from sklearn.cross_decomposition import CCA
 
 from data.get_data import get_all_data
-from model.LDA import LDA
+from model.LDA import LDA, evaluate_all_topic_combinations
 from model.model import (
     DeBerta,
     Qwen,
@@ -16,30 +15,6 @@ from model.model import (
     compute_pairwise_language_similarities,
     visualize_multilingual_models_single_plot,
 )
-
-
-def calculate_topic_jsd(lda_model, topic_id_1, topic_id_2, num_words=None):
-    """
-    Computes JSD between the word distributions of two LDA topics.
-    """
-    if num_words is None:
-        num_words = len(lda_model.id2word)
-
-    term_dist_1 = lda_model.get_topic_terms(topic_id_1, topn=num_words)
-    term_dist_2 = lda_model.get_topic_terms(topic_id_2, topn=num_words)
-
-    p = np.zeros(len(lda_model.id2word))
-    q = np.zeros(len(lda_model.id2word))
-
-    for word_id, prob in term_dist_1:
-        p[word_id] = prob
-    for word_id, prob in term_dist_2:
-        q[word_id] = prob
-
-    js_distance = jensenshannon(p, q, base=2)
-    js_divergence = js_distance ** 2
-
-    return js_divergence
 
 
 def evaluate_embedding_space_cca(embeddings_model1, embeddings_model2, n_components=2):
@@ -132,6 +107,10 @@ def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
         deberta_assignment = []
         qwen_assignment = []
         roberta_assignment = []
+        all_topic_dfs = []
+        latex_blocks = []
+        embed_cca_rows = []
+
         print("Training language-specific LDA models and categorizing stories...", flush=True)
         for lang, texts in data_dict.items():
             if not texts:
@@ -169,17 +148,50 @@ def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
                 roberta_assignment.extend(roberta_assignments)
 
                 if len(lda_instance.lda_model.id2word) > 0:
-                    jsd_val = calculate_topic_jsd(lda_instance.lda_model, topic_id_1=0, topic_id_2=1)
-                    print(f"[{lang}] JSD between Topic 0 and Topic 1: {jsd_val:.4f}", flush=True)
+                    pw_df, pw_latex, _, _ = evaluate_all_topic_combinations(lda_instance)
+                    pw_df.insert(0, "Language", lang)
+                    all_topic_dfs.append(pw_df)
+                    latex_blocks.append(f"% Language: {lang}\n{pw_latex}")
+                    print(f"\n[{lang}] Pairwise Topic Metrics:\n{pw_df.to_string(index=False)}", flush=True)
+                    print(f"\n[{lang}] LaTeX Table:\n{pw_latex}", flush=True)
 
-                if d_emb is not None and q_emb is not None and r_emb is not None:
-                    cca_corrs_dq = evaluate_embedding_space_cca(d_emb, q_emb, n_components=3)
-                    cca_corrs_dr = evaluate_embedding_space_cca(d_emb, r_emb, n_components=3)
-                    print(f"[{lang}] DeBERTa vs Qwen CCA Correlations: {cca_corrs_dq}", flush=True)
-                    print(f"[{lang}] DeBERTa vs XLM-RoBERTa CCA Correlations: {cca_corrs_dr}", flush=True)
+                lang_embeds = {"DeBERTa": d_emb, "Qwen": q_emb, "XLM-RoBERTa": r_emb}
+                valid_embeds = [(m, e) for m, e in lang_embeds.items() if e is not None and len(e) > 1]
+                for (m1, e1), (m2, e2) in ((valid_embeds[i], valid_embeds[j]) for i in range(len(valid_embeds)) for j in range(i + 1, len(valid_embeds))):
+                    corrs = evaluate_embedding_space_cca(e1, e2, n_components=3)
+                    print(f"[{lang}] {m1} vs {m2} CCA Correlations: {corrs}", flush=True)
+                    embed_cca_rows.append({
+                        "Language": lang,
+                        "Model Pair": f"{m1} vs. {m2}",
+                        "CC1": corrs[0] if len(corrs) > 0 else np.nan,
+                        "CC2": corrs[1] if len(corrs) > 1 else np.nan,
+                        "CC3": corrs[2] if len(corrs) > 2 else np.nan,
+                    })
 
             except Exception as e:
                 print(f"  Could not train/categorize LDA for {lang}: {e}", flush=True)
+
+        if all_topic_dfs:
+            combined_topics_df = pd.concat(all_topic_dfs, ignore_index=True)
+            combined_topics_df.to_csv("all_languages_topic_jsd_cca.csv", index=False)
+
+        if embed_cca_rows:
+            cca_df = pd.DataFrame(embed_cca_rows)
+            cca_latex = cca_df.to_latex(
+                index=False,
+                float_format="%.4f",
+                na_rep="--",
+                caption="Canonical Correlation Analysis (CCA) Across Embedding Spaces",
+                label="tab:embedding_space_cca",
+                column_format="llccc",
+                escape=True,
+            )
+            latex_blocks.append(f"% Embedding Space CCA\n{cca_latex}")
+
+        if latex_blocks:
+            with open("lda_topic_tables.tex", "w", encoding="utf-8") as f:
+                f.write("\n\n".join(latex_blocks))
+            print("\nSaved LaTeX tables to lda_topic_tables.tex", flush=True)
 
         topic_counts_deberta = Counter(deberta_assignment)
         topic_counts_roberta = Counter(roberta_assignment)
