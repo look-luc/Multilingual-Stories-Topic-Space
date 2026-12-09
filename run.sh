@@ -1,14 +1,14 @@
 #!/bin/bash
-#SBATCH --partition=aa100
+#SBATCH --partition=artxpro6000
 #SBATCH --qos=gpu-normal
-#SBATCH --gres=gpu:a100_80gb:1
+#SBATCH --gres=gpu:rtx_pro_6000_2g.48gb:1
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --mem=80640M
-#SBATCH --time=7:00:00
+#SBATCH --mem=64G
+#SBATCH --time=9:30:00
 #SBATCH --output=/projects/%u/Multilingual-Stories-Topic-Space/logs/%j.log
-#SBATCH --job-name=topic-space
+#SBATCH --job-name=specdec_l40
 #SBATCH --account=ucb-general
 #SBATCH --mail-type=END,FAIL
 

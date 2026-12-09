@@ -5,6 +5,7 @@
 #SBATCH --mem=64G
 #SBATCH --time=5:00:0
 #SBATCH --output=/projects/%u/Multilingual-Stories-Topic-Space/logs/%j.log
+# #SBATCH --job-name=topic-space
 #SBATCH --partition=blanca-clearlab2
 #SBATCH --account=blanca-clearlab2
 #SBATCH --qos=blanca-clearlab2
