@@ -117,7 +117,7 @@ def main(lda: bool = False, parse_out: bool = False, full_pass: bool = False):
                 continue
             print(f"\n--- LDA Topics & Categorization for {lang} ---", flush=True)
             try:
-                lda_instance = LDA(docs=texts, num_topics=5)
+                lda_instance = LDA(docs=texts, num_topics=25)
 
                 d_emb = emb_cache["DeBERTa"].get(lang)
                 q_emb = emb_cache["Qwen"].get(lang)

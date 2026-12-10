@@ -1,0 +1,55 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: acl_latex.aux
+The style file: acl_natbib.bst
+Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
+Reallocated global_strs (elt_size=200001) to 20 items from 10.
+Reallocated glb_str_end (elt_size=4) to 20 items from 10.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated singl_function (elt_size=4) to 100 items from 50.
+Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
+Database file #1: custom.bib
+Warning--entry type for "amakobe2025luhya" isn't style-file defined
+--line 235 of file custom.bib
+You've used 25 entries,
+            3764 wiz_defined-function locations,
+            886 strings with 15232 characters,
+and the built_in function-call counts, 24271 in all, are:
+= -- 1940
+> -- 1946
+< -- 18
++ -- 794
+- -- 685
+* -- 1907
+:= -- 3931
+add.period$ -- 108
+call.type$ -- 25
+change.case$ -- 433
+chr.to.int$ -- 28
+cite$ -- 25
+duplicate$ -- 1067
+empty$ -- 1245
+format.name$ -- 736
+if$ -- 4875
+int.to.chr$ -- 2
+int.to.str$ -- 4
+missing$ -- 243
+newline$ -- 135
+num.names$ -- 100
+pop$ -- 768
+preamble$ -- 1
+purify$ -- 388
+quote$ -- 0
+skip$ -- 1185
+stack$ -- 0
+substring$ -- 487
+swap$ -- 544
+text.length$ -- 6
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 225
+warning$ -- 0
+while$ -- 91
+width$ -- 0
+write$ -- 329
+(There was 1 warning)

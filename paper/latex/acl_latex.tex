@@ -2,8 +2,9 @@
 
 % Change "review" to "final" to generate the final (sometimes called camera-ready) version.
 % Change to "preprint" to generate a non-anonymous version with page numbers.
-\usepackage[preprint]{acl}
+\usepackage[review]{acl}
 \usepackage{makecell}
+\usepackage{float}
 % Standard package includes
 \usepackage{times}
 \usepackage{latexsym}
@@ -35,34 +36,24 @@ Language Models}
 
 \begin{document}
     \maketitle
-
-    % \twocolumn[
-    % \begin{center}
-    %     \vspace*{0.125in}
-    %     {\Large\bfseries Analyzing Cross-Lingual Topic Spaces and Story Representations in Pre-Trained Language Models \par}
-    %     \vspace*{0.25in}
-    % \end{center}
-    % ]
-
-    % \begin{abstract}
-    %     test
-    % \end{abstract}
+    \begin{abstract}
+        test
+    \end{abstract}
 
     \section{Introduction}
     Storytelling is an inherently human creation brings communities together. Culture
     can be ingrained into these stories. Pre-trained models are good at taking
     in high resource languages and finding topics, this could be seen as a double
-    sided sword when it comes to low/medium resourced languages. I tested
-    whether three popular models can agree on topics from several low and medium
-    resource languages. If we have models be trained on more languages there might
-    be more representation on cultures which hopefully hopefully steer to less biased
-    summarization/aid in better translation.
+    sided sword when it comes to low to medium resourced languages. I tested
+    whether three open sourced models can agree on topics and if there are any
+    biases from several low and medium resource languages. If we have models be trained
+    on more languages there might be more representation on cultures which hopefully
+    hopefully steer to less biased summarization/aid in better translation.
 
-    With these models, there will be biases from the languages with more data, so
-    my main research question is How close are the topics of stories and spoken narratives
-    from differing communities of low/medium resourced languages? I hypothesized
-    that the topics will be similar by language families and will see pockets in
-    the overall space.
+    With these models, I expect that there will be some biases towards languages
+    with more data, so the question becomes, how close are the topics of stories
+    and spoken narratives from differing communities of low/medium resourced
+    languages?
 
     \section{Related work}
     \citet{conneau2020emerging} shows that pretraining multilingual language models
@@ -137,202 +128,75 @@ Language Models}
     and mean pooling aggregates across all retained subword tokens rather than
     relying on a single pooled token representation.
 
-    \subsection{Feasible tests}
-    I have done two distinct umbrella tests using the models.
+    \subsection{Pipelines}
+    \subsubsection{Embedding space}
+    To produce the embedding space, I fed the data to each of the models and for each
+    language, the embeddings was extracted. Instead of add all of the representation
+    on one map, a cap of a 100 per languages was implemented on the Umap
+    representation. \autoref{fig:embed_archit} shows this pipeline. From the
+    embedding space, I calculated the cosine similarities \citep{salton1975vector,nguyen2023cosine}
+    and the Silhouette score \citep{rousseeuw1987silhouettes}.
+    \begin{figure*}[htbp]
+        \centering
+        \includegraphics[width=0.75\linewidth]{
+            results/embedding_space_pipeline.png
+        }
+        \caption{Embedding space pipeline}
+        \label{fig:embed_archit}
+    \end{figure*}
 
-    The first test is to visualize the embedding space of all of the languages. We
-    can see the visualization in \autoref{fig:embedd} in \autoref{app:fig_tables}.
-    With this embedding space, I calculated the cosine similarity for each model and
-    the silhouette score per language. These tables can be found from
-    \autoref{tab:silhouette_scores} to \ref{tab:xlmr-sim} in
-    \autoref{app:fig_tables}.
-
-    The second test, I introduced a Latent Dirichlet Allocation (LDA) \citep{blei2003latent}
-    to produce some kind of gold standard. I am using the LDA to create a reference
-    because the datasets were not created with a topic column so if I want to find
-    any bias, I would need an unbiased creator. The topics are in the the actual language
-    that the stories are in, trying to translate these topics into English would
-    introduce some influences and possibly remove any cultural nuance to the
-    topics. The LDA model was prompted to create 5 categories for each language.
-    Using these categories, fed the categories to the pre-trained models and found
-    the distribution that the models had chose for the languages. This
-    distribution can be found in \autoref{lda} in \autoref{app:fig_tables}. Since
-    I have the distribution of the models, I calculated the Canonical
-    Correlation Analysis (CCA) between the models for each language. The table can
-    be found in \autoref{tab:cca} in \autoref{app:fig_tables}. Finally I
-    calculated the Jensen-Shannon score of just the first two topic labels, which
-    I will talk about in \autoref{sec:results}.
-
-    I have set the UMAP configurations to n neighbors to $15$, minimum
-    distribution to $0.1$, and the metric to cosine. The UMAP computes over a
-    standard scoar normalized embeddings across all of the languages which
-    simultaneously produce the comparative projections, while the per-language Silhouette
-    Scores are computed in the unreduced embedding space using Euclidean distance
-    over $k$-means pseudo-clusters.
-
-    For the LDA configuration \& centroid assignment, I used gensim's LDA model
-    and set the number of topics to 5, 20 passes, 400 iterations, auto setting alpha,
-    and set the eta to auto. After lowercasing and removing whitespace and passing
-    to the tokenizer, I set the extreme-frequency filtering. I have this extreme-frequency
-    filtering set to not go above $0.9$ and nothing below 2 for the topics.
-    Rather than feeding the topic keywords tom the pre-trained models alone, each
-    story is mapped to its dominant LDA topic. The topic centroids are then
-    computed by averaging the neural embeddings of stories assigned to each
-    topic, and then every story is reassigned to its nearest centroid by cosine similarity.
-
-    The JSD is base-2, this means that the divergence is squared from the JS
-    distance over the full vocabulary term distributions. The 3-component Canonical
-    Correlation Analysis (CCA) align the paired embedding matrices across each model
-    pair.
+    \subsubsection{LDA}
+    For the LDA (Latent Dirichlet Allocation) \citep{blei2003latent} pipeline, I implemented
+    the model from Gensim \citep{rehurek_lrec}. The LDA model output 25 topics with
+    20 passes and 400 iterations. Refer to \autoref{fig:lda_archit} for the full
+    pipeline. Within the evaluation and metric section of the diagram, I
+    calculated the Canonical Correlation Analysis (CCA) \citep{hotelling1936relations}
+    and the Pairwise Jensen-Shannon Divergence (JSD) \citep{lin1991divergence}
+    \begin{figure*}[htbp]
+        \centering
+        \includegraphics[width=0.75\linewidth]{results/LDA_pipeline.png}
+        \caption{LDA pipeline}
+        \label{fig:lda_archit}
+    \end{figure*}
 
     \section{Data}
-    I have used three different datasets.
+    \autoref{tab:languages} shows all of the languages used and the amount that was
+    loaded in. We can see the spread of linguisticly diverse families from
+    Europe, Asia, and Africa. All of the data are either a collection of stories or
+    proverbs. I made sure to select the column that hold the low/medium
+    resourced language.
 
-    \citet{waxal2026} is a large multilingual speech corpus for several African
-    languages. This dataset ``... provides datasets for both Automated Speech Recognition
-    (ASR) and Text-to-Speech (TTS) for African languages'' \citep{waxal2026}. \citet{waxal2026}
-    has gathered this data through partnerships with Makerere University, The University
-    of Ghana, Digital Umuganda, Media Trust, Loud and Clear, and AIMS Senegal with
-    the senegalese languages provided by AIMS Senegal. For this study, I used the
-    ASR portion of the data, which has 19 African languages as seen in
-    \autoref{tab:waxak-asr} in \autoref{app:data}. Out of these 19 languages, I
-    use these languages: Acholi, Luganda, Masaaba, Nyankole, Soga, Akan, Ewe,
-    Dagbani.
+    \citet{waxal2026} is a large multilingual speech corpus for several African languages.
+    This dataset ``... provides datasets for both Automated Speech Recognition (ASR)
+    and Text-to-Speech (TTS) for African languages'' \citep{waxal2026}. \citet{waxal2026}
+    has gathered this data through partnerships with Makerere University, The
+    University of Ghana, Digital Umuganda, Media Trust, Loud and Clear, and AIMS
+    Senegal with the senegalese languages provided by AIMS Senegal. For this study,
+    I used the ASR portion of the data, which has 19 African languages as seen in
+    \autoref{tab:waxak-asr}.
 
-    The second dataset I used is \citet{multilingual_tinystories_2026}. The full
-    span of languages in this dataset can be seen in
-    \autoref{tab:language-stats}. \citet{multilingual_tinystories_2026} is a
-    collection of children's stories in 17 Indian languages, generated for language
-    model training. Out of those languages, I used: Assamese, Dogri, GOM, Kannada,
-    Nepali, Tamil, Sindhi. \citet{multilingual_tinystories_2026} has provided
-    the process on how the stories are generated, as seen in this sequence:
-    \begin{enumerate}
-        \item Generation: Stories generated using Sarvam AI models
+    \citet{tamazight_nlp_1002_amazigh_proverbs} is a curated collection of
+    traditional Tamazight proverbs. There are dialect mapping provided along side
+    translations to Arabic and English. \citet{saaga_yoruba_blindspots} used Yoruba
+    to test the "blind spots" of a state of the art base models. This was used
+    when evaluating non-Western abstract reasoning, specifically focusing on Yoruba
+    proverbs. \citet{ mxronga_yoruba_proverbs_parallel_corpora} is a parallel dataset
+    of Yoruba proverbs. \citet{ilubench2026} is the first reproducible protocol for
+    measuring cultural register switching in Igbo. \citet{amakobe2025luhya} is a structured
+    multilingual corpus for Luhya, a Bantu language cluster spoken primarily in
+    western Kenya. \citet{rukiga_yoruba_short_text_proverbs_2026} is a dataset
+    pairs short original Rukiga and Yoruba text. I filtered out Yoruba and non-proverb
+    entries to only have the Rukiga proverbs. \citet{nguyen2026culturalriddles} is
+    a community-built benchmark that holds riddles from 65 communities across 52 languages
+    and 48 countries. I filtered out all of the high-resourced languages from
+    \citet{nguyen2026culturalriddles}. \citet{aimeri_ticuna_spanish_portuguese} is
+    a trilingual text and tabular dataset that has Aimeri Baddouh for Ticuna,
+    Spanish, and Portuguese. I used the monolingual Ticuna subset from this
+    dataset.
 
-        \item Cleaning: Removed emojis, English words, and formatting artifacts
-
-        \item Native Scripts: All stories are in their native scripts (Gujarati,
-            Kannada, Malayalam, Devanagari, etc.)
-
-        \item Quality: Each story is a complete, coherent narrative suitable for children
-    \end{enumerate}
-
-    The final dataset that I used is \citet{dxniz2026tinystoriesmultilingual}
-    which is a multilingual synthetic short, child-safe fiction dataset. The
-    dataset is derived from the broader Novelist ecosystem. This subset primarily
-    focuses on simple narrative with complex moral and social themes.
-    \autoref{tab:languages} shows what languages \citet{dxniz2026tinystoriesmultilingual}
-    provides. Out of these languages, I chose Norwegian, Slovak, Serbian,
-    Bulgarian, Czech, Turkish, Persian, Vietnamese, Indonesian.
-
-    \subsection{Domain Mismatch}
-    Waxal \citep{waxal2026} consists of transcribed African ASR speech, whereas Deepon
-    Halder \citep{multilingual_tinystories_2026} and Dxniz \citep{dxniz2026tinystoriesmultilingual}
-    are LLM-generated synthetic children's fiction. So these two mismatch could
-    cause some under
-
-    \section{Results}
-    \label{sec:results}
-    \subsection{Embedding space}
-    In \autoref{fig:embedd}, we can see that none of the models have similar
-    embedding spaces which is interesting. We would expect that the two Bert style
-    models would have similar spaces.
-
-    I have calculated the cosine similarity for each model (as can be seen in
-    \autoref{tab:deberta-sim} to \ref{tab:xlmr-sim}) and it seems like the geographic
-    location of the language, the more similar the model embedds them. For each model,
-    we can see that the African languages have near 1 cosine similarity. As expected
-    language families seem to be represented similarly with these models.
-
-    I also calculated the Silhouette Score for each language across the three models.
-    We can see that the DeBerta model shows weak cluster structuring with
-    significant overlap between groups. Both the Qwen and XLM-RoBerta show that they
-    cluster the languages very near to the decision boundary between two overlapping
-    language clusters.
-
-    \subsection{LDA topics}
-    I calculated the Jensen-Shannon Divergence between topic 0 and topic 1 only,
-    which I found to be $0.3759$. We can see that the distribution between these two
-    topics share a moderate amount of overlap while still maintaining noticeable differences.
-
-    Using the topics from the LDA \citep{blei2003latent}, I provided a distribution
-    of how each model categorized the stories that the LDA produced.
-    \autoref{lda} shows this distribution. We can see that each model primarily categorize
-    the stories in the second (1, in the bar graphs) and roughly equal amount to
-    the other categories.
-
-    I have calculated the CCA scores as seen in \autoref{tab:cca}. A note to mention
-    is that for element 16 to 33, we see a CCA of exactly 1, this can be seen as either
-    an error in the calculations or there is a perfect linear relationship between
-    the projected linear combination of the first language and the projected linear
-    combination of the second language. The later might not be feasible. It would
-    need to be evaluated further to double check if this correlation is actually 1.0.
-    Having this score for about $36\%$ of the comparisons, which could mean collinearity
-    on the comparisons. There could be overfitting from high dimensionality. This
-    score could even be an exact linear overlap between the comparison of two models,
-    this could be done without having a meaningful real-world relationship. Regardless,
-    we can see that the stories are very close to a single topic entirely.
-
-    \section{Conclusion}
-    In this work, we saw that pre-trained language models represent cross-lingual
-    topic spaces stories. If we look back to the hypothesis, the embedding similarity
-    shows partial support for language-family and geographic clustering. However,
-    the low silhouette scores across all three models shows that the clusters are
-    weakly separated. This substantial overlap near decision boundaries rather
-    than forming distinct clusters. Although, sharing encoder architectures, DeBERTa
-    and XLM-RoBERTa produce different embedding spaces from compared to the Qwen2.5
-    model.
-
-    When looking at the topic alignment against the LDA baseline, the models remarkably
-    categorize the stories into one specific topic. The JSD score of $0.3759$
-    between the top two topics can indicating this moderate thematic overlap
-    alongside distinct cultural or lexical variations. We can conclude that the pre-trained
-    models can capture the broad regional area of a set of languages, but when
-    it comes to categorizing the stories, there is a weak clustering separation and
-    a divergance in the latent spaces. This suggests that they are relying on
-    the raw embeddings/zero-instruction outputs that introduces risks of
-    flattening the cultural nuances of these low/medium resourced language
-    storytelling. Some future work could be explore targeted instruction tuning and
-    culturally grounded pre-training for non-western languages, this would aim
-    to improve cross-lingual topic representation and reduce any biases in the
-    downstream summarization and translation.
-
-    \subsection{Limitations}
-    There are a few limitations that need to be into consideration. Whitespace tokenization
-    from the LDA model does not perform morphological stemming or script-specific
-    segmentation. The JSD score was evaluated between Topic 0 and Topic 1 on a
-    single language distribution rather than averaged across all $10$ topic
-    pairs and all 24 languages. The last limitations that has came up is mixing spoken
-    ASR transcripts with synthetic children's stories conflates genre/domain effects
-    with language family effects. This mixing would come up in the under-representation
-    of actual story telling, especially with the synthetic. This mixing would
-    not be a good representation of the different span of types of storytelling.
-
-    Looking at the CCA scores, as stated in \autoref{sec:results}, we do see a
-    good amount of languages producing exactly $1.000000$ which could not
-    produce a representation of the linear alignment and correlation between our
-    topics.
-
-    \subsection{Future work}
-    Some future work that would be interesting to conduct is to test some
-    instruction prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather
-    than relying on extracting the raw embeddings/zero-instruction outputs. Another
-    work that could be done is comparing a language specific LDA against a shared
-    multilingual topic baseline model to see whether a topic collapse, e.g. concentration
-    in Topic 1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
-    assignment, or truely model bias. A final future work would be evaluating downstream
-    impact on low-resource translation and/or summarization. Continuing with
-    this study, looking at how to improve the metrics would provide a better picture
-    if the models show bias for low-/med-resourced languages.
-
-    \bibliography{custom}
-
-    \appendix
-    \section{Dataset Languages}
-    \label{app:data} \autoref{tab:waxak-asr} to \ref{tab:languages} are the tables
-    for each datasets' languages.
     \begin{table}[htbp]
         \centering
+        \footnotesize
         \caption{\citet{waxal2026} ASR languages}
         \label{tab:waxak-asr}
         \begin{tabular}{lc}
@@ -344,520 +208,135 @@ Language Models}
         \end{tabular}
     \end{table}
 
-    \begin{table}[htbp]
-        \centering
-        \caption{\citet{multilingual_tinystories_2026} Language Dataset Statistics}
-        \label{tab:language-stats}
-        \begin{tabular}{llrrl}
-            \toprule \textbf{Code} & \textbf{Language} & \textbf{Stories} & \textbf{Tokens} &  \\
-            \midrule \texttt{as}   & Assamese          & 4,829            & 3,083,984        \\
-            \texttt{doi}           & Dogri             & 4,874            & 2,552,223        \\
-            \texttt{gom}           & GOM               & 4,831            & 2,434,006        \\
-            \texttt{gu}            & Gujarati          & 12,852           & 9,845,781        \\
-            \texttt{kn}            & Kannada           & 11,643           & 9,884,021        \\
-            \texttt{mai}           & Maithili          & 4,819            & 2,360,107        \\
-            \texttt{ml}            & Malayalam         & 10,230           & 9,707,172        \\
-            \texttt{mni}           & Manipuri          & 4,870            & 6,448,326        \\
-            \texttt{ne}            & Nepali            & 4,814            & 2,306,291        \\
-            \texttt{or}            & Odia              & 10,933           & 9,422,155        \\
-            \texttt{pa}            & Punjabi           & 12,531           & 9,626,763        \\
-            \texttt{sa}            & Sanskrit          & 4,824            & 2,601,443        \\
-            \texttt{sat}           & Santali           & 4,883            & 6,555,546        \\
-            \texttt{sd}            & Sindhi            & 4,831            & 2,026,769        \\
-            \texttt{ta}            & Tamil             & 12,841           & 9,830,796        \\
-            \texttt{te}            & Telugu            & 10,875           & 9,853,048        \\
-            \texttt{ur}            & Urdu              & 3,323            & 1,516,812        \\
-            \midrule \texttt{brx}  & Bodo              & ---              & ---              \\
-            \texttt{kok}           & Konkani           & ---              & ---              \\
-            \texttt{ks}            & Kashmiri          & ---              & ---              \\
-            \bottomrule
-        \end{tabular}
-    \end{table}
-
-    \begin{table}[ht]
-        \centering
-        \caption{\citet{dxniz2026tinystoriesmultilingual} Supported Languages by Group}
-        \label{tab:languages}
-        \begin{tabular}{lc}
-            \toprule \textbf{Group}               & \textbf{Languages}                                                                                                                                                                                           \\
-            \midrule \textbf{European}            & \makecell[c]{English, French, German, \\Spanish, Portuguese, Italian,\\Dutch, Polish, Swedish, \\Danish, Norwegian, Slovak, \\Serbian, Bulgarian, Czech, \\Hungarian, Greek, Romanian, \\Russian, Ukrainian} \\
-            \addlinespace \textbf{Middle Eastern} & Turkish, Arabic, Persian.                                                                                                                                                                                    \\
-            \addlinespace \textbf{Asian}          & \makecell[c]{Chinese, Japanese, Korean, \\Hindi, Vietnamese, Indonesian}                                                                                                                                     \\
-            \bottomrule
-        \end{tabular}
-    \end{table}
-
-    \section{Figures and Tables}
-    \label{app:fig_tables} Refer to \autoref{tab:silhouette_scores} to
-    \ref{tab:cca} for the tables and \autoref{fig:embedd} and \ref{lda} for the
-    two figures.
-    \begin{table}[htbp]
-        \centering
-        \vspace{0.5em}
-        \small
-        \begin{tabular}{lccc}
-            \toprule \textbf{Language} & \textbf{DeBERTa} & \textbf{Qwen} & \textbf{XLM-RoBERTa} \\
-            \midrule Acholi            & 0.1994           & 0.0989        & 0.0438               \\
-            Luganda                    & 0.1933           & 0.1253        & 0.0853               \\
-            Masaaba                    & 0.1800           & 0.0817        & 0.0814               \\
-            Nyankole                   & 0.1924           & 0.1210        & 0.0865               \\
-            Soga                       & 0.1911           & 0.1170        & 0.0946               \\
-            Akan                       & 0.1891           & 0.1277        & 0.0651               \\
-            Ewe                        & 0.1813           & 0.0633        & 0.0527               \\
-            Dagbani                    & 0.2281           & 0.0730        & 0.0509               \\
-            Norwegian                  & 0.1251           & 0.0663        & 0.0744               \\
-            Slovak                     & 0.1232           & 0.0656        & 0.0751               \\
-            Serbian                    & 0.1313           & 0.1568        & 0.1456               \\
-            Bulgarian                  & 0.1145           & 0.0710        & 0.0636               \\
-            Czech                      & 0.1216           & 0.0634        & 0.0741               \\
-            Turkish                    & 0.1389           & 0.0700        & 0.0819               \\
-            Persian                    & 0.1374           & 0.0818        & 0.0657               \\
-            Vietnamese                 & 0.1361           & 0.0614        & 0.0720               \\
-            Indonesian                 & 0.0958           & 0.0566        & 0.0727               \\
-            Assamese                   & 0.1815           & 0.0419        & 0.0648               \\
-            Dogri                      & 0.1576           & 0.0957        & 0.0506               \\
-            GOM                        & 0.1757           & 0.0730        & 0.0554               \\
-            Kannada                    & 0.1461           & 0.0429        & 0.1174               \\
-            Nepali                     & 0.1900           & 0.0551        & 0.0296               \\
-            Tamil                      & 0.1330           & 0.0468        & 0.0689               \\
-            Sindhi                     & 0.1466           & 0.0534        & 0.0461               \\
-            \bottomrule
-        \end{tabular}
-        \caption{Silhouette Scores per Language Across Models}
-        \label{tab:silhouette_scores}
-    \end{table}
-
-    \begin{table*}
-        [p]
-        \centering
-        \caption{Pairwise Language Similarity Results for DeBERTa}
-        \label{tab:deberta-sim} \tiny
-        \setlength{\tabcolsep}{3.2pt}
-        \renewcommand{\arraystretch}{0.9}
-        \begin{tabular}{llr@{\hspace{12pt}}llr@{\hspace{12pt}}llr}
-            \toprule \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} & \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} & \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} \\
-            \midrule Acholi              & Luganda             & 0.9508        & Soga                & Akan                & 0.9583        & Norwegian           & Tamil               & 0.9495        \\
-            Acholi                       & Masaaba             & 0.9619        & Soga                & Ewe                 & 0.9572        & Norwegian           & Sindhi              & 0.9295        \\
-            Acholi                       & Nyankole            & 0.9583        & Soga                & Dagbani             & 0.9599        & Slovak              & Serbian             & 0.9902        \\
-            Acholi                       & Soga                & 0.9615        & Soga                & Norwegian           & 0.6857        & Slovak              & Bulgarian           & 0.9923        \\
-            Acholi                       & Akan                & 0.9490        & Soga                & Slovak              & 0.6352        & Slovak              & Czech               & 0.9934        \\
-            Acholi                       & Ewe                 & 0.9513        & Soga                & Serbian             & 0.6610        & Slovak              & Turkish             & 0.9852        \\
-            Acholi                       & Dagbani             & 0.9727        & Soga                & Bulgarian           & 0.6221        & Slovak              & Persian             & 0.9614        \\
-            Acholi                       & Norwegian           & 0.6628        & Soga                & Czech               & 0.6177        & Slovak              & Vietnamese          & 0.9244        \\
-            Acholi                       & Slovak              & 0.6111        & Soga                & Turkish             & 0.6821        & Slovak              & Indonesian          & 0.9783        \\
-            Acholi                       & Serbian             & 0.6338        & Soga                & Persian             & 0.7411        & Slovak              & Assamese            & 0.9192        \\
-            Acholi                       & Bulgarian           & 0.5995        & Soga                & Vietnamese          & 0.4771        & Slovak              & Dogri               & 0.8275        \\
-            Acholi                       & Czech               & 0.5950        & Soga                & Indonesian          & 0.6624        & Slovak              & GOM                 & 0.7785        \\
-            Acholi                       & Turkish             & 0.6593        & Soga                & Assamese            & 0.8015        & Slovak              & Kannada             & 0.9450        \\
-            Acholi                       & Persian             & 0.7178        & Soga                & Dogri               & 0.9084        & Slovak              & Nepali              & 0.9439        \\
-            Acholi                       & Vietnamese          & 0.4641        & Soga                & GOM                 & 0.9464        & Slovak              & Tamil               & 0.9326        \\
-            Acholi                       & Indonesian          & 0.6435        & Soga                & Kannada             & 0.7550        & Slovak              & Sindhi              & 0.9166        \\
-            Acholi                       & Assamese            & 0.7713        & Soga                & Nepali              & 0.7497        & Serbian             & Bulgarian           & 0.9887        \\
-            Acholi                       & Dogri               & 0.8890        & Soga                & Tamil               & 0.7873        & Serbian             & Czech               & 0.9887        \\
-            Acholi                       & GOM                 & 0.9279        & Soga                & Sindhi              & 0.8052        & Serbian             & Turkish             & 0.9840        \\
-            Acholi                       & Kannada             & 0.7280        & Akan                & Ewe                 & 0.9750        & Serbian             & Persian             & 0.9650        \\
-            Acholi                       & Nepali              & 0.7243        & Akan                & Dagbani             & 0.9518        & Serbian             & Vietnamese          & 0.9193        \\
-            Acholi                       & Tamil               & 0.7609        & Akan                & Norwegian           & 0.7501        & Serbian             & Indonesian          & 0.9763        \\
-            Acholi                       & Sindhi              & 0.7812        & Akan                & Slovak              & 0.7022        & Serbian             & Assamese            & 0.9360        \\
-            Luganda                      & Masaaba             & 0.9554        & Akan                & Serbian             & 0.7260        & Serbian             & Dogri               & 0.8487        \\
-            Luganda                      & Nyankole            & 0.9677        & Akan                & Bulgarian           & 0.6911        & Serbian             & GOM                 & 0.8028        \\
-            Luganda                      & Soga                & 0.9679        & Akan                & Czech               & 0.6869        & Serbian             & Kannada             & 0.9529        \\
-            Luganda                      & Akan                & 0.9683        & Akan                & Turkish             & 0.7490        & Serbian             & Nepali              & 0.9533        \\
-            Luganda                      & Ewe                 & 0.9659        & Akan                & Persian             & 0.7993        & Serbian             & Tamil               & 0.9408        \\
-            Luganda                      & Dagbani             & 0.9510        & Akan                & Vietnamese          & 0.5633        & Serbian             & Sindhi              & 0.9326        \\
-            Luganda                      & Norwegian           & 0.7285        & Akan                & Indonesian          & 0.7315        & Bulgarian           & Czech               & 0.9928        \\
-            Luganda                      & Slovak              & 0.6817        & Akan                & Assamese            & 0.8565        & Bulgarian           & Turkish             & 0.9846        \\
-            Luganda                      & Serbian             & 0.7085        & Akan                & Dogri               & 0.9309        & Bulgarian           & Persian             & 0.9590        \\
-            Luganda                      & Bulgarian           & 0.6688        & Akan                & GOM                 & 0.9581        & Bulgarian           & Vietnamese          & 0.9357        \\
-            Luganda                      & Czech               & 0.6648        & Akan                & Kannada             & 0.8093        & Bulgarian           & Indonesian          & 0.9818        \\
-            Luganda                      & Turkish             & 0.7270        & Akan                & Nepali              & 0.8058        & Bulgarian           & Assamese            & 0.9154        \\
-            Luganda                      & Persian             & 0.7809        & Akan                & Tamil               & 0.8366        & Bulgarian           & Dogri               & 0.8196        \\
-            Luganda                      & Vietnamese          & 0.5304        & Akan                & Sindhi              & 0.8604        & Bulgarian           & GOM                 & 0.7691        \\
-            Luganda                      & Indonesian          & 0.7063        & Ewe                 & Dagbani             & 0.9554        & Bulgarian           & Kannada             & 0.9423        \\
-            Luganda                      & Assamese            & 0.8446        & Ewe                 & Norwegian           & 0.7367        & Bulgarian           & Nepali              & 0.9415        \\
-            Luganda                      & Dogri               & 0.9301        & Ewe                 & Slovak              & 0.6884        & Bulgarian           & Tamil               & 0.9287        \\
-            Luganda                      & GOM                 & 0.9609        & Ewe                 & Serbian             & 0.7116        & Bulgarian           & Sindhi              & 0.9128        \\
-            Luganda                      & Kannada             & 0.7969        & Ewe                 & Bulgarian           & 0.6777        & Czech               & Turkish             & 0.9834        \\
-            Luganda                      & Nepali              & 0.7928        & Ewe                 & Czech               & 0.6733        & Czech               & Persian             & 0.9558        \\
-            Luganda                      & Tamil               & 0.8249        & Ewe                 & Turkish             & 0.7370        & Czech               & Vietnamese          & 0.9336        \\
-            Luganda                      & Sindhi              & 0.8465        & Ewe                 & Persian             & 0.7866        & Czech               & Indonesian          & 0.9782        \\
-            Masaaba                      & Nyankole            & 0.9628        & Ewe                 & Vietnamese          & 0.5543        & Czech               & Assamese            & 0.9125        \\
-            Masaaba                      & Soga                & 0.9656        & Ewe                 & Indonesian          & 0.7197        & Czech               & Dogri               & 0.8153        \\
-            Masaaba                      & Akan                & 0.9428        & Ewe                 & Assamese            & 0.8485        & Czech               & GOM                 & 0.7641        \\
-            Masaaba                      & Ewe                 & 0.9427        & Ewe                 & Dogri               & 0.9235        & Czech               & Kannada             & 0.9395        \\
-            Masaaba                      & Dagbani             & 0.9581        & Ewe                 & GOM                 & 0.9526        & Czech               & Nepali              & 0.9393        \\
-            Masaaba                      & Norwegian           & 0.6446        & Ewe                 & Kannada             & 0.7987        & Czech               & Tamil               & 0.9251        \\
-            Masaaba                      & Slovak              & 0.5911        & Ewe                 & Nepali              & 0.7949        & Czech               & Sindhi              & 0.9101        \\
-            Masaaba                      & Serbian             & 0.6173        & Ewe                 & Tamil               & 0.8262        & Turkish             & Persian             & 0.9756        \\
-            Masaaba                      & Bulgarian           & 0.5778        & Ewe                 & Sindhi              & 0.8511        & Turkish             & Vietnamese          & 0.9129        \\
-            Masaaba                      & Czech               & 0.5731        & Dagbani             & Norwegian           & 0.6724        & Turkish             & Indonesian          & 0.9810        \\
-            Masaaba                      & Turkish             & 0.6385        & Dagbani             & Slovak              & 0.6239        & Turkish             & Assamese            & 0.9417        \\
-            Masaaba                      & Persian             & 0.7014        & Dagbani             & Serbian             & 0.6444        & Turkish             & Dogri               & 0.8627        \\
-            Masaaba                      & Vietnamese          & 0.4281        & Dagbani             & Bulgarian           & 0.6118        & Turkish             & GOM                 & 0.8188        \\
-            Masaaba                      & Indonesian          & 0.6203        & Dagbani             & Czech               & 0.6077        & Turkish             & Kannada             & 0.9623        \\
-            Masaaba                      & Assamese            & 0.7610        & Dagbani             & Turkish             & 0.6704        & Turkish             & Nepali              & 0.9583        \\
-            Masaaba                      & Dogri               & 0.8825        & Dagbani             & Persian             & 0.7292        & Turkish             & Tamil               & 0.9551        \\
-            Masaaba                      & GOM                 & 0.9270        & Dagbani             & Vietnamese          & 0.4770        & Turkish             & Sindhi              & 0.9380        \\
-            Masaaba                      & Kannada             & 0.7151        & Dagbani             & Indonesian          & 0.6527        & Persian             & Vietnamese          & 0.8596        \\
-            Masaaba                      & Nepali              & 0.7091        & Dagbani             & Assamese            & 0.7808        & Persian             & Indonesian          & 0.9615        \\
-            Masaaba                      & Tamil               & 0.7509        & Dagbani             & Dogri               & 0.8914        & Persian             & Assamese            & 0.9519        \\
-            Masaaba                      & Sindhi              & 0.7662        & Dagbani             & GOM                 & 0.9286        & Persian             & Dogri               & 0.9070        \\
-            Nyankole                     & Soga                & 0.9691        & Dagbani             & Kannada             & 0.7358        & Persian             & GOM                 & 0.8663        \\
-            Nyankole                     & Akan                & 0.9576        & Dagbani             & Nepali              & 0.7317        & Persian             & Kannada             & 0.9654        \\
-            Nyankole                     & Ewe                 & 0.9562        & Dagbani             & Tamil               & 0.7669        & Persian             & Nepali              & 0.9603        \\
-            Nyankole                     & Dagbani             & 0.9566        & Dagbani             & Sindhi              & 0.7889        & Persian             & Tamil               & 0.9667        \\
-            Nyankole                     & Norwegian           & 0.6941        & Norwegian           & Slovak              & 0.9842        & Persian             & Sindhi              & 0.9498        \\
-            Nyankole                     & Slovak              & 0.6454        & Norwegian           & Serbian             & 0.9835        & Vietnamese          & Indonesian          & 0.9310        \\
-            Nyankole                     & Serbian             & 0.6714        & Norwegian           & Bulgarian           & 0.9840        & Vietnamese          & Assamese            & 0.8412        \\
-            Nyankole                     & Bulgarian           & 0.6328        & Norwegian           & Czech               & 0.9815        & Vietnamese          & Dogri               & 0.7073        \\
-            Nyankole                     & Czech               & 0.6283        & Norwegian           & Turkish             & 0.9857        & Vietnamese          & GOM                 & 0.6423        \\
-            Nyankole                     & Turkish             & 0.6913        & Norwegian           & Persian             & 0.9727        & Vietnamese          & Kannada             & 0.8575        \\
-            Nyankole                     & Persian             & 0.7492        & Norwegian           & Vietnamese          & 0.9028        & Vietnamese          & Nepali              & 0.8701        \\
-            Nyankole                     & Vietnamese          & 0.4924        & Norwegian           & Indonesian          & 0.9829        & Vietnamese          & Tamil               & 0.8222        \\
-            Nyankole                     & Indonesian          & 0.6720        & Norwegian           & Assamese            & 0.9299        & Vietnamese          & Sindhi              & 0.8430        \\
-            Nyankole                     & Assamese            & 0.8101        & Norwegian           & Dogri               & 0.8588        & Indonesian          & Assamese            & 0.9248        \\
-            Nyankole                     & Dogri               & 0.9141        & Norwegian           & GOM                 & 0.8196        & Indonesian          & Dogri               & 0.8452        \\
-            Nyankole                     & GOM                 & 0.9492        & Norwegian           & Kannada             & 0.9522        & Indonesian          & GOM                 & 0.8016        \\
-            Nyankole                     & Kannada             & 0.7639        & Norwegian           & Nepali              & 0.9485        & Indonesian          & Kannada             & 0.9484        \\
-            Nyankole                     & Nepali              & 0.7593        &                     &                     &               & Indonesian          & Nepali              & 0.9484        \\
-            Nyankole                     & Tamil               & 0.7946        &                     &                     &               & Indonesian          & Tamil               & 0.9407        \\
-            Nyankole                     & Sindhi              & 0.8136        &                     &                     &               & Indonesian          & Sindhi              & 0.9254        \\
-                                         &                     &               &                     &                     &               & Assamese            & Dogri               & 0.9379        \\
-                                         &                     &               &                     &                     &               & Assamese            & GOM                 & 0.9127        \\
-                                         &                     &               &                     &                     &               & Assamese            & Kannada             & 0.9657        \\
-                                         &                     &               &                     &                     &               & Assamese            & Nepali              & 0.9654        \\
-                                         &                     &               &                     &                     &               & Assamese            & Tamil               & 0.9615        \\
-                                         &                     &               &                     &                     &               & Assamese            & Sindhi              & 0.9741        \\
-                                         &                     &               &                     &                     &               & Dogri               & GOM                 & 0.9753        \\
-                                         &                     &               &                     &                     &               & Dogri               & Kannada             & 0.9124        \\
-                                         &                     &               &                     &                     &               & Dogri               & Nepali              & 0.9123        \\
-                                         &                     &               &                     &                     &               & Dogri               & Tamil               & 0.9264        \\
-                                         &                     &               &                     &                     &               & Dogri               & Sindhi              & 0.9405        \\
-                                         &                     &               &                     &                     &               & GOM                 & Kannada             & 0.8765        \\
-                                         &                     &               &                     &                     &               & GOM                 & Nepali              & 0.8733        \\
-                                         &                     &               &                     &                     &               & GOM                 & Tamil               & 0.8974        \\
-                                         &                     &               &                     &                     &               & GOM                 & Sindhi              & 0.9129        \\
-                                         &                     &               &                     &                     &               & Kannada             & Nepali              & 0.9748        \\
-                                         &                     &               &                     &                     &               & Kannada             & Tamil               & 0.9743        \\
-                                         &                     &               &                     &                     &               & Kannada             & Sindhi              & 0.9615        \\
-                                         &                     &               &                     &                     &               & Nepali              & Tamil               & 0.9673        \\
-                                         &                     &               &                     &                     &               & Nepali              & Sindhi              & 0.9694        \\
-                                         &                     &               &                     &                     &               & Tamil               & Sindhi              & 0.9570        \\
-            \bottomrule
-        \end{tabular}
-    \end{table*}
-
-    \begin{table*}
-        [p]
-        \centering
-        \caption{Pairwise Language Similarity Results for Qwen}
-        \label{tab:qwen-sim} \tiny
-        \setlength{\tabcolsep}{3.2pt}
-        \renewcommand{\arraystretch}{0.9}
-        \begin{tabular}{llr@{\hspace{12pt}}llr@{\hspace{12pt}}llr}
-            \toprule \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} & \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} & \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} \\
-            \midrule Acholi              & Luganda             & 0.9032        & Soga                & Akan                & 0.8013        & Norwegian           & Tamil               & 0.0638        \\
-            Acholi                       & Masaaba             & 0.8999        & Soga                & Ewe                 & 0.7677        & Norwegian           & Sindhi              & -0.1435       \\
-            Acholi                       & Nyankole            & 0.9017        & Soga                & Dagbani             & 0.7984        & Slovak              & Serbian             & 0.7814        \\
-            Acholi                       & Soga                & 0.9156        & Soga                & Norwegian           & 0.4243        & Slovak              & Bulgarian           & -0.0556       \\
-            Acholi                       & Akan                & 0.8560        & Soga                & Slovak              & 0.6069        & Slovak              & Czech               & 0.8998        \\
-            Acholi                       & Ewe                 & 0.8222        & Soga                & Serbian             & 0.6037        & Slovak              & Turkish             & 0.4565        \\
-            Acholi                       & Dagbani             & 0.8661        & Soga                & Bulgarian           & -0.1385       & Slovak              & Persian             & 0.0109        \\
-            Acholi                       & Norwegian           & 0.5413        & Soga                & Czech               & 0.5782        & Slovak              & Vietnamese          & 0.4326        \\
-            Acholi                       & Slovak              & 0.6836        & Soga                & Turkish             & 0.5183        & Slovak              & Indonesian          & 0.5967        \\
-            Acholi                       & Serbian             & 0.6754        & Soga                & Persian             & -0.1705       & Slovak              & Assamese            & 0.0197        \\
-            Acholi                       & Bulgarian           & -0.1190       & Soga                & Vietnamese          & 0.3392        & Slovak              & Dogri               & 0.0093        \\
-            Acholi                       & Czech               & 0.6592        & Soga                & Indonesian          & 0.6734        & Slovak              & GOM                 & 0.0154        \\
-            Acholi                       & Turkish             & 0.5688        & Soga                & Assamese            & -0.0245       & Slovak              & Kannada             & -0.0578       \\
-            Acholi                       & Persian             & -0.1206       & Soga                & Dogri               & -0.0189       & Slovak              & Nepali              & 0.0009        \\
-            Acholi                       & Vietnamese          & 0.4115        & Soga                & GOM                 & -0.0131       & Slovak              & Tamil               & -0.0169       \\
-            Acholi                       & Indonesian          & 0.7315        & Soga                & Kannada             & -0.1038       & Slovak              & Sindhi              & -0.1311       \\
-            Acholi                       & Assamese            & 0.0140        & Soga                & Nepali              & -0.0210       & Serbian             & Bulgarian           & 0.0535        \\
-            Acholi                       & Dogri               & 0.0240        & Soga                & Tamil               & -0.0429       & Serbian             & Czech               & 0.7835        \\
-            Acholi                       & GOM                 & 0.0298        & Soga                & Sindhi              & -0.1973       & Serbian             & Turkish             & 0.5159        \\
-            Acholi                       & Kannada             & -0.0689       & Akan                & Ewe                 & 0.9228        & Serbian             & Persian             & 0.0062        \\
-            Acholi                       & Nepali              & 0.0193        & Akan                & Dagbani             & 0.9146        & Serbian             & Vietnamese          & 0.3730        \\
-            Acholi                       & Tamil               & -0.0099       & Akan                & Norwegian           & 0.4740        & Serbian             & Indonesian          & 0.6370        \\
-            Acholi                       & Sindhi              & -0.1770       & Akan                & Slovak              & 0.6071        & Serbian             & Assamese            & 0.0327        \\
-            Luganda                      & Masaaba             & 0.9396        & Akan                & Serbian             & 0.5800        & Serbian             & Dogri               & 0.0389        \\
-            Luganda                      & Nyankole            & 0.9606        & Akan                & Bulgarian           & -0.1176       & Serbian             & GOM                 & 0.0419        \\
-            Luganda                      & Soga                & 0.9566        & Akan                & Czech               & 0.5705        & Serbian             & Kannada             & -0.0238       \\
-            Luganda                      & Akan                & 0.7954        & Akan                & Turkish             & 0.5255        & Serbian             & Nepali              & 0.0340        \\
-            Luganda                      & Ewe                 & 0.7622        & Akan                & Persian             & -0.0520       & Serbian             & Tamil               & 0.0105        \\
-            Luganda                      & Dagbani             & 0.7926        & Akan                & Vietnamese          & 0.3808        & Serbian             & Sindhi              & -0.1269       \\
-            Luganda                      & Norwegian           & 0.4107        & Akan                & Indonesian          & 0.6051        & Bulgarian           & Czech               & -0.0469       \\
-            Luganda                      & Slovak              & 0.5889        & Akan                & Assamese            & 0.0645        & Bulgarian           & Turkish             & 0.3238        \\
-            Luganda                      & Serbian             & 0.5881        & Akan                & Dogri               & 0.0634        & Bulgarian           & Persian             & 0.2283        \\
-            Luganda                      & Bulgarian           & -0.1366       & Akan                & GOM                 & 0.0662        & Bulgarian           & Vietnamese          & 0.0847        \\
-            Luganda                      & Czech               & 0.5593        & Akan                & Kannada             & -0.0154       & Bulgarian           & Indonesian          & -0.0130       \\
-            Luganda                      & Turkish             & 0.5178        & Akan                & Nepali              & 0.0546        & Bulgarian           & Assamese            & 0.1325        \\
-            Luganda                      & Persian             & -0.1685       & Akan                & Tamil               & 0.0460        & Bulgarian           & Dogri               & 0.1566        \\
-            Luganda                      & Vietnamese          & 0.3290        & Akan                & Sindhi              & -0.0857       & Bulgarian           & GOM                 & 0.1729        \\
-            Luganda                      & Indonesian          & 0.6616        & Ewe                 & Dagbani             & 0.9394        & Bulgarian           & Kannada             & 0.1220        \\
-            Luganda                      & Assamese            & -0.0245       & Ewe                 & Norwegian           & 0.4382        & Bulgarian           & Nepali              & 0.1092        \\
-            Luganda                      & Dogri               & -0.0205       & Ewe                 & Slovak              & 0.5980        & Bulgarian           & Tamil               & 0.1232        \\
-            Luganda                      & GOM                 & -0.0152       & Ewe                 & Serbian             & 0.5574        & Bulgarian           & Sindhi              & 0.2188        \\
-            Luganda                      & Kannada             & -0.1017       & Ewe                 & Bulgarian           & -0.1163       & Czech               & Turkish             & 0.4440        \\
-            Luganda                      & Nepali              & -0.0252       & Ewe                 & Czech               & 0.5549        & Czech               & Persian             & 0.0176        \\
-            Luganda                      & Tamil               & -0.0443       & Ewe                 & Turkish             & 0.5142        & Czech               & Vietnamese          & 0.4146        \\
-            Luganda                      & Sindhi              & -0.1888       & Ewe                 & Persian             & -0.0257       & Czech               & Indonesian          & 0.6197        \\
-            Masaaba                      & Nyankole            & 0.9435        & Ewe                 & Vietnamese          & 0.4022        & Czech               & Assamese            & 0.0123        \\
-            Masaaba                      & Soga                & 0.9501        & Ewe                 & Indonesian          & 0.5569        & Czech               & Dogri               & 0.0136        \\
-            Masaaba                      & Akan                & 0.7790        & Ewe                 & Assamese            & 0.0729        & Czech               & GOM                 & 0.0193        \\
-            Masaaba                      & Ewe                 & 0.7454        & Ewe                 & Dogri               & 0.0711        & Czech               & Kannada             & -0.0500       \\
-            Masaaba                      & Dagbani             & 0.7757        & Ewe                 & GOM                 & 0.0765        & Czech               & Nepali              & 0.0065        \\
-            Masaaba                      & Norwegian           & 0.4073        & Ewe                 & Kannada             & 0.0158        & Czech               & Tamil               & -0.0149       \\
-            Masaaba                      & Slovak              & 0.5974        & Ewe                 & Nepali              & 0.0509        & Czech               & Sindhi              & -0.1421       \\
-            Masaaba                      & Serbian             & 0.5927        & Ewe                 & Tamil               & 0.0485        & Turkish             & Persian             & 0.1253        \\
-            Masaaba                      & Bulgarian           & -0.1365       & Ewe                 & Sindhi              & -0.0361       & Turkish             & Vietnamese          & 0.2354        \\
-            Masaaba                      & Czech               & 0.5690        & Dagbani             & Norwegian           & 0.4865        & Turkish             & Indonesian          & 0.5355        \\
-            Masaaba                      & Turkish             & 0.5040        & Dagbani             & Slovak              & 0.6247        & Turkish             & Assamese            & 0.0888        \\
-            Masaaba                      & Persian             & -0.1836       & Dagbani             & Serbian             & 0.6000        & Turkish             & Dogri               & 0.1027        \\
-            Masaaba                      & Vietnamese          & 0.3439        & Dagbani             & Bulgarian           & -0.0952       & Turkish             & GOM                 & 0.0928        \\
-            Masaaba                      & Indonesian          & 0.6605        & Dagbani             & Czech               & 0.5880        & Turkish             & Kannada             & 0.0907        \\
-            Masaaba                      & Assamese            & -0.0359       & Dagbani             & Turkish             & 0.5445        & Turkish             & Nepali              & 0.0884        \\
-            Masaaba                      & Dogri               & -0.0273       & Dagbani             & Persian             & -0.0204       & Turkish             & Tamil               & 0.1202        \\
-            Masaaba                      & GOM                 & -0.0213       & Dagbani             & Vietnamese          & 0.4059        & Turkish             & Sindhi              & 0.0719        \\
-            Masaaba                      & Kannada             & -0.1168       & Dagbani             & Indonesian          & 0.6194        & Persian             & Vietnamese          & 0.1547        \\
-            Masaaba                      & Nepali              & -0.0257       & Dagbani             & Assamese            & 0.0651        & Persian             & Indonesian          & -0.0365       \\
-            Masaaba                      & Tamil               & -0.0502       & Dagbani             & Dogri               & 0.0711        & Persian             & Assamese            & 0.1280        \\
-            Masaaba                      & Sindhi              & -0.2122       & Dagbani             & GOM                 & 0.0762        & Persian             & Dogri               & 0.1062        \\
-            Nyankole                     & Soga                & 0.9572        & Dagbani             & Kannada             & 0.0034        & Persian             & GOM                 & 0.0957        \\
-            Nyankole                     & Akan                & 0.7922        & Dagbani             & Nepali              & 0.0589        & Persian             & Kannada             & 0.1033        \\
-            Nyankole                     & Ewe                 & 0.7559        & Dagbani             & Tamil               & 0.0383        & Persian             & Nepali              & 0.0871        \\
-            Nyankole                     & Dagbani             & 0.7826        & Dagbani             & Sindhi              & -0.0440       & Persian             & Tamil               & 0.0939        \\
-            Nyankole                     & Norwegian           & 0.4081        & Norwegian           & Slovak              & 0.4963        & Persian             & Sindhi              & 0.8331        \\
-            Nyankole                     & Slovak              & 0.5919        & Norwegian           & Serbian             & 0.5330        & Vietnamese          & Indonesian          & 0.4023        \\
-            Nyankole                     & Serbian             & 0.5909        & Norwegian           & Bulgarian           & 0.0206        & Vietnamese          & Assamese            & 0.1507        \\
-            Nyankole                     & Bulgarian           & -0.1383       & Norwegian           & Czech               & 0.5020        & Vietnamese          & Dogri               & 0.1937        \\
-            Nyankole                     & Czech               & 0.5627        & Norwegian           & Turkish             & 0.4590        & Vietnamese          & GOM                 & 0.1838        \\
-            Nyankole                     & Turkish             & 0.5121        & Norwegian           & Persian             & -0.0656       & Vietnamese          & Kannada             & 0.0383        \\
-            Nyankole                     & Persian             & -0.1774       & Norwegian           & Vietnamese          & 0.2903        & Vietnamese          & Nepali              & 0.1438        \\
-            Nyankole                     & Vietnamese          & 0.3303        & Norwegian           & Indonesian          & 0.5251        & Vietnamese          & Tamil               & 0.0943        \\
-            Nyankole                     & Indonesian          & 0.6598        & Norwegian           & Assamese            & 0.0799        & Vietnamese          & Sindhi              & 0.0603        \\
-            Nyankole                     & Assamese            & -0.0282       & Norwegian           & Dogri               & 0.0939        & Indonesian          & Assamese            & 0.0455        \\
-            Nyankole                     & Dogri               & -0.0232       & Norwegian           & GOM                 & 0.0985        & Indonesian          & Dogri               & 0.1017        \\
-            Nyankole                     & GOM                 & -0.0188       & Norwegian           & Kannada             & 0.0694        & Indonesian          & GOM                 & 0.0884        \\
-            Nyankole                     & Kannada             & -0.1069       & Norwegian           & Nepali              & 0.0900        & Indonesian          & Kannada             & -0.0054       \\
-            Nyankole                     & Nepali              & -0.0263       &                     &                     &               & Indonesian          & Nepali              & 0.1034        \\
-            Nyankole                     & Tamil               & -0.0478       &                     &                     &               & Indonesian          & Tamil               & 0.0495        \\
-            Nyankole                     & Sindhi              & -0.1994       &                     &                     &               & Indonesian          & Sindhi              & -0.1349       \\
-                                         &                     &               &                     &                     &               & Assamese            & Dogri               & 0.5612        \\
-                                         &                     &               &                     &                     &               & Assamese            & GOM                 & 0.5569        \\
-                                         &                     &               &                     &                     &               & Assamese            & Kannada             & 0.4611        \\
-                                         &                     &               &                     &                     &               & Assamese            & Nepali              & 0.5363        \\
-                                         &                     &               &                     &                     &               & Assamese            & Tamil               & 0.4478        \\
-                                         &                     &               &                     &                     &               & Assamese            & Sindhi              & 0.1733        \\
-                                         &                     &               &                     &                     &               & Dogri               & GOM                 & 0.9543        \\
-                                         &                     &               &                     &                     &               & Dogri               & Kannada             & 0.4958        \\
-                                         &                     &               &                     &                     &               & Dogri               & Nepali              & 0.9206        \\
-                                         &                     &               &                     &                     &               & Dogri               & Tamil               & 0.5200        \\
-                                         &                     &               &                     &                     &               & Dogri               & Sindhi              & 0.1253        \\
-                                         &                     &               &                     &                     &               & GOM                 & Kannada             & 0.5448        \\
-                                         &                     &               &                     &                     &               & GOM                 & Nepali              & 0.8825        \\
-                                         &                     &               &                     &                     &               & GOM                 & Tamil               & 0.5214        \\
-                                         &                     &               &                     &                     &               & GOM                 & Sindhi              & 0.1177        \\
-                                         &                     &               &                     &                     &               & Kannada             & Nepali              & 0.4448        \\
-                                         &                     &               &                     &                     &               & Kannada             & Tamil               & 0.5919        \\
-                                         &                     &               &                     &                     &               & Kannada             & Sindhi              & 0.1718        \\
-                                         &                     &               &                     &                     &               & Nepali              & Tamil               & 0.4909        \\
-                                         &                     &               &                     &                     &               & Nepali              & Sindhi              & 0.1075        \\
-                                         &                     &               &                     &                     &               & Tamil               & Sindhi              & 0.1407        \\
-            \bottomrule
-        \end{tabular}
-    \end{table*}
-
-    \begin{table*}
-        [p]
-        \centering
-        \caption{Pairwise Language Similarity Results for XLM-RoBERTa}
-        \label{tab:xlmr-sim} \tiny
-        \setlength{\tabcolsep}{3.2pt}
-        \renewcommand{\arraystretch}{0.9}
-        \begin{tabular}{llr@{\hspace{12pt}}llr@{\hspace{12pt}}llr}
-            \toprule \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} & \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} & \textbf{Language 1} & \textbf{Language 2} & \textbf{Sim.} \\
-            \midrule Acholi              & Luganda             & 0.9965        & Soga                & Akan                & 0.9943        & Norwegian           & Tamil               & 0.9964        \\
-            Acholi                       & Masaaba             & 0.9962        & Soga                & Ewe                 & 0.9940        & Norwegian           & Sindhi              & 0.9949        \\
-            Acholi                       & Nyankole            & 0.9967        & Soga                & Dagbani             & 0.9953        & Slovak              & Serbian             & 0.9979        \\
-            Acholi                       & Soga                & 0.9966        & Soga                & Norwegian           & 0.9899        & Slovak              & Bulgarian           & 0.9976        \\
-            Acholi                       & Akan                & 0.9940        & Soga                & Slovak              & 0.9888        & Slovak              & Czech               & 0.9987        \\
-            Acholi                       & Ewe                 & 0.9939        & Soga                & Serbian             & 0.9902        & Slovak              & Turkish             & 0.9969        \\
-            Acholi                       & Dagbani             & 0.9953        & Soga                & Bulgarian           & 0.9891        & Slovak              & Persian             & 0.9970        \\
-            Acholi                       & Norwegian           & 0.9894        & Soga                & Czech               & 0.9884        & Slovak              & Vietnamese          & 0.9975        \\
-            Acholi                       & Slovak              & 0.9882        & Soga                & Turkish             & 0.9890        & Slovak              & Indonesian          & 0.9974        \\
-            Acholi                       & Serbian             & 0.9895        & Soga                & Persian             & 0.9876        & Slovak              & Assamese            & 0.9947        \\
-            Acholi                       & Bulgarian           & 0.9883        & Soga                & Vietnamese          & 0.9892        & Slovak              & Dogri               & 0.9941        \\
-            Acholi                       & Czech               & 0.9877        & Soga                & Indonesian          & 0.9898        & Slovak              & GOM                 & 0.9938        \\
-            Acholi                       & Turkish             & 0.9881        & Soga                & Assamese            & 0.9904        & Slovak              & Kannada             & 0.9953        \\
-            Acholi                       & Persian             & 0.9870        & Soga                & Dogri               & 0.9933        & Slovak              & Nepali              & 0.9954        \\
-            Acholi                       & Vietnamese          & 0.9886        & Soga                & GOM                 & 0.9932        & Slovak              & Tamil               & 0.9957        \\
-            Acholi                       & Indonesian          & 0.9889        & Soga                & Kannada             & 0.9897        & Slovak              & Sindhi              & 0.9947        \\
-            Acholi                       & Assamese            & 0.9892        & Soga                & Nepali              & 0.9909        & Serbian             & Bulgarian           & 0.9977        \\
-            Acholi                       & Dogri               & 0.9927        & Soga                & Tamil               & 0.9894        & Serbian             & Czech               & 0.9978        \\
-            Acholi                       & GOM                 & 0.9923        & Soga                & Sindhi              & 0.9900        & Serbian             & Turkish             & 0.9971        \\
-            Acholi                       & Kannada             & 0.9882        & Akan                & Ewe                 & 0.9963        & Serbian             & Persian             & 0.9967        \\
-            Acholi                       & Nepali              & 0.9896        & Akan                & Dagbani             & 0.9966        & Serbian             & Vietnamese          & 0.9973        \\
-            Acholi                       & Tamil               & 0.9883        & Akan                & Norwegian           & 0.9882        & Serbian             & Indonesian          & 0.9974        \\
-            Acholi                       & Sindhi              & 0.9891        & Akan                & Slovak              & 0.9873        & Serbian             & Assamese            & 0.9949        \\
-            Luganda                      & Masaaba             & 0.9968        & Akan                & Serbian             & 0.9885        & Serbian             & Dogri               & 0.9944        \\
-            Luganda                      & Nyankole            & 0.9971        & Akan                & Bulgarian           & 0.9877        & Serbian             & GOM                 & 0.9939        \\
-            Luganda                      & Soga                & 0.9973        & Akan                & Czech               & 0.9868        & Serbian             & Kannada             & 0.9959        \\
-            Luganda                      & Akan                & 0.9950        & Akan                & Turkish             & 0.9876        & Serbian             & Nepali              & 0.9960        \\
-            Luganda                      & Ewe                 & 0.9946        & Akan                & Persian             & 0.9863        & Serbian             & Tamil               & 0.9959        \\
-            Luganda                      & Dagbani             & 0.9957        & Akan                & Vietnamese          & 0.9876        & Serbian             & Sindhi              & 0.9953        \\
-            Luganda                      & Norwegian           & 0.9903        & Akan                & Indonesian          & 0.9881        & Bulgarian           & Czech               & 0.9973        \\
-            Luganda                      & Slovak              & 0.9893        & Akan                & Assamese            & 0.9885        & Bulgarian           & Turkish             & 0.9969        \\
-            Luganda                      & Serbian             & 0.9906        & Akan                & Dogri               & 0.9910        & Bulgarian           & Persian             & 0.9975        \\
-            Luganda                      & Bulgarian           & 0.9896        & Akan                & GOM                 & 0.9913        & Bulgarian           & Vietnamese          & 0.9976        \\
-            Luganda                      & Czech               & 0.9888        & Akan                & Kannada             & 0.9880        & Bulgarian           & Indonesian          & 0.9975        \\
-            Luganda                      & Turkish             & 0.9895        & Akan                & Nepali              & 0.9891        & Bulgarian           & Assamese            & 0.9954        \\
-            Luganda                      & Persian             & 0.9881        & Akan                & Tamil               & 0.9872        & Bulgarian           & Dogri               & 0.9949        \\
-            Luganda                      & Vietnamese          & 0.9896        & Akan                & Sindhi              & 0.9883        & Bulgarian           & GOM                 & 0.9942        \\
-            Luganda                      & Indonesian          & 0.9903        & Ewe                 & Dagbani             & 0.9959        & Bulgarian           & Kannada             & 0.9964        \\
-            Luganda                      & Assamese            & 0.9907        & Ewe                 & Norwegian           & 0.9879        & Bulgarian           & Nepali              & 0.9966        \\
-            Luganda                      & Dogri               & 0.9934        & Ewe                 & Slovak              & 0.9871        & Bulgarian           & Tamil               & 0.9968        \\
-            Luganda                      & GOM                 & 0.9935        & Ewe                 & Serbian             & 0.9884        & Bulgarian           & Sindhi              & 0.9948        \\
-            Luganda                      & Kannada             & 0.9901        & Ewe                 & Bulgarian           & 0.9876        & Czech               & Turkish             & 0.9969        \\
-            Luganda                      & Nepali              & 0.9912        & Ewe                 & Czech               & 0.9868        & Czech               & Persian             & 0.9969        \\
-            Luganda                      & Tamil               & 0.9898        & Ewe                 & Turkish             & 0.9874        & Czech               & Vietnamese          & 0.9973        \\
-            Luganda                      & Sindhi              & 0.9903        & Ewe                 & Persian             & 0.9859        & Czech               & Indonesian          & 0.9973        \\
-            Masaaba                      & Nyankole            & 0.9968        & Ewe                 & Vietnamese          & 0.9875        & Czech               & Assamese            & 0.9944        \\
-            Masaaba                      & Soga                & 0.9969        & Ewe                 & Indonesian          & 0.9876        & Czech               & Dogri               & 0.9939        \\
-            Masaaba                      & Akan                & 0.9940        & Ewe                 & Assamese            & 0.9883        & Czech               & GOM                 & 0.9936        \\
-            Masaaba                      & Ewe                 & 0.9936        & Ewe                 & Dogri               & 0.9908        & Czech               & Kannada             & 0.9951        \\
-            Masaaba                      & Dagbani             & 0.9953        & Ewe                 & GOM                 & 0.9904        & Czech               & Nepali              & 0.9951        \\
-            Masaaba                      & Norwegian           & 0.9890        & Ewe                 & Kannada             & 0.9877        & Czech               & Tamil               & 0.9960        \\
-            Masaaba                      & Slovak              & 0.9879        & Ewe                 & Nepali              & 0.9886        & Czech               & Sindhi              & 0.9947        \\
-            Masaaba                      & Serbian             & 0.9894        & Ewe                 & Tamil               & 0.9871        & Turkish             & Persian             & 0.9974        \\
-            Masaaba                      & Bulgarian           & 0.9882        & Ewe                 & Sindhi              & 0.9879        & Turkish             & Vietnamese          & 0.9974        \\
-            Masaaba                      & Czech               & 0.9875        & Dagbani             & Norwegian           & 0.9890        & Turkish             & Indonesian          & 0.9977        \\
-            Masaaba                      & Turkish             & 0.9881        & Dagbani             & Slovak              & 0.9881        & Turkish             & Assamese            & 0.9951        \\
-            Masaaba                      & Persian             & 0.9867        & Dagbani             & Serbian             & 0.9895        & Turkish             & Dogri               & 0.9944        \\
-            Masaaba                      & Vietnamese          & 0.9883        & Dagbani             & Bulgarian           & 0.9886        & Turkish             & GOM                 & 0.9940        \\
-            Masaaba                      & Indonesian          & 0.9890        & Dagbani             & Czech               & 0.9877        & Turkish             & Kannada             & 0.9963        \\
-            Masaaba                      & Assamese            & 0.9895        & Dagbani             & Turkish             & 0.9884        & Turkish             & Nepali              & 0.9960        \\
-            Masaaba                      & Dogri               & 0.9926        & Dagbani             & Persian             & 0.9871        & Turkish             & Tamil               & 0.9965        \\
-            Masaaba                      & GOM                 & 0.9926        & Dagbani             & Vietnamese          & 0.9885        & Turkish             & Sindhi              & 0.9952        \\
-            Masaaba                      & Kannada             & 0.9887        & Dagbani             & Indonesian          & 0.9889        & Persian             & Vietnamese          & 0.9979        \\
-            Masaaba                      & Nepali              & 0.9901        & Dagbani             & Assamese            & 0.9893        & Persian             & Indonesian          & 0.9976        \\
-            Masaaba                      & Tamil               & 0.9884        & Dagbani             & Dogri               & 0.9924        & Persian             & Assamese            & 0.9950        \\
-            Masaaba                      & Sindhi              & 0.9892        & Dagbani             & GOM                 & 0.9923        & Persian             & Dogri               & 0.9948        \\
-            Nyankole                     & Soga                & 0.9972        & Dagbani             & Kannada             & 0.9887        & Persian             & GOM                 & 0.9942        \\
-            Nyankole                     & Akan                & 0.9943        & Dagbani             & Nepali              & 0.9900        & Persian             & Kannada             & 0.9961        \\
-            Nyankole                     & Ewe                 & 0.9940        & Dagbani             & Tamil               & 0.9883        & Persian             & Nepali              & 0.9959        \\
-            Nyankole                     & Dagbani             & 0.9953        & Dagbani             & Sindhi              & 0.9890        & Persian             & Tamil               & 0.9966        \\
-            Nyankole                     & Norwegian           & 0.9897        & Norwegian           & Slovak              & 0.9974        & Persian             & Sindhi              & 0.9954        \\
-            Nyankole                     & Slovak              & 0.9886        & Norwegian           & Serbian             & 0.9975        & Vietnamese          & Indonesian          & 0.9983        \\
-            Nyankole                     & Serbian             & 0.9900        & Norwegian           & Bulgarian           & 0.9978        & Vietnamese          & Assamese            & 0.9952        \\
-            Nyankole                     & Bulgarian           & 0.9887        & Norwegian           & Czech               & 0.9972        & Vietnamese          & Dogri               & 0.9949        \\
-            Nyankole                     & Czech               & 0.9881        & Norwegian           & Turkish             & 0.9972        & Vietnamese          & GOM                 & 0.9943        \\
-            Nyankole                     & Turkish             & 0.9887        & Norwegian           & Persian             & 0.9973        & Vietnamese          & Kannada             & 0.9963        \\
-            Nyankole                     & Persian             & 0.9873        & Norwegian           & Vietnamese          & 0.9976        & Vietnamese          & Nepali              & 0.9961        \\
-            Nyankole                     & Vietnamese          & 0.9889        & Norwegian           & Indonesian          & 0.9976        & Vietnamese          & Tamil               & 0.9967        \\
-            Nyankole                     & Indonesian          & 0.9896        & Norwegian           & Assamese            & 0.9948        & Vietnamese          & Sindhi              & 0.9951        \\
-            Nyankole                     & Assamese            & 0.9899        & Norwegian           & Dogri               & 0.9945        & Indonesian          & Assamese            & 0.9954        \\
-            Nyankole                     & Dogri               & 0.9930        & Norwegian           & GOM                 & 0.9941        & Indonesian          & Dogri               & 0.9949        \\
-            Nyankole                     & GOM                 & 0.9929        & Norwegian           & Kannada             & 0.9955        & Indonesian          & GOM                 & 0.9944        \\
-            Nyankole                     & Kannada             & 0.9892        & Norwegian           & Nepali              & 0.9959        & Indonesian          & Kannada             & 0.9966        \\
-            Nyankole                     & Nepali              & 0.9905        &                     &                     &               & Indonesian          & Nepali              & 0.9963        \\
-            Nyankole                     & Tamil               & 0.9890        &                     &                     &               & Indonesian          & Tamil               & 0.9969        \\
-            Nyankole                     & Sindhi              & 0.9896        &                     &                     &               & Indonesian          & Sindhi              & 0.9952        \\
-                                         &                     &               &                     &                     &               & Assamese            & Dogri               & 0.9955        \\
-                                         &                     &               &                     &                     &               & Assamese            & GOM                 & 0.9958        \\
-                                         &                     &               &                     &                     &               & Assamese            & Kannada             & 0.9960        \\
-                                         &                     &               &                     &                     &               & Assamese            & Nepali              & 0.9969        \\
-                                         &                     &               &                     &                     &               & Assamese            & Tamil               & 0.9959        \\
-                                         &                     &               &                     &                     &               & Assamese            & Sindhi              & 0.9959        \\
-                                         &                     &               &                     &                     &               & Dogri               & GOM                 & 0.9980        \\
-                                         &                     &               &                     &                     &               & Dogri               & Kannada             & 0.9952        \\
-                                         &                     &               &                     &                     &               & Dogri               & Nepali              & 0.9968        \\
-                                         &                     &               &                     &                     &               & Dogri               & Tamil               & 0.9952        \\
-                                         &                     &               &                     &                     &               & Dogri               & Sindhi              & 0.9950        \\
-                                         &                     &               &                     &                     &               & GOM                 & Kannada             & 0.9950        \\
-                                         &                     &               &                     &                     &               & GOM                 & Nepali              & 0.9964        \\
-                                         &                     &               &                     &                     &               & GOM                 & Tamil               & 0.9950        \\
-                                         &                     &               &                     &                     &               & GOM                 & Sindhi              & 0.9955        \\
-                                         &                     &               &                     &                     &               & Kannada             & Nepali              & 0.9973        \\
-                                         &                     &               &                     &                     &               & Kannada             & Tamil               & 0.9975        \\
-                                         &                     &               &                     &                     &               & Kannada             & Sindhi              & 0.9959        \\
-                                         &                     &               &                     &                     &               & Nepali              & Tamil               & 0.9970        \\
-                                         &                     &               &                     &                     &               & Nepali              & Sindhi              & 0.9962        \\
-                                         &                     &               &                     &                     &               & Tamil               & Sindhi              & 0.9960        \\
-            \bottomrule
-        \end{tabular}
-    \end{table*}
-
-    \begin{figure*}[t]
-        \includegraphics[width=\linewidth]{
-            multilingual_models_embedding_space.png
-        }
-        \caption{A minimal working example to demonstrate how to place two
-        images side-by-side.}
-        \label{fig:embedd}
-    \end{figure*}
-
-    \begin{figure*}[t]
-        \includegraphics[width=\linewidth]{lda_topic_dist.png}
-        \caption{LDA topic categorization distribution}
-        \label{lda}
-    \end{figure*}
-
     \begin{table*}
         [t]
         \centering
-        \begin{tabular}{lllrrr}
-            \toprule   & Language   & Comparison             & Dimension 1 & Dimension 2 & Dimension 3 \\
-            \midrule 0 & Acholi     & DeBERTa vs Qwen        & 0.999996    & 0.994984    & 0.996444    \\
-            1          & Acholi     & DeBERTa vs XLM-RoBERTa & 0.996180    & 0.983579    & 0.979210    \\
-            2          & Luganda    & DeBERTa vs Qwen        & 0.997958    & 0.996214    & 0.992004    \\
-            3          & Luganda    & DeBERTa vs XLM-RoBERTa & 0.992680    & 0.980998    & 0.978608    \\
-            4          & Masaaba    & DeBERTa vs Qwen        & 0.996729    & 0.994966    & 0.990517    \\
-            5          & Masaaba    & DeBERTa vs XLM-RoBERTa & 0.993225    & 0.980985    & 0.979801    \\
-            6          & Nyankole   & DeBERTa vs Qwen        & 0.994315    & 0.991878    & 0.984842    \\
-            7          & Nyankole   & DeBERTa vs XLM-RoBERTa & 0.988397    & 0.982236    & 0.973999    \\
-            8          & Soga       & DeBERTa vs Qwen        & 0.996412    & 0.994938    & 0.989129    \\
-            9          & Soga       & DeBERTa vs XLM-RoBERTa & 0.992065    & 0.984717    & 0.972391    \\
-            10         & Akan       & DeBERTa vs Qwen        & 0.988052    & 0.992737    & 0.988121    \\
-            11         & Akan       & DeBERTa vs XLM-RoBERTa & 0.988035    & 0.983507    & 0.979119    \\
-            12         & Ewe        & DeBERTa vs Qwen        & 0.992485    & 0.988232    & 0.986231    \\
-            13         & Ewe        & DeBERTa vs XLM-RoBERTa & 0.985299    & 0.987757    & 0.976501    \\
-            14         & Dagbani    & DeBERTa vs Qwen        & 0.992607    & 0.984602    & 0.984641    \\
-            15         & Dagbani    & DeBERTa vs XLM-RoBERTa & 0.990721    & 0.978886    & 0.982787    \\
-            16         & Norwegian  & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            17         & Norwegian  & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            18         & Slovak     & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            19         & Slovak     & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            20         & Serbian    & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            21         & Serbian    & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            22         & Bulgarian  & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            23         & Bulgarian  & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            24         & Czech      & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            25         & Czech      & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            26         & Turkish    & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            27         & Turkish    & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            28         & Persian    & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            29         & Persian    & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            30         & Vietnamese & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            31         & Vietnamese & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            32         & Indonesian & DeBERTa vs Qwen        & 1.000000    & 1.000000    & 1.000000    \\
-            33         & Indonesian & DeBERTa vs XLM-RoBERTa & 1.000000    & 1.000000    & 1.000000    \\
-            34         & Assamese   & DeBERTa vs Qwen        & 0.998580    & 0.998028    & 0.997125    \\
-            35         & Assamese   & DeBERTa vs XLM-RoBERTa & 0.992181    & 0.993391    & 0.987680    \\
-            36         & Dogri      & DeBERTa vs Qwen        & 0.998329    & 0.998787    & 0.997214    \\
-            37         & Dogri      & DeBERTa vs XLM-RoBERTa & 0.992667    & 0.989423    & 0.984441    \\
-            38         & GOM        & DeBERTa vs Qwen        & 0.998587    & 0.998678    & 0.997664    \\
-            39         & GOM        & DeBERTa vs XLM-RoBERTa & 0.993198    & 0.991190    & 0.983822    \\
-            40         & Kannada    & DeBERTa vs Qwen        & 0.994520    & 0.976164    & 0.971726    \\
-            41         & Kannada    & DeBERTa vs XLM-RoBERTa & 0.992557    & 0.988733    & 0.984590    \\
-            42         & Nepali     & DeBERTa vs Qwen        & 0.998997    & 0.998740    & 0.998223    \\
-            43         & Nepali     & DeBERTa vs XLM-RoBERTa & 0.991894    & 0.992935    & 0.986940    \\
-            44         & Tamil      & DeBERTa vs Qwen        & 0.984171    & 0.978970    & 0.974888    \\
-            45         & Tamil      & DeBERTa vs XLM-RoBERTa & 0.991453    & 0.987195    & 0.984323    \\
-            46         & Sindhi     & DeBERTa vs Qwen        & 0.998605    & 0.999204    & 0.998230    \\
-            47         & Sindhi     & DeBERTa vs XLM-RoBERTa & 0.992767    & 0.991836    & 0.985045    \\
+        \footnotesize
+        \setlength{\tabcolsep}{4pt}
+        \caption{Full list of languages and number of loaded instances.}
+        \label{tab:languages}
+        \begin{tabular}{lr @{\hspace{14pt}} lr @{\hspace{14pt}} lr}
+            \toprule \textbf{Language} & \textbf{Count} & \textbf{Language} & \textbf{Count} & \textbf{Language} & \textbf{Count} \\
+            \midrule Acholi            & 4108           & Amharic           & 38022          & Buginese          & 100            \\
+            Luganda                    & 5555           & Oromo             & 38185          & Bulgarian         & 100            \\
+            Masaaba                    & 6867           & Sidama            & 38752          & Cantonese         & 100            \\
+            Nyankole                   & 6783           & Tigrinya          & 40856          & Catalan           & 100            \\
+            Soga                       & 6219           & Wolaytta          & 41833          & Gujarati          & 100            \\
+            Akan                       & 10107          & Amazight          & 1002           & Hungarian         & 100            \\
+            Ewe                        & 18861          & Yoruba proverb    & 578            & Kannada           & 99             \\
+            Dagbani                    & 14231          & Igbo              & 5              & Konkani           & 100            \\
+            Dagaare                    & 15071          & Luyia             & 20042          & Luxembourgish     & 100            \\
+            Ikposo                     & 14415          & Rukiga            & 8              & Malayalam         & 100            \\
+            Fula                       & 19132          & Egyptian Arabic   & 100            & Marathi           & 100            \\
+            Lingala                    & 14400          & Levantine Arabic  & 200            & Mongondow         & 99             \\
+            Shona                      & 14109          & Moroccan Arabic   & 100            & Nepali            & 100            \\
+            Malagasy                   & 18526          & Sudanese Arabic   & 100            & Serbian           & 100            \\
+            Assamese                   & 100            & Sindhi            & 100            & Thai              & 100            \\
+            Belarusian                 & 99             & Sinhala           & 100            & Tunisian Arabic   & 100            \\
+            Swahili                    & 100            & Telugu            & 94             & Ukrainian         & 100            \\
+            Tamil                      & 100            & Urdu              & 100            & Uzbek             & 100            \\
+            Yoruba                     & 100            &                   &                &                   &                \\
             \bottomrule
         \end{tabular}
-        \caption{CCA for each language against each model}
-        \label{tab:cca}
     \end{table*}
+
+    \section{Results}
+    \label{sec:results}
+    \subsection{Embedding space}
+    In \autoref{fig:embedd}, we can see that none of the models have similar embedding
+    spaces which is interesting. We would expect that the two Bert style models
+    would have similar spaces.
+
+    I have calculated the cosine similarity for each model (as can be seen in \autoref{tab:deberta-sim}
+    to \ref{tab:xlmr-sim}) and it seems like the geographic location of the
+    language, the more similar the model embedds them. For each model, we can see
+    that the African languages have near 1 cosine similarity. As expected
+    language families seem to be represented similarly with these models.
+
+    I also calculated the Silhouette Score for each language across the three
+    models. We can see that the DeBerta model shows weak cluster structuring with
+    significant overlap between groups. Both the Qwen and XLM-RoBerta show that
+    they cluster the languages very near to the decision boundary between two
+    overlapping language clusters.
+
+    \subsection{LDA topics}
+    I calculated the Jensen-Shannon Divergence between topic 0 and topic 1 only, which
+    I found to be $0.3759$. We can see that the distribution between these two
+    topics share a moderate amount of overlap while still maintaining noticeable
+    differences.
+
+    Using the topics from the LDA \citep{blei2003latent}, I provided a
+    distribution of how each model categorized the stories that the LDA produced.
+    \autoref{lda} shows this distribution. We can see that each model primarily
+    categorize the stories in the second (1, in the bar graphs) and roughly equal
+    amount to the other categories.
+
+    I have calculated the CCA scores as seen in \autoref{tab:cca}. A note to
+    mention is that for element 16 to 33, we see a CCA of exactly 1, this can be
+    seen as either an error in the calculations or there is a perfect linear
+    relationship between the projected linear combination of the first language
+    and the projected linear combination of the second language. The later might not
+    be feasible. It would need to be evaluated further to double check if this
+    correlation is actually 1.0. Having this score for about $36\%$ of the comparisons,
+    which could mean collinearity on the comparisons. There could be overfitting from
+    high dimensionality. This score could even be an exact linear overlap
+    between the comparison of two models, this could be done without having a meaningful
+    real-world relationship. Regardless, we can see that the stories are very close
+    to a single topic entirely.
+
+    \section{Conclusion}
+    In this work, we saw that pre-trained language models represent cross-lingual
+    topic spaces stories. If we look back to the hypothesis, the embedding
+    similarity shows partial support for language-family and geographic
+    clustering. However, the low silhouette scores across all three models shows
+    that the clusters are weakly separated. This substantial overlap near decision
+    boundaries rather than forming distinct clusters. Although, sharing encoder architectures,
+    DeBERTa and XLM-RoBERTa produce different embedding spaces from compared to
+    the Qwen2.5 model.
+
+    When looking at the topic alignment against the LDA baseline, the models
+    remarkably categorize the stories into one specific topic. The JSD score of $0
+    .3759$ between the top two topics can indicating this moderate thematic overlap
+    alongside distinct cultural or lexical variations. We can conclude that the
+    pre-trained models can capture the broad regional area of a set of languages,
+    but when it comes to categorizing the stories, there is a weak clustering
+    separation and a divergance in the latent spaces. This suggests that they are
+    relying on the raw embeddings/zero-instruction outputs that introduces risks of
+    flattening the cultural nuances of these low/medium resourced language storytelling.
+    Some future work could be explore targeted instruction tuning and culturally
+    grounded pre-training for non-western languages, this would aim to improve cross-lingual
+    topic representation and reduce any biases in the downstream summarization and
+    translation.
+
+    \section*{Limitations}
+    There are a few limitations that need to be into consideration. Whitespace
+    tokenization from the LDA model does not perform morphological stemming or
+    script-specific segmentation. The JSD score was evaluated between Topic 0 and
+    Topic 1 on a single language distribution rather than averaged across all $10$
+    topic pairs and all 24 languages. The last limitations that has came up is
+    mixing spoken ASR transcripts with synthetic children's stories conflates
+    genre/domain effects with language family effects. This mixing would come up in
+    the under-representation of actual story telling, especially with the
+    synthetic. This mixing would not be a good representation of the different span
+    of types of storytelling.
+
+    Looking at the CCA scores, as stated in \autoref{sec:results}, we do see a good
+    amount of languages producing exactly $1.000000$ which could not produce a representation
+    of the linear alignment and correlation between our topics.
+
+    \section*{Future work}
+    Some future work that would be interesting to conduct is to test some instruction
+    prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather than relying on extracting
+    the raw embeddings/zero-instruction outputs. Another work that could be done
+    is comparing a language specific LDA against a shared multilingual topic
+    baseline model to see whether a topic collapse, e.g. concentration in Topic
+    1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
+    assignment, or truely model bias. A final future work would be evaluating
+    downstream impact on low-resource translation and/or summarization. Continuing
+    with this study, looking at how to improve the metrics would provide a
+    better picture if the models show bias for low-/med-resourced languages.
+
+    \bibliography{custom}
+
+    \appendix
 \end{document}
