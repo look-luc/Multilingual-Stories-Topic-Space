@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  10 DEC 2026 21:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 13:49
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -749,10 +749,10 @@ ne 146.
 <results/LDA_pipeline.png, id=127, 1296.845pt x 544.0325pt>
 File: results/LDA_pipeline.png Graphic file (type png)
 <use results/LDA_pipeline.png>
-Package pdftex.def Info: results/LDA_pipeline.png  used on input line 160.
+Package pdftex.def Info: results/LDA_pipeline.png  used on input line 161.
 (pdftex.def)             Requested size: 341.43307pt x 143.22987pt.
 
-Underfull \hbox (badness 1688) in paragraph at lines 172--180
+Underfull \hbox (badness 1688) in paragraph at lines 173--181
 [][][]\T1/ptm/m/n/10.95 (+20) Anonymous[][] ([][]2026[][]) is a large mul-ti-li
 n-gual
  []
@@ -778,7 +778,7 @@ LaTeX Warning: Reference `lda' on page 4 undefined on input line 294.
 LaTeX Warning: Reference `tab:cca' on page 4 undefined on input line 298.
 
 
-Underfull \vbox (badness 10000) has occurred while \output is active []
+Underfull \vbox (badness 3803) has occurred while \output is active []
 
 
 
@@ -911,7 +911,7 @@ ace
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<results/multilingual_models_embedding_space(1).png, id=270, 1394.5701pt x 622.
+<results/multilingual_models_embedding_space(1).png, id=275, 1394.5701pt x 622.
 9674pt>
 File: results/multilingual_models_embedding_space(1).png Graphic file (type png
 )
@@ -922,7 +922,7 @@ ed on input line 393.
 
 LaTeX Warning: Float too large for page by 92.45924pt on input line 397.
 
-<results/cos_sim_heatmaps.pdf, id=271, 446.96013pt x 984.07603pt>
+<results/cos_sim_heatmaps.pdf, id=276, 446.96013pt x 984.07603pt>
 File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
 <use results/cos_sim_heatmaps.pdf>
 Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 401.
@@ -950,13 +950,13 @@ Package rerunfilecheck Info: File `acl_latex.out' has not changed.
 (rerunfilecheck)             Checksum: CA284B190265BA23362DAE2DA782B8AC;1423.
  ) 
 Here is how much of TeX's memory you used:
- 17551 strings out of 473190
- 284118 string characters out of 5715801
- 759273 words of memory out of 5000000
- 40190 multiletter control sequences out of 15000+600000
+ 17552 strings out of 473190
+ 284127 string characters out of 5715801
+ 759313 words of memory out of 5000000
+ 40191 multiletter control sequences out of 15000+600000
  606007 words of font info for 260 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,93p,1635b,620s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1635b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/loc
@@ -964,10 +964,10 @@ al/texlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texl
 ive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/t
 exmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/
 fonts/type1/urw/times/utmri8a.pfb>
-Output written on acl_latex.pdf (9 pages, 1292574 bytes).
+Output written on acl_latex.pdf (9 pages, 1292909 bytes).
 PDF statistics:
- 466 PDF objects out of 1000 (max. 8388607)
- 353 compressed objects within 4 object streams
+ 471 PDF objects out of 1000 (max. 8388607)
+ 358 compressed objects within 4 object streams
  61 named destinations out of 1000 (max. 500000)
  41605 words of extra memory for PDF output out of 42996 (max. 10000000)
 

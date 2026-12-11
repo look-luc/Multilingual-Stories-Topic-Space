@@ -149,6 +149,7 @@ Language Models}
     \end{figure*}
 
     \subsubsection{LDA}
+    \label{sec:lda}
     For the LDA (Latent Dirichlet Allocation) \citep{blei2003latent} pipeline, I implemented
     the model from Gensim \citep{rehurek_lrec}. The LDA model output 25 topics with
     20 passes and 400 iterations. Refer to \autoref{fig:lda_archit} for the full
@@ -285,8 +286,7 @@ Language Models}
     clusterin overlap but there is weak separation withing.
 
     \subsection{LDA topics}
-    I calculated the Jensen-Shannon Divergence between topic 0 and topic 1 only,
-    which I found to be $0.3759$. We can see that the distribution between these two
+    For our LDA \citep{blei2003latent} model, as mentioned in section \ref{sec:lda}, I had an LDA \citep{blei2003latent} model produce 25 topics for each language. With these topics, I calculated the Jensen-Shannon Divergence for all combinations of the topics. We can see that the distribution between these two
     topics share a moderate amount of overlap while still maintaining noticeable differences.
 
     Using the topics from the LDA \citep{blei2003latent}, I provided a distribution
