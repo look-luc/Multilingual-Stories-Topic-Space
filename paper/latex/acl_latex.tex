@@ -5,9 +5,11 @@
 \usepackage[review]{acl}
 \usepackage{makecell}
 \usepackage{float}
+\usepackage{pdfpages}
 % Standard package includes
 \usepackage{times}
 \usepackage{latexsym}
+\usepackage{longtable}
 
 % For proper rendering and hyphenation of words containing Latin characters (including in bib files)
 \usepackage[T1]{fontenc}
@@ -108,7 +110,7 @@ Language Models}
     \subsection{Pre-trained models}
     I have testing on three different models, two are from the Bert family: XLM-RoBERTa
     base \citep{DBLP:journals/corr/abs-1911-02116} and DeBerta v3 Base \citep{he2021debertav3, he2021deberta}
-    and a Qwen2.5-7B Instruct \citep{qwen2.5, qwen2} model. Since I am using an
+    and a Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} model. Since I am using an
     Instruct model, one would think of adding instructions to get the desired output,
     I did not add any instructions and just pulled the pure embedding and raw
     outputs from this model. Additionally, the DeBerta v3 Base \citep{he2021debertav3, he2021deberta}
@@ -245,13 +247,23 @@ Language Models}
     \subsection{Embedding space}
     In \autoref{fig:embedd}, we can see that none of the models have similar embedding
     spaces which is interesting. We would expect that the two Bert style models
-    would have similar spaces.
+    would have similar spaces. We do see that there are some clustering of languages.
+    We can take note that for, mDeBERTa-v3 base \citep{he2021debertav3, he2021deberta},
+    it forms two tighter, more consolidated central manifolds with localized
+    neighborhoods. This neighborhooding is consistent with encoder-style subword sharing
+    across scripts. Looking at Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2}, this model
+    shows a much stronger peripheral fragmentation with satellite islands around a
+    dense core. Since I mean-pooled the final hidden state of the causal
+    instruction aspect of the model without implementing some prompts, the token-position
+    and generation dynamics dominate the geometry more compared to the topic structure.
+    Interestingly XLM-RoBERTa-base \citep{DBLP:journals/corr/abs-1911-02116} sits
+    in between. The space is broadly dispersed with many small clusters, which reflects
+    its large multilingual vocabulary and SDPA forward pass.
 
-    I have calculated the cosine similarity for each model (as can be seen in \autoref{tab:deberta-sim}
-    to \ref{tab:xlmr-sim}) and it seems like the geographic location of the
-    language, the more similar the model embedds them. For each model, we can see
-    that the African languages have near 1 cosine similarity. As expected
-    language families seem to be represented similarly with these models.
+    I have calculated the cosine similarity for each model (as seen in
+    \autoref{tab:cos_sim}). The non-averaged cosine similarity can be seen in
+
+    \input{results/cosine_sim}
 
     I also calculated the Silhouette Score for each language across the three
     models. We can see that the DeBerta model shows weak cluster structuring with
@@ -336,7 +348,30 @@ Language Models}
     with this study, looking at how to improve the metrics would provide a
     better picture if the models show bias for low-/med-resourced languages.
 
+    \section*{AI Use}
+    Generative AI was used in the production of pseudocode and debugging.
+
+    % \section*{Acknowledgement}
+    % I would like to thank Dr. Maria Antoniak for her guidance during the early stages
+    % of this project. Especcialy in shaping the initial research direction and
+    % feedback.
+
     \bibliography{custom}
 
     \appendix
+    \section{Figures}
+    Refer to \autoref{fig:embedd}.
+    \begin{figure*}[htbp]
+        \centering
+        \includegraphics[angle=90, height=1.1\textheight, keepaspectratio]{
+            results/multilingual_models_embedding_space(1).png
+        }
+        \caption{Embedding space for Qwen2.5-7B Instruct, DeBERTa v3 Base, and XLM-RoBERTa
+        base.}
+        \label{fig:embedd}
+    \end{figure*}
+    \section{Tables}
+    \input{results/cosine_results_deberta}
+    \input{results/cosine_results_qwen}
+    \input{results/cosine_results_xlm_roberta}
 \end{document}
