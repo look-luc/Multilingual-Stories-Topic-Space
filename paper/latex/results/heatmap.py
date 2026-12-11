@@ -1,119 +1,110 @@
+import re
+
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.cluster.hierarchy import leaves_list, linkage
 from scipy.spatial.distance import squareform
 
+PAIR_RE = re.compile(r"^\s*(T\d+)\s+vs\.\s+(T\d+)\s*$")
 
-def build_matrix(df: pd.DataFrame, metric: str, lang_order: list[str] | None = None) -> pd.DataFrame:
-    langs = sorted(set(df["lang1"]).union(df["lang2"]))
-    mat = pd.DataFrame(np.eye(len(langs)), index=langs, columns=langs)
+
+def load_lda_topic_dfs(csv_path: str) -> dict[str, pd.DataFrame]:
+    df = pd.read_csv(csv_path)
+    parsed = df["Topic Pair"].astype(str).str.extract(PAIR_RE)
+    df["t1"] = parsed[0]
+    df["t2"] = parsed[1]
+    df = df.dropna(subset=["t1", "t2"]).copy()
+
+    return {
+        str(lang): sub.reset_index(drop=True)
+        for lang, sub in df.groupby("Language", dropna=True)
+    }
+
+
+def build_topic_matrix(
+    df: pd.DataFrame,
+    metric: str,
+    diag_value: float = 0.0,
+    topic_order: list[str] | None = None,
+) -> pd.DataFrame:
+    topics = sorted(set(df["t1"]).union(df["t2"]), key=lambda t: int(t[1:]))
+    mat = pd.DataFrame(diag_value, index=topics, columns=topics, dtype=float)
+
     for _, row in df.iterrows():
-        l1, l2, val = row["lang1"], row["lang2"], float(row[metric])
-        mat.loc[l1, l2] = val
-        mat.loc[l2, l1] = val
-    if lang_order is not None:
-        mat = mat.loc[lang_order, lang_order]
+        t1, t2, val = row["t1"], row["t2"], float(row[metric])
+        mat.loc[t1, t2] = val
+        mat.loc[t2, t1] = val
+
+    if topic_order is not None:
+        mat = mat.loc[topic_order, topic_order]
     return mat
 
 
-def plot_model_heatmaps(
+def cluster_topic_order(mat: pd.DataFrame, is_distance: bool) -> list[str]:
+    vals = mat.to_numpy(dtype=float).copy()
+    if not is_distance:
+        vals = np.clip(1.0 - vals, 0.0, 2.0)
+    vals = 0.5 * (vals + vals.T)
+    np.fill_diagonal(vals, 0.0)
+    vals = np.clip(vals, 0.0, None)
+
+    condensed = squareform(vals, checks=False)
+    order_idx = leaves_list(linkage(condensed, method="average"))
+    return [mat.index[i] for i in order_idx]
+
+
+def plot_language_topic_heatmaps(
     dfs: dict[str, pd.DataFrame],
-    metric: str = "mean_cos_sim",
-    out_path: str = "results/cos_sim_heatmaps.pdf",
-    min_count: int | None = None,
+    metric: str = "JSD",
+    out_path: str = "results/lda_topic_jsd_heatmaps.pdf",
+    cluster_by_first: bool = True,
 ):
-    # Order languages by hierarchical clustering on the first model (e.g., DeBERTa)
-    first_mat = build_matrix(next(iter(dfs.values())), metric)
-    dist = np.clip(1.0 - first_mat.values, 0.0, 2.0)
-    np.fill_diagonal(dist, 0.0)
-    order_idx = leaves_list(linkage(squareform(dist), method="average"))
-    lang_order = [first_mat.index[i] for i in order_idx]
+    metric_cfg = {
+        "JSD": {"diag": 0.0, "dist": True, "cmap": "viridis_r", "vmin": 0.0, "vmax": None},
+        "Doc CCA": {"diag": 1.0, "dist": False, "cmap": "viridis", "vmin": 0.0, "vmax": 1.0},
+        "Word CCA": {"diag": 1.0, "dist": False, "cmap": "viridis", "vmin": 0.0, "vmax": 1.0},
+        "Word Pearson r": {"diag": 1.0, "dist": False, "cmap": "RdBu_r", "vmin": -1.0, "vmax": 1.0},
+    }
+    cfg = metric_cfg.get(metric, {"diag": 0.0, "dist": True, "cmap": "viridis", "vmin": None, "vmax": None})
 
-    fig, axes = plt.subplots(3, 1, figsize=(7.2, 13.5), sharex=True, constrained_layout=True)
+    first_lang, first_df = next(iter(dfs.items()))
+    base_mat = build_topic_matrix(first_df, metric, diag_value=cfg["diag"])
+    topic_order = cluster_topic_order(base_mat, is_distance=cfg["dist"]) if cluster_by_first else list(base_mat.index)
 
-    # Use shared color bounds across models so XLM-R collapse vs. DeBERTa spread is obvious
-    mats = {name: build_matrix(df, metric, lang_order) for name, df in dfs.items()}
-    vmin = min(m.values.min() for m in mats.values())
-    vmax = 1.0
+    mats = {
+        lang: build_topic_matrix(sub, metric, diag_value=cfg["diag"], topic_order=topic_order)
+        for lang, sub in dfs.items()
+    }
 
-    for ax, (model_name, mat) in zip(axes, mats.items()):
-        im = ax.imshow(mat.values, vmin=vmin, vmax=vmax, cmap="viridis", aspect="equal")
-        ax.set_title(model_name, fontsize=11, fontweight="bold")
-        ax.set_xticks(range(len(lang_order)))
-        ax.set_xticklabels(lang_order, rotation=90, fontsize=6.5)
-        ax.set_yticks(range(len(lang_order)))
-        ax.set_yticklabels(lang_order, fontsize=6.5)
+    vmin = cfg["vmin"] if cfg["vmin"] is not None else min(m.to_numpy().min() for m in mats.values())
+    vmax = cfg["vmax"] if cfg["vmax"] is not None else max(m.to_numpy().max() for m in mats.values())
 
-    cbar = fig.colorbar(im, ax=axes, shrink=0.82, pad=0.015)
-    cbar.set_label(metric.replace("_", " ").title(), fontsize=10)
+    n_langs = len(mats)
+    fig, axes = plt.subplots(n_langs, 1, figsize=(7.2, 3.6 * n_langs), sharex=True, constrained_layout=True)
+    if n_langs == 1:
+        axes = [axes]
+
+    im = None
+    for ax, (lang, mat) in zip(axes, mats.items()):
+        im = ax.imshow(mat.to_numpy(), vmin=vmin, vmax=vmax, cmap=cfg["cmap"], aspect="equal")
+        ax.set_title(f"{lang} ({metric})", fontsize=11, fontweight="bold")
+        ax.set_xticks(range(len(topic_order)))
+        ax.set_xticklabels(topic_order, rotation=90, fontsize=7)
+        ax.set_yticks(range(len(topic_order)))
+        ax.set_yticklabels(topic_order, fontsize=7)
+
+    if im is not None:
+        cbar = fig.colorbar(im, ax=axes, shrink=0.85, pad=0.015)
+        cbar.set_label(metric, fontsize=10)
+
     fig.savefig(out_path, bbox_inches="tight")
     plt.close(fig)
 
-def prep_combined_csv(
-    csv_path: str,
-    model_col: str = "model",
-    lang1_col: str = "lang1",
-    lang2_col: str = "lang2",
-    metric_cols: tuple[str, ...] = ("mean_cos_sim", "centroid_cos_sim"),
-    lang_count_col: str | None = None,  # e.g. "n_docs" if counts are per-language
-) -> dict[str, pd.DataFrame]:
-    df = pd.read_csv(csv_path)
 
-    rename_map = {lang1_col: "lang1", lang2_col: "lang2"}
-    if model_col != "model":
-        rename_map[model_col] = "model"
-    df = df.rename(columns=rename_map)
+if __name__ == "__main__":
+    lang_dfs = load_lda_topic_dfs("all_languages_topic_jsd_cca.csv")
+    subset = {k: lang_dfs[k] for k in list(lang_dfs.keys())[:3]}  # adjust as needed
 
-    # Deduplicate / symmetrize if both (A, B) and (B, A) appear with slightly different values
-    # (Optional: keep only canonical pairs if your CSV is already one-sided)
-    keep_cols = ["model", "lang1", "lang2"] + [c for c in metric_cols if c in df.columns]
-    for extra in ("n1", "n2"):
-        if extra in df.columns:
-            keep_cols.append(extra)
-
-    if lang_count_col and lang_count_col in df.columns and {"n1", "n2"} - set(df.columns):
-        counts = df.groupby(["model", "lang1"])[lang_count_col].first()
-        # Fallback if counts are stored in a separate per-language table
-        df["n1"] = df.apply(lambda r: counts.get((r["model"], r["lang1"]), pd.NA), axis=1)
-        df["n2"] = df.apply(lambda r: counts.get((r["model"], r["lang2"]), pd.NA), axis=1)
-        keep_cols.extend(["n1", "n2"])
-
-    df = df[keep_cols].copy()
-
-    # Normalize model names if needed, then split into per-model DataFrames
-    dfs = {
-        str(model_name): sub.drop(columns=["model"]).reset_index(drop=True)
-        for model_name, sub in df.groupby("model", dropna=True)
-    }
-    return dfs
-
-if "__main__" == __name__:
-    dfs = prep_combined_csv(
-        "cross_lingual_cosine_similarity.csv",
-        model_col="model",          # change if yours is e.g. "encoder"
-        lang1_col="lang1",
-        lang2_col="lang2",
-        metric_cols=("mean_cosine_similarity", "centroid_cosine_similarity"),
-    )
-    print("Available models:", list(dfs.keys()))
-
-    # Optional: align keys to your preferred display order & labels
-    dfs_lower = {k.strip().lower(): v for k, v in dfs.items()}
-    display_order = {
-        "deberta": "DeBERTa",
-        "qwen": "Qwen",
-        "xlm-roberta": "XLM-RoBERTa",
-    }
-    ordered_dfs = {
-        label: dfs_lower[key]
-        for key, label in display_order.items()
-        if key in dfs_lower
-    }
-    print("Ordered models:", list(ordered_dfs.keys()))
-
-    plot_model_heatmaps(
-        ordered_dfs,
-        metric="mean_cosine_similarity",
-        out_path="cos_sim_heatmaps.pdf",
-    )
+    plot_language_topic_heatmaps(subset, metric="JSD", out_path="lda_jsd_heatmaps.pdf")
+    plot_language_topic_heatmaps(subset, metric="Doc CCA", out_path="lda_doc_cca_heatmaps.pdf")

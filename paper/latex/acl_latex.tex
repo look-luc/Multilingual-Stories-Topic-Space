@@ -286,8 +286,72 @@ Language Models}
     clusterin overlap but there is weak separation withing.
 
     \subsection{LDA topics}
-    For our LDA \citep{blei2003latent} model, as mentioned in section \ref{sec:lda}, I had an LDA \citep{blei2003latent} model produce 25 topics for each language. With these topics, I calculated the Jensen-Shannon Divergence for all combinations of the topics. We can see that the distribution between these two
-    topics share a moderate amount of overlap while still maintaining noticeable differences.
+    For our LDA \citep{blei2003latent} model, as mentioned in section \ref{sec:lda}, I had an LDA \citep{blei2003latent} model produce 25 topics for each language. With these topics, I calculated the Jensen-Shannon Divergence for all combinations of the topics. The averages can be seen in \autoref{tab:lda_lang_averages}.
+
+    \begin{table}[t]
+    \centering
+    \caption{Mean $\pm$ SD pairwise LDA topic metrics across languages.}
+    \label{tab:lda_lang_averages}
+    \begin{tabular}{lcccc}
+    \toprule
+    Language & JSD & Word Pearson $r$ & Word CCA & Doc CCA \\
+    \midrule
+    Igbo & 0.002 $\pm$ 0.002 & 1.000 $\pm$ 0.000 & 1.000 $\pm$ 0.000 & 1.000 $\pm$ 0.000 \\
+    Urdu & 0.172 $\pm$ 0.021 & 0.405 $\pm$ 0.244 & 0.405 $\pm$ 0.244 & 0.214 $\pm$ 0.173 \\
+    Buginese & 0.174 $\pm$ 0.028 & 0.510 $\pm$ 0.174 & 0.510 $\pm$ 0.174 & 0.236 $\pm$ 0.113 \\
+    Catalan & 0.176 $\pm$ 0.019 & 0.427 $\pm$ 0.137 & 0.427 $\pm$ 0.137 & 0.230 $\pm$ 0.142 \\
+    Bulgarian & 0.176 $\pm$ 0.009 & 0.544 $\pm$ 0.125 & 0.544 $\pm$ 0.125 & 0.236 $\pm$ 0.110 \\
+    Sindhi & 0.185 $\pm$ 0.015 & 0.501 $\pm$ 0.037 & 0.501 $\pm$ 0.037 & 0.242 $\pm$ 0.087 \\
+    Mongondow & 0.189 $\pm$ 0.025 & 0.690 $\pm$ 0.116 & 0.690 $\pm$ 0.116 & 0.239 $\pm$ 0.103 \\
+    Yoruba & 0.190 $\pm$ 0.012 & 0.425 $\pm$ 0.060 & 0.425 $\pm$ 0.060 & 0.245 $\pm$ 0.066 \\
+    Gujarati & 0.193 $\pm$ 0.021 & 0.479 $\pm$ 0.096 & 0.479 $\pm$ 0.096 & 0.240 $\pm$ 0.096 \\
+    Sinhala & 0.203 $\pm$ 0.019 & 0.512 $\pm$ 0.157 & 0.512 $\pm$ 0.157 & 0.240 $\pm$ 0.105 \\
+    Hungarian & 0.211 $\pm$ 0.051 & 0.182 $\pm$ 0.305 & 0.219 $\pm$ 0.276 & 0.194 $\pm$ 0.218 \\
+    Serbian & 0.215 $\pm$ 0.029 & 0.432 $\pm$ 0.126 & 0.432 $\pm$ 0.126 & 0.244 $\pm$ 0.075 \\
+    Moroccan Arabic & 0.221 $\pm$ 0.040 & 0.510 $\pm$ 0.183 & 0.510 $\pm$ 0.183 & 0.242 $\pm$ 0.084 \\
+    Tamil & 0.234 $\pm$ 0.037 & 0.354 $\pm$ 0.137 & 0.354 $\pm$ 0.137 & 0.241 $\pm$ 0.095 \\
+    Tunisian Arabic & 0.240 $\pm$ 0.036 & 0.331 $\pm$ 0.279 & 0.338 $\pm$ 0.270 & 0.225 $\pm$ 0.138 \\
+    Ukrainian & 0.246 $\pm$ 0.026 & 0.200 $\pm$ 0.123 & 0.200 $\pm$ 0.122 & 0.245 $\pm$ 0.073 \\
+    Belarusian & 0.247 $\pm$ 0.020 & 0.248 $\pm$ 0.131 & 0.248 $\pm$ 0.131 & 0.250 $\pm$ 0.019 \\
+    Levantine Arabic & 0.248 $\pm$ 0.036 & 0.237 $\pm$ 0.186 & 0.237 $\pm$ 0.186 & 0.249 $\pm$ 0.033 \\
+    Malayalam & 0.249 $\pm$ 0.046 & 0.425 $\pm$ 0.260 & 0.428 $\pm$ 0.255 & 0.243 $\pm$ 0.086 \\
+    Luxembourgish & 0.252 $\pm$ 0.032 & 0.119 $\pm$ 0.148 & 0.140 $\pm$ 0.126 & 0.247 $\pm$ 0.057 \\
+    Uzbek & 0.254 $\pm$ 0.039 & 0.209 $\pm$ 0.141 & 0.210 $\pm$ 0.138 & 0.242 $\pm$ 0.087 \\
+    Yoruba proverb & 0.258 $\pm$ 0.031 & 0.399 $\pm$ 0.173 & 0.399 $\pm$ 0.173 & 0.242 $\pm$ 0.084 \\
+    Sudanese Arabic & 0.262 $\pm$ 0.055 & 0.200 $\pm$ 0.190 & 0.208 $\pm$ 0.181 & 0.228 $\pm$ 0.144 \\
+    Nepali & 0.264 $\pm$ 0.037 & 0.212 $\pm$ 0.253 & 0.267 $\pm$ 0.186 & 0.237 $\pm$ 0.114 \\
+    Konkani & 0.274 $\pm$ 0.050 & 0.189 $\pm$ 0.198 & 0.198 $\pm$ 0.189 & 0.232 $\pm$ 0.134 \\
+    Egyptian Arabic & 0.278 $\pm$ 0.051 & 0.219 $\pm$ 0.268 & 0.255 $\pm$ 0.230 & 0.239 $\pm$ 0.103 \\
+    Amazight & 0.280 $\pm$ 0.020 & 0.423 $\pm$ 0.115 & 0.423 $\pm$ 0.115 & 0.249 $\pm$ 0.037 \\
+    Assamese & 0.282 $\pm$ 0.031 & -0.156 $\pm$ 0.089 & 0.156 $\pm$ 0.089 & 0.247 $\pm$ 0.054 \\
+    Kannada & 0.285 $\pm$ 0.016 & -0.199 $\pm$ 0.074 & 0.199 $\pm$ 0.074 & 0.248 $\pm$ 0.040 \\
+    Marathi & 0.296 $\pm$ 0.038 & 0.150 $\pm$ 0.173 & 0.169 $\pm$ 0.152 & 0.245 $\pm$ 0.067 \\
+    Swahili & 0.300 $\pm$ 0.039 & 0.014 $\pm$ 0.173 & 0.153 $\pm$ 0.065 & 0.242 $\pm$ 0.087 \\
+    Thai & 0.327 $\pm$ 0.049 & -0.228 $\pm$ 0.145 & 0.257 $\pm$ 0.076 & 0.246 $\pm$ 0.063 \\
+    Acholi & 0.329 $\pm$ 0.097 & 0.609 $\pm$ 0.300 & 0.609 $\pm$ 0.300 & 0.222 $\pm$ 0.141 \\
+    Luganda & 0.331 $\pm$ 0.017 & 0.733 $\pm$ 0.031 & 0.733 $\pm$ 0.031 & 0.247 $\pm$ 0.077 \\
+    Telugu & 0.334 $\pm$ 0.075 & 0.020 $\pm$ 0.251 & 0.203 $\pm$ 0.132 & 0.247 $\pm$ 0.053 \\
+    Akan & 0.347 $\pm$ 0.046 & 0.609 $\pm$ 0.082 & 0.609 $\pm$ 0.082 & 0.242 $\pm$ 0.091 \\
+    Dagbani & 0.357 $\pm$ 0.034 & 0.528 $\pm$ 0.089 & 0.528 $\pm$ 0.089 & 0.233 $\pm$ 0.176 \\
+    Masaaba & 0.391 $\pm$ 0.048 & 0.566 $\pm$ 0.134 & 0.566 $\pm$ 0.134 & 0.244 $\pm$ 0.080 \\
+    Ikposo & 0.412 $\pm$ 0.058 & 0.229 $\pm$ 0.216 & 0.229 $\pm$ 0.216 & 0.240 $\pm$ 0.114 \\
+    Dagaare & 0.420 $\pm$ 0.050 & 0.438 $\pm$ 0.114 & 0.438 $\pm$ 0.114 & 0.234 $\pm$ 0.134 \\
+    Malagasy & 0.421 $\pm$ 0.059 & 0.438 $\pm$ 0.173 & 0.438 $\pm$ 0.173 & 0.238 $\pm$ 0.136 \\
+    Nyankole & 0.447 $\pm$ 0.066 & 0.325 $\pm$ 0.283 & 0.325 $\pm$ 0.283 & 0.229 $\pm$ 0.168 \\
+    Soga & 0.453 $\pm$ 0.035 & 0.231 $\pm$ 0.227 & 0.234 $\pm$ 0.224 & 0.212 $\pm$ 0.180 \\
+    Lingala & 0.471 $\pm$ 0.058 & 0.308 $\pm$ 0.242 & 0.308 $\pm$ 0.242 & 0.228 $\pm$ 0.147 \\
+    Luyia & 0.490 $\pm$ 0.017 & -0.001 $\pm$ 0.003 & 0.003 $\pm$ 0.001 & 0.249 $\pm$ 0.032 \\
+    Oromo & 0.498 $\pm$ 0.043 & 0.244 $\pm$ 0.140 & 0.244 $\pm$ 0.140 & 0.228 $\pm$ 0.185 \\
+    Fula & 0.509 $\pm$ 0.060 & 0.177 $\pm$ 0.192 & 0.177 $\pm$ 0.192 & 0.229 $\pm$ 0.149 \\
+    Shona & 0.510 $\pm$ 0.034 & 0.163 $\pm$ 0.116 & 0.163 $\pm$ 0.116 & 0.242 $\pm$ 0.115 \\
+    Amharic & 0.518 $\pm$ 0.054 & 0.273 $\pm$ 0.216 & 0.273 $\pm$ 0.216 & 0.264 $\pm$ 0.209 \\
+    Sidama & 0.539 $\pm$ 0.024 & 0.157 $\pm$ 0.075 & 0.157 $\pm$ 0.075 & 0.239 $\pm$ 0.110 \\
+    Tigrinya & 0.545 $\pm$ 0.032 & 0.182 $\pm$ 0.149 & 0.182 $\pm$ 0.149 & 0.217 $\pm$ 0.212 \\
+    Ewe & 0.546 $\pm$ 0.071 & 0.098 $\pm$ 0.131 & 0.099 $\pm$ 0.131 & 0.211 $\pm$ 0.192 \\
+    Wolaytta & 0.567 $\pm$ 0.013 & 0.130 $\pm$ 0.085 & 0.130 $\pm$ 0.085 & 0.231 $\pm$ 0.161 \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
 
     Using the topics from the LDA \citep{blei2003latent}, I provided a distribution
     of how each model categorized the stories that the LDA produced.
@@ -402,5 +466,21 @@ Language Models}
         }
         \caption{A heatmap for each model in relation to the cosine similarity}
         \label{fig:heatmap}
+    \end{figure*}
+    \begin{figure*}[p]
+        \centering
+        \adjustbox{max width=\textwidth, max height=\textheight}{%
+        \includegraphics{results/cos_sim_heatmaps.pdf}%
+        }
+        \caption{A heatmap for the CCA calculations}
+        \label{fig:heatmap-cca}
+    \end{figure*}
+    \begin{figure*}[p]
+        \centering
+        \adjustbox{max width=\textwidth, max height=\textheight}{%
+        \includegraphics{results/lda_jsd_heatmaps.pdf}%
+        }
+        \caption{A heatmap for the JSD calculations}
+        \label{fig:heatmap-jsd}
     \end{figure*}
 \end{document}

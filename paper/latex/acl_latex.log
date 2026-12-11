@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 13:49
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 14:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -772,10 +772,18 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
-LaTeX Warning: Reference `lda' on page 4 undefined on input line 294.
+Overfull \hbox (177.0803pt too wide) in paragraph at lines 295--354
+ [][] 
+ []
 
 
-LaTeX Warning: Reference `tab:cca' on page 4 undefined on input line 298.
+LaTeX Warning: Float too large for page by 76.44633pt on input line 354.
+
+
+LaTeX Warning: Reference `lda' on page 4 undefined on input line 358.
+
+
+LaTeX Warning: Reference `tab:cca' on page 4 undefined on input line 362.
 
 
 Underfull \vbox (badness 3803) has occurred while \output is active []
@@ -785,7 +793,7 @@ Underfull \vbox (badness 3803) has occurred while \output is active []
 [4]
 
 
-LaTeX Warning: Reference `lda' on page 5 undefined on input line 356.
+LaTeX Warning: Reference `lda' on page 5 undefined on input line 420.
 
 (./acl_latex.bbl
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 15
@@ -911,29 +919,42 @@ ace
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<results/multilingual_models_embedding_space(1).png, id=275, 1394.5701pt x 622.
+<results/multilingual_models_embedding_space(1).png, id=277, 1394.5701pt x 622.
 9674pt>
 File: results/multilingual_models_embedding_space(1).png Graphic file (type png
 )
 <use results/multilingual_models_embedding_space(1).png>
 Package pdftex.def Info: results/multilingual_models_embedding_space(1).png  us
-ed on input line 393.
+ed on input line 457.
 (pdftex.def)             Requested size: 1394.56671pt x 622.96588pt.
 
-LaTeX Warning: Float too large for page by 92.45924pt on input line 397.
+LaTeX Warning: Float too large for page by 92.45924pt on input line 461.
 
-<results/cos_sim_heatmaps.pdf, id=276, 446.96013pt x 984.07603pt>
+<results/cos_sim_heatmaps.pdf, id=278, 446.96013pt x 984.07603pt>
 File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
 <use results/cos_sim_heatmaps.pdf>
-Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 401.
+Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 465.
 (pdftex.def)             Requested size: 446.95903pt x 984.07364pt.
 
-LaTeX Warning: Float too large for page by 21.99977pt on input line 405.
+LaTeX Warning: Float too large for page by 21.99977pt on input line 469.
+
+File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
+<use results/cos_sim_heatmaps.pdf>
+Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 473.
+(pdftex.def)             Requested size: 446.95903pt x 984.07364pt.
+
+LaTeX Warning: Float too large for page by 21.99977pt on input line 477.
 
 
 
 [6] [7 <./results/multilingual_models_embedding_space(1).png>] [8 <./results/co
-s_sim_heatmaps.pdf>] [9
+s_sim_heatmaps.pdf>] [9]
+
+
+
+[10
+
+] [11
 
 
 
@@ -950,24 +971,25 @@ Package rerunfilecheck Info: File `acl_latex.out' has not changed.
 (rerunfilecheck)             Checksum: CA284B190265BA23362DAE2DA782B8AC;1423.
  ) 
 Here is how much of TeX's memory you used:
- 17552 strings out of 473190
- 284127 string characters out of 5715801
- 759313 words of memory out of 5000000
- 40191 multiletter control sequences out of 15000+600000
+ 17558 strings out of 473190
+ 284214 string characters out of 5715801
+ 777466 words of memory out of 5000000
+ 40193 multiletter control sequences out of 15000+600000
  606007 words of font info for 260 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,93p,1635b,618s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1635b,620s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><
-/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/loc
-al/texlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texl
-ive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/t
-exmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/
-fonts/type1/urw/times/utmri8a.pfb>
-Output written on acl_latex.pdf (9 pages, 1292909 bytes).
+/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></
+usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/loca
+l/texlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texli
+ve/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/f
+onts/type1/urw/times/utmri8a.pfb>
+Output written on acl_latex.pdf (11 pages, 1304043 bytes).
 PDF statistics:
- 471 PDF objects out of 1000 (max. 8388607)
- 358 compressed objects within 4 object streams
- 61 named destinations out of 1000 (max. 500000)
+ 487 PDF objects out of 1000 (max. 8388607)
+ 370 compressed objects within 4 object streams
+ 65 named destinations out of 1000 (max. 500000)
  41605 words of extra memory for PDF output out of 42996 (max. 10000000)
 
