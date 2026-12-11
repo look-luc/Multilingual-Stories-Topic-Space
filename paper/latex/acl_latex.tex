@@ -10,6 +10,7 @@
 \usepackage{times}
 \usepackage{latexsym}
 \usepackage{longtable}
+\usepackage{adjustbox}
 
 % For proper rendering and hyphenation of words containing Latin characters (including in bib files)
 \usepackage[T1]{fontenc}
@@ -260,96 +261,107 @@ Language Models}
     in between. The space is broadly dispersed with many small clusters, which reflects
     its large multilingual vocabulary and SDPA forward pass.
 
-    I have calculated the cosine similarity for each model (as seen in
-    \autoref{tab:cos_sim}). The non-averaged cosine similarity can be seen in
-
+    I have calculated the cosine similarity for each model (the averages in
+    \autoref{tab:cos_sim} and a heatmap in \autoref{fig:heatmap}). We do not see
+    an uniform notion of semantic overlap across all 1,485 cross-lingual pairs. The
+    raw cosine similarity reveals a sharp differences in representations. The
+    XLM-RoBERTa's near-degenerate cone, which can be motivated by the centering/whitening
+    or even a CCA-based comparisons rather than raw thresholds.
     \input{results/cosine_sim}
+    We see this degenerate cone in the XLM-RoBERTa model due to the strong
+    anisotropy in multilingual encoder spaces where raw cosine values lose
+    discriminative contrast. We can see that the DeBERTa model sits on par for the
+    transformer style of models. In the heatmap (\autoref{fig:heatmap}), we can see
+    the relative banding in its heatmap while having an operation on a compressed
+    upper scale. On the other hand, the Qwen model shows the widest dispersion.
+    This produced a sharper separation between dissimilar pairs and more
+    pronounced block structure.
 
     I also calculated the Silhouette Score for each language across the three
-    models. We can see that the DeBerta model shows weak cluster structuring with
-    significant overlap between groups. Both the Qwen and XLM-RoBerta show that
-    they cluster the languages very near to the decision boundary between two
-    overlapping language clusters.
+    models (\autoref{tab:sil}). We can see that the average score for the DeBERTa
+    model ($0.1856$) means that out of the three models, DeBERTa presents a more
+    tightly grouped within the three models and clearly separated from other two
+    models. However, looking at all three models, we notice that there are a heavy
+    clusterin overlap but there is weak separation withing.
 
     \subsection{LDA topics}
-    I calculated the Jensen-Shannon Divergence between topic 0 and topic 1 only, which
-    I found to be $0.3759$. We can see that the distribution between these two
-    topics share a moderate amount of overlap while still maintaining noticeable
-    differences.
+    I calculated the Jensen-Shannon Divergence between topic 0 and topic 1 only,
+    which I found to be $0.3759$. We can see that the distribution between these two
+    topics share a moderate amount of overlap while still maintaining noticeable differences.
 
-    Using the topics from the LDA \citep{blei2003latent}, I provided a
-    distribution of how each model categorized the stories that the LDA produced.
-    \autoref{lda} shows this distribution. We can see that each model primarily
-    categorize the stories in the second (1, in the bar graphs) and roughly equal
-    amount to the other categories.
+    Using the topics from the LDA \citep{blei2003latent}, I provided a distribution
+    of how each model categorized the stories that the LDA produced.
+    \autoref{lda} shows this distribution. We can see that each model primarily categorize
+    the stories in the second (1, in the bar graphs) and roughly equal amount to
+    the other categories.
 
-    I have calculated the CCA scores as seen in \autoref{tab:cca}. A note to
-    mention is that for element 16 to 33, we see a CCA of exactly 1, this can be
-    seen as either an error in the calculations or there is a perfect linear
-    relationship between the projected linear combination of the first language
-    and the projected linear combination of the second language. The later might not
-    be feasible. It would need to be evaluated further to double check if this
-    correlation is actually 1.0. Having this score for about $36\%$ of the comparisons,
-    which could mean collinearity on the comparisons. There could be overfitting from
-    high dimensionality. This score could even be an exact linear overlap
-    between the comparison of two models, this could be done without having a meaningful
-    real-world relationship. Regardless, we can see that the stories are very close
-    to a single topic entirely.
+    I have calculated the CCA scores as seen in \autoref{tab:cca}. A note to mention
+    is that for element 16 to 33, we see a CCA of exactly 1, this can be seen as either
+    an error in the calculations or there is a perfect linear relationship between
+    the projected linear combination of the first language and the projected linear
+    combination of the second language. The later might not be feasible. It would
+    need to be evaluated further to double check if this correlation is actually 1.0.
+    Having this score for about $36\%$ of the comparisons, which could mean collinearity
+    on the comparisons. There could be overfitting from high dimensionality. This
+    score could even be an exact linear overlap between the comparison of two models,
+    this could be done without having a meaningful real-world relationship. Regardless,
+    we can see that the stories are very close to a single topic entirely.
 
     \section{Conclusion}
     In this work, we saw that pre-trained language models represent cross-lingual
-    topic spaces stories. If we look back to the hypothesis, the embedding
-    similarity shows partial support for language-family and geographic
-    clustering. However, the low silhouette scores across all three models shows
-    that the clusters are weakly separated. This substantial overlap near decision
-    boundaries rather than forming distinct clusters. Although, sharing encoder architectures,
-    DeBERTa and XLM-RoBERTa produce different embedding spaces from compared to
-    the Qwen2.5 model.
+    topic spaces stories. If we look back to the hypothesis, the embedding similarity
+    shows partial support for language-family and geographic clustering. However,
+    the low silhouette scores across all three models shows that the clusters are
+    weakly separated. This substantial overlap near decision boundaries rather
+    than forming distinct clusters. Although, sharing encoder architectures, DeBERTa
+    and XLM-RoBERTa produce different embedding spaces from compared to the Qwen2.5
+    model.
 
-    When looking at the topic alignment against the LDA baseline, the models
-    remarkably categorize the stories into one specific topic. The JSD score of $0
-    .3759$ between the top two topics can indicating this moderate thematic overlap
-    alongside distinct cultural or lexical variations. We can conclude that the
-    pre-trained models can capture the broad regional area of a set of languages,
-    but when it comes to categorizing the stories, there is a weak clustering
-    separation and a divergance in the latent spaces. This suggests that they are
-    relying on the raw embeddings/zero-instruction outputs that introduces risks of
-    flattening the cultural nuances of these low/medium resourced language storytelling.
-    Some future work could be explore targeted instruction tuning and culturally
-    grounded pre-training for non-western languages, this would aim to improve cross-lingual
-    topic representation and reduce any biases in the downstream summarization and
-    translation.
+    When looking at the topic alignment against the LDA baseline, the models remarkably
+    categorize the stories into one specific topic. The JSD score of $0 .3759$
+    between the top two topics can indicating this moderate thematic overlap
+    alongside distinct cultural or lexical variations. We can conclude that the pre-trained
+    models can capture the broad regional area of a set of languages, but when
+    it comes to categorizing the stories, there is a weak clustering separation and
+    a divergance in the latent spaces. This suggests that they are relying on
+    the raw embeddings/zero-instruction outputs that introduces risks of
+    flattening the cultural nuances of these low/medium resourced language
+    storytelling. Some future work could be explore targeted instruction tuning and
+    culturally grounded pre-training for non-western languages, this would aim
+    to improve cross-lingual topic representation and reduce any biases in the
+    downstream summarization and translation.
 
     \section*{Limitations}
-    There are a few limitations that need to be into consideration. Whitespace
-    tokenization from the LDA model does not perform morphological stemming or
-    script-specific segmentation. The JSD score was evaluated between Topic 0 and
-    Topic 1 on a single language distribution rather than averaged across all $10$
-    topic pairs and all 24 languages. The last limitations that has came up is
-    mixing spoken ASR transcripts with synthetic children's stories conflates
-    genre/domain effects with language family effects. This mixing would come up in
-    the under-representation of actual story telling, especially with the
-    synthetic. This mixing would not be a good representation of the different span
-    of types of storytelling.
+    There are a few limitations that need to be into consideration. Whitespace tokenization
+    from the LDA model does not perform morphological stemming or script-specific
+    segmentation. The JSD score was evaluated between Topic 0 and Topic 1 on a
+    single language distribution rather than averaged across all $10$ topic
+    pairs and all 24 languages. The last limitations that has came up is mixing spoken
+    ASR transcripts with synthetic children's stories conflates genre/domain effects
+    with language family effects. This mixing would come up in the under-representation
+    of actual story telling, especially with the synthetic. This mixing would
+    not be a good representation of the different span of types of storytelling.
 
-    Looking at the CCA scores, as stated in \autoref{sec:results}, we do see a good
-    amount of languages producing exactly $1.000000$ which could not produce a representation
-    of the linear alignment and correlation between our topics.
+    Looking at the CCA scores, as stated in \autoref{sec:results}, we do see a
+    good amount of languages producing exactly $1.000000$ which could not
+    produce a representation of the linear alignment and correlation between our
+    topics.
 
     \section*{Future work}
-    Some future work that would be interesting to conduct is to test some instruction
-    prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather than relying on extracting
-    the raw embeddings/zero-instruction outputs. Another work that could be done
-    is comparing a language specific LDA against a shared multilingual topic
-    baseline model to see whether a topic collapse, e.g. concentration in Topic
-    1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
-    assignment, or truely model bias. A final future work would be evaluating
-    downstream impact on low-resource translation and/or summarization. Continuing
-    with this study, looking at how to improve the metrics would provide a
-    better picture if the models show bias for low-/med-resourced languages.
+    Some future work that would be interesting to conduct is to test some
+    instruction prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather
+    than relying on extracting the raw embeddings/zero-instruction outputs. Another
+    work that could be done is comparing a language specific LDA against a shared
+    multilingual topic baseline model to see whether a topic collapse, e.g. concentration
+    in Topic 1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
+    assignment, or truely model bias. A final future work would be evaluating downstream
+    impact on low-resource translation and/or summarization. Continuing with
+    this study, looking at how to improve the metrics would provide a better picture
+    if the models show bias for low-/med-resourced languages.
 
     \section*{AI Use}
-    Generative AI was used in the production of pseudocode and debugging.
+    Generative AI was used in the production of pseudocode and debugging. AI was used
+    to aid in providing some of the metric graphs.
 
     % \section*{Acknowledgement}
     % I would like to thank Dr. Maria Antoniak for her guidance during the early stages
@@ -359,8 +371,21 @@ Language Models}
     \bibliography{custom}
 
     \appendix
+    \section{Tables}
+    Refer to \autoref{tab:sil}
+    \begin{table*}
+        [h]
+        \centering
+        \small
+        \setlength{\tabcolsep}{4.5pt}
+        \renewcommand{\arraystretch}{0.95}
+        \include{results/silhouette_table}
+        \caption{Silhouette Scores}
+        \label{tab:sil}
+    \end{table*}
+
     \section{Figures}
-    Refer to \autoref{fig:embedd}.
+    Refer to \autoref{fig:embedd} and \ref{fig:heatmap}.
     \begin{figure*}[htbp]
         \centering
         \includegraphics[angle=90, height=1.1\textheight, keepaspectratio]{
@@ -370,8 +395,12 @@ Language Models}
         base.}
         \label{fig:embedd}
     \end{figure*}
-    \section{Tables}
-    \input{results/cosine_results_deberta}
-    \input{results/cosine_results_qwen}
-    \input{results/cosine_results_xlm_roberta}
+    \begin{figure*}[p]
+        \centering
+        \adjustbox{max width=\textwidth, max height=\textheight}{%
+        \includegraphics{results/cos_sim_heatmaps.pdf}%
+        }
+        \caption{A heatmap for each model in relation to the cosine similarity}
+        \label{fig:heatmap}
+    \end{figure*}
 \end{document}

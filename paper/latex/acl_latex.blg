@@ -2,6 +2,7 @@ This is BibTeX, Version 0.99d (TeX Live 2025)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: acl_latex.aux
 The style file: acl_natbib.bst
+A level-1 auxiliary file: results/silhouette_table.aux
 Reallocated glb_str_ptr (elt_size=4) to 20 items from 10.
 Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
@@ -13,7 +14,7 @@ Warning--entry type for "amakobe2025luhya" isn't style-file defined
 --line 235 of file custom.bib
 You've used 25 entries,
             3764 wiz_defined-function locations,
-            886 strings with 15232 characters,
+            887 strings with 15260 characters,
 and the built_in function-call counts, 24271 in all, are:
 = -- 1940
 > -- 1946
