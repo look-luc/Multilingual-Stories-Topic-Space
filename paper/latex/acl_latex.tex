@@ -35,7 +35,7 @@
 \title{Analyzing Cross-Lingual Topic Spaces and Story Representations in Pre-Trained
 Language Models}
 
-\author{Luc De Nardi \\ University of Colorado, Boulder \\ \texttt{Luc.DeNardi@colorado.edu}}
+\author{Luc De Nardi \\ University of Colorado, Boulder \\ \texttt{denardiluc@gmail.com}}
 
 \begin{document}
     \maketitle
@@ -44,22 +44,21 @@ Language Models}
         and preserves cultural knowledge. While pre-trained language models
         excel at extracting topics in high-resource languages, their behavior on low-
         to medium-resource narratives remains underrepresented. We examine cross-lingual
-        topic consistency across 53 low- and medium-resource languages by
-        comparing DeBERTa-v3 base \citep{he2021debertav3, he2021deberta}, XLM-RoBERTa-base
-        \citep{DBLP:journals/corr/abs-1911-02116}, and zero-instruction Qwen2.5-7B-Instruct
-        \citep{qwen2,qwen2.5} against a 25-topic Latent Dirichlet Allocation (LDA)
-        \citep{blei2003latent} baseline. Our data include spoken ASR transcripts,
-        proverbs, and riddles with severe sample-size imbalances. Across 1,485 language
-        pairs, the models induce markedly different geometries: XLM-RoBERTa exhibits
-        a near degenerate cosine cone (a mean of $0.9912$), Qwen2.5-7B-Instruct shows
-        wide dispersion and peripheral fragmentation (a mean of $0.2184$), and
-        DeBERTa-v3-base yields the highest, although still weak, cluster
-        separation (a mean Silhouette of $0.1856$). Our LDA topic divergence spans
-        from moderate to high dissimilarity (a mean JSD between
-        $0.172\text{ to }0.567$ with Igbo being an outlier), reflecting a mix of
-        linguistic/genre effects and whitespace tokenization artifacts. Our results
-        indicate that raw pooled embeddings can produce a risk of flattening cultural
-        nuances in non-Western narratives.
+        topic consistency across 53 low- and medium-resource languages and 55
+        datasets by comparing DeBERTa-v3 base \citep{he2021debertav3, he2021deberta},
+        XLM-RoBERTa-base \citep{DBLP:journals/corr/abs-1911-02116}, and zero-instruction
+        Qwen2.5-7B-Instruct \citep{qwen2,qwen2.5} against a 25-topic Latent
+        Dirichlet Allocation (LDA) \citep{blei2003latent} baseline. Our data
+        include spoken ASR transcripts, proverbs, and riddles with severe sample-size
+        imbalances. Across 1,485 language pairs, the models induce markedly
+        different geometries: XLM-RoBERTa exhibits a near degenerate cosine cone (a
+        mean of $0.9912$), Qwen2.5-7B-Instruct shows wide dispersion and peripheral
+        fragmentation (a mean of $0.2184$), and DeBERTa-v3-base yields the
+        highest, although still weak, cluster separation (a mean Silhouette of $0
+        .1856$). Our LDA topic divergence spans from moderate to high dissimilarity
+        (a mean JSD between $0.172\text{ to }0.567$ with Igbo being an outlier),
+        reflecting a mix of linguistic/genre effects and whitespace tokenization
+        artifacts. Our results seem to have some language biases.
     \end{abstract}
 
     \section{Introduction}
@@ -117,7 +116,7 @@ Language Models}
 
     The traditional bag-of-words view of the zero-shot models are known to
     struggle with sparce vocabulary if presented with different monolingual
-    corpora. If we use the zerp-shot cross-lingual models as contextualized topic
+    corpora. If we use the zero-shot cross-lingual models as contextualized topic
     models, we can implement a technique to mitigate the problem of space
     vocabularies; the models can be designed to take advantage of the shared vector/embedding
     space from pre-trained (if we are pulling from a pre-existing model) or take note
@@ -129,11 +128,11 @@ Language Models}
     \section{Methodology}
     \subsection{Pre-trained models}
     I have testing on three different models, two are from the Bert family: XLM-RoBERTa
-    base \citep{DBLP:journals/corr/abs-1911-02116} and DeBerta v3 Base \citep{he2021debertav3, he2021deberta}
+    base \citep{DBLP:journals/corr/abs-1911-02116} and DeBERTa v3 Base \citep{he2021debertav3, he2021deberta}
     and a Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} model. Since I am using an
     Instruct model, one would think of adding instructions to get the desired output,
     I did not add any instructions and just pulled the pure embedding and raw
-    outputs from this model. Additionally, the DeBerta v3 Base \citep{he2021debertav3, he2021deberta}
+    outputs from this model. Additionally, the DeBERTa v3 Base \citep{he2021debertav3, he2021deberta}
     and XLM-RoBERTa base \citep{DBLP:journals/corr/abs-1911-02116} are encoder
     models—with XLM-RoBERTa-base. For the attention implementation for each model,
     I implemented the scaled dot-product attention (sdpa). Because these models rely
@@ -154,7 +153,7 @@ Language Models}
     \subsubsection{Embedding space}
     To produce the embedding space, I fed the data to each of the models and for each
     language, the embeddings was extracted. Instead of add all of the representation
-    on one map, a cap of a 100 per languages was implemented on the Umap
+    on one map, a cap of a 250 per languages was implemented on the Umap
     representation. \autoref{fig:embed_archit} shows this pipeline. From the
     embedding space, I calculated the cosine similarities \citep{salton1975vector,nguyen2023cosine}
     and the Silhouette score \citep{rousseeuw1987silhouettes}.
@@ -170,11 +169,12 @@ Language Models}
     \subsubsection{LDA}
     \label{sec:lda} For the LDA (Latent Dirichlet Allocation) \citep{blei2003latent}
     pipeline, I implemented the model from Gensim \citep{rehurek_lrec}. The LDA model
-    output 25 topics with 20 passes and 400 iterations. Refer to
-    \autoref{fig:lda_archit} for the full pipeline. Within the evaluation and metric
-    section of the diagram, I calculated the Canonical Correlation Analysis (CCA)
-    \citep{hotelling1936relations} and the Pairwise Jensen-Shannon Divergence (JSD)
-    \citep{lin1991divergence}
+    output 25 topics with 20 passes and 400 iterations, the topics are in the
+    native language of the dataset and were not translated into English. Refer to
+    \autoref{fig:lda_archit} for the full pipeline. Within the evaluation and
+    metric section of the diagram, I calculated the Canonical Correlation Analysis
+    (CCA) \citep{hotelling1936relations} and the Pairwise Jensen-Shannon
+    Divergence (JSD) \citep{lin1991divergence}
     \begin{figure*}[htbp]
         \centering
         \includegraphics[width=0.75\linewidth]{results/LDA_pipeline.png}
@@ -183,39 +183,38 @@ Language Models}
     \end{figure*}
 
     \section{Data}
-    \autoref{tab:languages} shows all of the languages used and the amount that was
-    loaded in. We can see the spread of linguisticly diverse families from
-    Europe, Asia, and Africa. All of the data are either a collection of stories or
-    proverbs. I made sure to select the column that hold the low/medium
-    resourced language.
+    \autoref{tab:languages} shows all of the languages used and the amount that
+    was loaded in. We can see the spread of linguisticly diverse families from Europe,
+    Asia, and Africa. All of the data are either a collection of stories or
+    proverbs. I made sure to select the column that hold the low/medium resourced
+    language.
 
-    \citet{waxal2026} is a large multilingual speech corpus for several African languages.
-    This dataset ``... provides datasets for both Automated Speech Recognition (ASR)
-    and Text-to-Speech (TTS) for African languages'' \citep{waxal2026}. \citet{waxal2026}
-    has gathered this data through partnerships with Makerere University, The
-    University of Ghana, Digital Umuganda, Media Trust, Loud and Clear, and AIMS
-    Senegal with the senegalese languages provided by AIMS Senegal. For this study,
-    I used the ASR portion of the data, which has 19 African languages as seen in
+    \citet{waxal2026} is a large multilingual speech corpus for several African
+    languages. This dataset ``... provides datasets for both Automated Speech Recognition
+    (ASR) and Text-to-Speech (TTS) for African languages'' \citep{waxal2026}. \citet{waxal2026}
+    has gathered this data through partnerships with Makerere University, The University
+    of Ghana, Digital Umuganda, Media Trust, Loud and Clear, and AIMS Senegal with
+    the senegalese languages provided by AIMS Senegal. For this study, I used the
+    ASR portion of the data, which has 19 African languages as seen in
     \autoref{tab:waxak-asr}.
 
-    \citet{tamazight_nlp_1002_amazigh_proverbs} is a curated collection of
-    traditional Tamazight proverbs. There are dialect mapping provided along side
-    translations to Arabic and English. \citet{saaga_yoruba_blindspots} used Yoruba
-    to test the "blind spots" of a state of the art base models. This was used
-    when evaluating non-Western abstract reasoning, specifically focusing on Yoruba
-    proverbs. \citet{ mxronga_yoruba_proverbs_parallel_corpora} is a parallel dataset
-    of Yoruba proverbs. \citet{ilubench2026} is the first reproducible protocol for
-    measuring cultural register switching in Igbo. \citet{amakobe2025luhya} is a structured
-    multilingual corpus for Luhya, a Bantu language cluster spoken primarily in
-    western Kenya. \citet{rukiga_yoruba_short_text_proverbs_2026} is a dataset
-    pairs short original Rukiga and Yoruba text. I filtered out Yoruba and non-proverb
-    entries to only have the Rukiga proverbs. \citet{nguyen2026culturalriddles} is
-    a community-built benchmark that holds riddles from 65 communities across 52 languages
-    and 48 countries. I filtered out all of the high-resourced languages from
-    \citet{nguyen2026culturalriddles}. \citet{aimeri_ticuna_spanish_portuguese} is
-    a trilingual text and tabular dataset that has Aimeri Baddouh for Ticuna,
-    Spanish, and Portuguese. I used the monolingual Ticuna subset from this
-    dataset.
+    \citet{tamazight_nlp_1002_amazigh_proverbs} is a curated collection of traditional
+    Tamazight proverbs. There are dialect mapping provided along side
+    translations to Arabic and English. \citet{saaga_yoruba_blindspots} used
+    Yoruba to test the "blind spots" of a state of the art base models. This was used
+    when evaluating non-Western abstract reasoning, specifically focusing on
+    Yoruba proverbs. \citet{ mxronga_yoruba_proverbs_parallel_corpora} is a
+    parallel dataset of Yoruba proverbs. \citet{ilubench2026} is the first
+    reproducible protocol for measuring cultural register switching in Igbo. \citet{amakobe2025luhya}
+    is a structured multilingual corpus for Luhya, a Bantu language cluster spoken
+    primarily in western Kenya. \citet{rukiga_yoruba_short_text_proverbs_2026} is
+    a dataset pairs short original Rukiga and Yoruba text. I filtered out Yoruba
+    and non-proverb entries to only have the Rukiga proverbs. \citet{nguyen2026culturalriddles}
+    is a community-built benchmark that holds riddles from 65 communities across
+    52 languages and 48 countries. I filtered out all of the high-resourced languages
+    from \citet{nguyen2026culturalriddles}. \citet{aimeri_ticuna_spanish_portuguese}
+    is a trilingual text and tabular dataset that has Aimeri Baddouh for Ticuna, Spanish,
+    and Portuguese. I used the monolingual Ticuna subset from this dataset.
 
     \begin{table}[htbp]
         \centering
@@ -263,24 +262,24 @@ Language Models}
         \end{tabular}
     \end{table*}
 
-    It is worth noting that we can see a skew in the number of data provided by
-    the datasets (seen in \autoref{tab:languages}). We can see that we have a maximum
-    entries of 41,833 in Wolaytta and a minimum entries of 5 in Igbo. We can
+    It is worth noting that we can see a skew in the number of data provided by the
+    datasets (seen in \autoref{tab:languages}). We can see that we have a
+    maximum entries of 41,833 in Wolaytta and a minimum entries of 5 in Igbo. We can
     note the asymmetry in the type of data, the data ranges from ASR to proverb/riddle
-    tiers, we can even see duplicate/overlapping labels (e.g. Yoruba vs. Yoruba proverb).
+    tiers, we can even see duplicate/overlapping labels (e.g. Yoruba vs. Yoruba
+    proverb).
 
     \section{Results}
-    \label{sec:results} Using the pairwise LDA metrics can be strongly shaped by
+    \label{sec:results}Using the pairwise LDA metrics can be strongly shaped by
     sample-size imbalances across the corpus. We can see see the spans from small
     proverb subsets such as Igbo ($n=5$) and Rukiga ($n=8$) up to tens of thousands
     of utterances in ASR sets such as Tigrinya ($n=40,856$) and Wolaytta ($n=41,8
     33$). In order to separate the thematic divergence from the finite-sample
-    artifacts, I provide a report correlations between each LDA metric (JSD, Word
-    Pearson $r$, Word CCA, and Doc CCA) alongside stratified comparisons across
-    ASR narratives and proverb/riddle subsets, noting degenerate ceilings such as
-    Igbo ($1.000$). I further evaluate the cross-method alignment by correlating
-    at the language-level usign JSD and Doc CCA against embedding-space cosine
-    similarity and Silhouette scores (\autoref{tab:sil}) across DeBERTa \citep{he2021debertav3, he2021deberta},
+    artifacts, I provide a correlations between each LDA metric (JSD, Word Pearson
+    $r$, Word CCA, and Doc CCA), noting degenerate ceilings such as Igbo ($1.000$).
+    I further evaluate the cross-method alignment by correlating at the language-level
+    using JSD and Doc CCA against embedding-space cosine similarity and
+    Silhouette scores (\autoref{tab:sil}) across DeBERTa \citep{he2021debertav3, he2021deberta},
     Qwen, and XLM-RoBERTa \citep{DBLP:journals/corr/abs-1911-02116} to test
     whether lexical topic agreement tracks contextual geometry.
 
@@ -288,7 +287,7 @@ Language Models}
     In \autoref{fig:embedd}, we can see that none of the models have similar embedding
     spaces which is interesting. We would expect that the two Bert style models
     would have similar spaces. We do see that there are some clustering of languages.
-    We can take note that for, mDeBERTa-v3 base \citep{he2021debertav3, he2021deberta},
+    We can take note that for, DeBERTa-v3 base \citep{he2021debertav3, he2021deberta},
     it forms two tighter, more consolidated central manifolds with localized
     neighborhoods. This neighborhooding is consistent with encoder-style subword sharing
     across scripts. Looking at Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2}, this model
@@ -300,73 +299,100 @@ Language Models}
     in between. The space is broadly dispersed with many small clusters, which reflects
     its large multilingual vocabulary and SDPA forward pass.
 
-    I have calculated the cosine similarity for each model (the averages in
-    \autoref{tab:cos_sim} and a heatmap in \autoref{fig:heatmap}). We do not see
-    an uniform notion of semantic overlap across all 1,485 cross-lingual pairs. The
-    raw cosine similarity reveals a sharp differences in representations. The
-    XLM-RoBERTa's \citep{DBLP:journals/corr/abs-1911-02116} near-degenerate cone,
-    which can be motivated by the centering/whitening or even a CCA-based
-    comparisons rather than raw thresholds.
+    Looking at XLM-RoBERTa's \citep{DBLP:journals/corr/abs-1911-02116} cosine
+    similarity, this model may exhibit representation anisotropy. The model's
+    embeddings are concentrated in a narrow cone rather than distributed
+    uniformly throughout the vector space. Just refering to raw cosine similarity
+    has some limited ability to distinguish between semantically similar from dissimilar
+    examples. It is worth noting that high similarity should not automatically
+    be interpreted as strong cross-lingual semantic alignment.
+
+    I have calculated the cosine similarity for each model (the averages in \autoref{tab:cos_sim}
+    and a heatmap in \autoref{fig:heatmap}). We do not see an uniform notion of semantic
+    overlap across all 1,485 cross-lingual pairs. The raw cosine similarity
+    reveals a sharp differences in representations. The XLM-RoBERTa's \citep{DBLP:journals/corr/abs-1911-02116}
+    near-degenerate cone, which can be motivated by the centering/whitening or even
+    a CCA-based comparisons rather than raw thresholds.
     \input{results/cosine_sim}
-    We see this degenerate cone in the XLM-RoBERTa model due to the strong anisotropy
-    in multilingual encoder spaces where raw cosine values lose discriminative contrast.
-    We can see that the DeBERTa \citep{he2021debertav3, he2021deberta} model sits
-    on par for the transformer style of models. In the heatmap (\autoref{fig:heatmap}),
-    we can see the relative banding in its heatmap while having an operation on a
-    compressed upper scale. On the other hand, the Qwen model shows the widest dispersion.
-    This produced a sharper separation between dissimilar pairs and more
+    We see this degenerate cone in the XLM-RoBERTa model due to the strong
+    anisotropy in multilingual encoder spaces where raw cosine values lose
+    discriminative contrast. We can see that the DeBERTa \citep{he2021debertav3, he2021deberta}
+    model sits on par for the transformer style of models. In the heatmap (\autoref{fig:heatmap}),
+    we can see the relative banding in its heatmap while having an operation on
+    a compressed upper scale. On the other hand, the Qwen model shows the widest
+    dispersion. This produced a sharper separation between dissimilar pairs and more
     pronounced block structure.
 
-    I also calculated the Silhouette Score for each language across the three
-    models (\autoref{tab:sil}). We can see that the average score for the DeBERTa
-    \citep{he2021debertav3, he2021deberta} model ($0.1856$) means that out of
-    the three models, DeBERTa \citep{he2021debertav3, he2021deberta} presents a
-    more tightly grouped within the three models and clearly separated from
-    other two models. However, looking at all three models, we notice that there are
-    a heavy clusterin overlap but there is weak separation withing.
+    I also calculated the Silhouette Score for each language across the three models
+    (\autoref{tab:sil}). We can see that the average score for the DeBERTa
+    \citep{he2021debertav3, he2021deberta} model ($0.1856$) means that out of the
+    three models, DeBERTa \citep{he2021debertav3, he2021deberta} presents a more tightly
+    grouped within the three models and clearly separated from other two models.
+    However, looking at all three models, we notice that there are a heavy
+    clustering overlap but there is weak separation withing.
 
     \subsection{LDA topics}
-    For our LDA \citep{blei2003latent} model, as mentioned in section \ref{sec:lda},
-    I had an LDA \citep{blei2003latent} model produce 25 topics for each language.
-    With these topics, I calculated the Jensen-Shannon Divergence for all combinations
-    of the topics. The averages can be seen in \autoref{tab:lda_lang_averages} (\autoref{sec:tables}).
-    We can see that the averages are between $0.17$ and $0.56$ which means that there
-    are moderate to moderately high dissimilarity between our mosels with the pair
-    wise comparision. The one exception is Igbo were we see near $0$ JSD average
-    wich could be due to the low amount of data provided. The word and document CCA
-    average in \autoref{tab:lda_lang_averages} can be explained with the same reason.
-    We can see a small collection (only the first 5 topics) of the JSD and
-    document CCA in \autoref{fig:heatmap-cca} and \autoref{fig:heatmap-jsd}. For our
-    word CCA averages, we can see that scores ranging from $0.099$ to $0. 69$
-    indicates a spectrum from negligible correlation to a moderate-to-strong
-    linear relationship across your canonical variate pairs. Again, Igbo shows
-    some kind of overfitting coming back to the low amount of data. We can see that
-    for the doc CCA, the languages shows a weak-to-modest linear relationship.
+    For our LDA \citep{blei2003latent} model, as mentioned in section
+    \ref{sec:lda}, I had an LDA \citep{blei2003latent} model produce 25 topics
+    for each language. The topics are in the native language of the dataset and were
+    not translated into English. All 25 topics were used to calculate the JSD
+    and the distribution, so for each model, each topic is the same and the
+    topics are pooled. With these topics, I calculated the Jensen-Shannon
+    Divergence for all combinations of the topics. The averages can be seen in \autoref{tab:lda_lang_averages}
+    (\autoref{sec:tables}). We can see that the averages are between $0.17$ and
+    $0.56$ which means that there are moderate to moderately high dissimilarity
+    between our models with the pair wise comparision. The one exception is Igbo were
+    we see near $0$ JSD average which could be due to the low amount of data provided.
+    The word and document CCA average in \autoref{tab:lda_lang_averages} can be
+    explained with the same reason. We can see a small collection (only the
+    first 5 topics) of the JSD and document CCA in \autoref{fig:heatmap-cca} and \autoref{fig:heatmap-jsd}.
+    For our word CCA averages, we can see that scores ranging from $0.099$ to $0.
+    69$ indicates a spectrum from negligible correlation to a moderate-to-strong linear
+    relationship across your canonical variate pairs. Again, Igbo shows some kind
+    of overfitting coming back to the low amount of data. We can see that for
+    the doc CCA, the languages shows a weak-to-modest linear relationship.
 
     We can see that for the mean JSD spans from $0.002$ (Igbo) and $0.172$ (Urdu)
-    up to $0.567$ (Wolaytta). As a note, the East African/Niger-Congo ASR sets
-    clustering near the upper end. This could could be due the amount of data used.
-    If we look at the Word Pearson $r$ vs. Word CCA in \autoref{tab:lda_lang_averages},
-    we can see that both metrics track closely for most languages. Although there
-    are several languages that show show sign flips or near-zero correlation (Assamese
-    $-0.156$ vs. $0.156$, Kannada $-0.199$ vs. $0.199$, Thai $-0.228$ vs. $0.2 57$,
-    Luyia $-0.001$ vs. $0.003$); we can even see small gaps (e.g. Hungarian,
-    Telugu).
+    up to $0.567$ (Wolaytta). As a note, the East African/Niger-Congo ASR sets clustering
+    near the upper end. This could could be due the amount of data used. If we look
+    at the Word Pearson $r$ vs. Word CCA in \autoref{tab:lda_lang_averages}, we can
+    see that both metrics track closely for most languages. Although there are
+    several languages that show sign flips or near-zero correlation (Assamese $-0
+    .156$ vs. $0.156$, Kannada $-0.199$ vs. $0.199$, Thai $-0.228$ vs. $0.2 5 7$,
+    Luyia $-0.001$ vs. $0.003$); we can even see small gaps (e.g. Hungarian, Telugu).
 
-    For the document CCA, we can see a language that reached the ceiling and
-    some that are show stability. We can see that the Doc CCA is comparatively narrow
-    (roughly $0.19$--$0.26$ for most languages), we can put Igbo's degenerate $1.
-    000$ ceiling under extreme data sparsity aside. The pairwise dispersion also
-    varies sharply. We can see a wide standard deviations in languages such as Hungarian,
-    Acholi, Nyankole, and Tunisian Arabic. This points to the unstable topic-pair
-    estimates.
+    For the document CCA, we can see a language that reached the ceiling and some
+    that are show stability. We can see that the Doc CCA is comparatively narrow
+    (roughly $0.19$--$0.26$ for most languages), we can put Igbo's degenerate
+    $1. 000$ ceiling under extreme data sparsity aside. The pairwise dispersion also
+    varies sharply. We can see a wide standard deviations in languages such as
+    Hungarian, Acholi, Nyankole, and Tunisian Arabic. This points to the
+    unstable topic-pair estimates.
 
-    The high-JSD and low-alignment clusters is a potential mix of the genetic and/or
-    script diversity and the ASR vs proverb corpus length. This is not meant to
-    be a pure semantic drift. Since I did not imploy a proper tokenizer, the
-    numeric spreads could be the result of the whitespace splitting without
-    stemming or segmentation. This is an open question of whether topic concentration
-    reflects LDA sparsity or model bias.
+    The high-JSD and low-alignment clusters is a potential mix of the genetic
+    and/or script diversity and the ASR vs proverb corpus length. This is not meant
+    to be a pure semantic drift. Since I did not imploy a proper tokenizer, the numeric
+    spreads could be the result of the whitespace splitting without stemming or segmentation.
+    This is an open question of whether topic concentration reflects LDA
+    sparsity or model bias.
+
+    \begin{figure*}[t]
+        \centering
+        \includegraphics[width=\textwidth]{results/lda_topic_dist.png}
+        \caption{Dominant topic assigned for each model}
+        \label{fig:topic-dist}
+    \end{figure*}
+    We also calculated the most dominant topic for the 25 topics of each
+    language, as seen in \autoref{fig:topic-dist}. \autoref{fig:topic-dist}
+    illustrates the distribution of dominant topic assignments across the three
+    pretrained language models. All three models distribute documents across multiple
+    topics, although the relative prevalence of individual topics varies. This suggests
+    differences in how the models' representations correspond to the topic
+    categories produced by the LDA baseline. However, differences in topic
+    prevalence alone do not establish semantic disagreement, and the distributions
+    should be interpreted alongside the limitations of the topic-assignment procedure.
+    In particular, the comparison assumes a shared topic space and does not independently
+    establish cross-lingual semantic alignment.
 
     \section{Conclusion}
     In this work, I investigate how pre-trained language models represent cross-lingual
@@ -419,18 +445,20 @@ Language Models}
 
     \section*{AI Use}
     Generative AI was used in the production of pseudocode and debugging. AI was used
-    to aid in providing some of the metric graphs.
+    to aid in providing some of the metric graphs. AI was used to aid in
+    grammatical errors of this paper.
 
     % \section*{Acknowledgement}
     % I would like to thank Dr. Maria Antoniak for her guidance during the early stages
-    % of this project. Especcialy in shaping the initial research direction and
+    % of this project. Especially in shaping the initial research direction and
     % feedback.
 
     \bibliography{custom}
 
     \appendix
     \section{Tables}
-    \label{sec:tables} Refer to \autoref{tab:sil} and \ref{tab:lda_lang_averages}
+    \label{sec:tables} Refer to \autoref{tab:sil} and
+    \ref{tab:lda_lang_averages}
     \begin{table*}
         [h]
         \centering

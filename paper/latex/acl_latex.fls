@@ -296,6 +296,11 @@ INPUT ./results/cosine_sim.tex
 INPUT ./results/cosine_sim.tex
 INPUT ./results/cosine_sim.tex
 INPUT results/cosine_sim.tex
+INPUT ./results/lda_topic_dist.png
+INPUT ./results/lda_topic_dist.png
+INPUT ./results/lda_topic_dist.png
+INPUT ./results/lda_topic_dist.png
+INPUT ./results/lda_topic_dist.png
 INPUT ./acl_latex.bbl
 INPUT ./acl_latex.bbl
 INPUT acl_latex.bbl

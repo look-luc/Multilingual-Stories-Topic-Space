@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex acl_latex"] 1797084051.98609 "acl_latex.aux" "acl_latex.bbl" "acl_latex" 1797084437.43797 0
+["bibtex acl_latex"] 1797091529.35097 "acl_latex.aux" "acl_latex.bbl" "acl_latex" 1797091533.15116 0
   "./acl_natbib.bst" 1795562187.25604 45186 3d1af46d62cc9172ef6e42b56c1cd613 ""
   "./custom.bib" 1796939748.02489 17193 f87a5a84bd242735e7e9ad556e2be62b ""
-  "acl_latex.aux" 1797084437.03173 17837 70f443406177596a596f6b09b7df4dd9 "pdflatex"
-  "results/silhouette_table.aux" 1797084435.32877 897 2de17ac29fa900a60eb593eb36fc6168 "pdflatex"
+  "acl_latex.aux" 1797091532.74542 18575 730fa30d50b5dd54375c6c55e09e15ba "pdflatex"
+  "results/silhouette_table.aux" 1797091531.06101 897 c1cc5057d152e92d88cad7f095a973f4 "pdflatex"
   (generated)
   "acl_latex.bbl"
   "acl_latex.blg"
   (rewritten before read)
-["pdflatex"] 1797084433.85651 "acl_latex.tex" "acl_latex.pdf" "acl_latex" 1797084437.43832 0
+["pdflatex"] 1797091529.50726 "acl_latex.tex" "acl_latex.pdf" "acl_latex" 1797091533.15151 0
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -158,18 +158,19 @@
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "acl.sty" 1795562187.24431 11615 e2c027f483aa40e577ed34264c8b0655 ""
-  "acl_latex.aux" 1797084437.03173 17837 70f443406177596a596f6b09b7df4dd9 "pdflatex"
-  "acl_latex.bbl" 1797084052.13548 10080 4fbfadc12a1cad35058b2ae7daf566fe "bibtex acl_latex"
-  "acl_latex.out" 1797084437.03427 1423 ca284b190265ba23362dae2da782b8ac "pdflatex"
-  "acl_latex.tex" 1797084432.31275 35984 af221e84cd31e7a84beae5205a95edbc ""
+  "acl_latex.aux" 1797091532.74542 18575 730fa30d50b5dd54375c6c55e09e15ba "pdflatex"
+  "acl_latex.bbl" 1797091529.50315 10080 4fbfadc12a1cad35058b2ae7daf566fe "bibtex acl_latex"
+  "acl_latex.out" 1797091532.74793 1423 ca284b190265ba23362dae2da782b8ac "pdflatex"
+  "acl_latex.tex" 1797091524.27195 37829 c28812b3958d8bc43e4374da5495f3b8 ""
   "results/LDA_pipeline.png" 1796932873.31352 71883 3cae06d74deab8aaaac304cda02f6289 ""
   "results/cos_sim_heatmaps.pdf" 1796960054.58223 50835 ace02e244785e61c6e8d9b10fbfd68f7 ""
   "results/cosine_sim.tex" 1796959222.72903 535 ebb05e758541ebd41b67701399587b0f ""
   "results/embedding_space_pipeline.png" 1796924367.82618 101068 6302dbf013973d1400c76d62b61d6555 ""
   "results/lda_doc_cca_heatmaps.pdf" 1797022907.8252 20126 ba25ac2c195a256987c4c0630ee275fd ""
   "results/lda_jsd_heatmaps.pdf" 1797022907.56167 18613 50681b549448325916197955b90c67ee ""
+  "results/lda_topic_dist.png" 1796952263.64024 61267 efcda6db48c8dd4eb3fd15124db5a259 ""
   "results/multilingual_models_embedding_space(1).png" 1796353813.57485 1196001 aa6329b44db3edee92790598cffcc412 ""
-  "results/silhouette_table.aux" 1797084435.32877 897 2de17ac29fa900a60eb593eb36fc6168 "pdflatex"
+  "results/silhouette_table.aux" 1797091531.06101 897 c1cc5057d152e92d88cad7f095a973f4 "pdflatex"
   "results/silhouette_table.tex" 1796961629.64336 3699 abc275c8fb07e58670f3b6237d2fd4dd ""
   (generated)
   "acl_latex.aux"
