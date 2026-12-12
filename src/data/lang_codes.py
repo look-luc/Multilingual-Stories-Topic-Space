@@ -7,26 +7,58 @@ WAXAL_LANG_CODE = {
     "Akan": "aka",
     "Ewe": "ewe",
     "Dagbani": "dag",
+    "Dagaare": "dga",
+    "Ikposo": "kpo",
+    "Fula": "ful",
+    "Lingala": "lin",
+    "Shona": "sna",
+    "Malagasy": "mlg",
+    "Amharic": "amh",
+    "Oromo": "orm",
+    "Sidama": "sid",
+    "Tigrinya": "tir",
+    "Wolaytta": "wal",
 }
 
-DXNIZ_LANG_CODE = {
-    "Norwegian": "no",
-    "Slovak": "sk",
-    "Serbian": "sr",
-    "Bulgarian": "bg",
-    "Czech": "cs",
-    "Turkish": "tr",
-    "Persian": "fa",
-    "Vietnamese": "vi",
-    "Indonesian": "id"
+RIDDLE_LANG_CODE = {
+    "Mongondow": "mog",
+    "Lumasaba": "lsm",
+    "Buginese": "bug",
+    "Konkani": "kok",
+    "Luxembourgish": "ltz",
+    "Belarusian": "bel",
+    "Afaan Oromo": "orm",
+    "Luganda": "lug",
+    "Swahili": "swa",
+    "Yoruba": "yor",
+    "Moroccan Arabic": "ary",
+    "Tunisian Arabic": "aeb",
+    "Sudanese Arabic": "apd",
+    "Egyptian Arabic": "arz",
+    "Levantine Arabic": "apc",
+    "Assamese": "asm",
+    "Nepali": "nep",
+    "Sinhala": "sin",
+    "Sindhi": "snd",
+    "Malayalam": "mal",
+    "Kannada": "kan",
+    "Marathi": "mar",
+    "Gujarati": "guj",
+    "Telugu": "tel",
+    "Tamil": "tam",
+    "Urdu": "urd",
+    "Uzbek": "uzb",
+    "Thai": "tha",
+    "Malay": "msa",
+    "Catalan": "cat",
+    "Bulgarian": "bul",
+    "Serbian": "srp",
+    "Hungarian": "hun",
+    "Ukrainian": "ukr",
+    "Cantonese": "yue",
 }
 
-DEEPON_LANG_CODE = {
-    "Assamese": "as",
-    "Dogri": "doi",
-    "GOM": "gom",
-    "Kannada": "kn",
-    "Nepali": "ne",
-    "Tamil": "ta",
-    "Sindhi": "sd"
-}
+# Maps ISO code -> language name (preferring first occurrence on collisions like 'lug'/'orm')
+RIDDLE_CODE_TO_LANG = {}
+for lang_name, iso_code in RIDDLE_LANG_CODE.items():
+    RIDDLE_CODE_TO_LANG.setdefault(iso_code.lower(), lang_name)

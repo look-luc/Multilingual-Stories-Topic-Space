@@ -1,0 +1,203 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Adelani et~al.(2022)Adelani, Abbott, Neubig, Duruaku
+  et~al.}]{adelani-etal-2022-masakhanews}
+David~Ifeoluwa Adelani, Jade Abbott, Graham Neubig, Ignatius~Ezeani Duruaku,
+  and 1 others. 2022.
+\newblock {M}asakha{NEWS}: News topic classification for african languages.
+\newblock In \emph{Proceedings of the 60th Annual Meeting of the Association
+  for Computational Linguistics}.
+
+\bibitem[{aimeri(2026)}]{aimeri_ticuna_spanish_portuguese}
+aimeri. 2026.
+\newblock ticuna-spanish-portuguese.
+\newblock \url{https://huggingface.co}.
+\newblock Hugging Face dataset.
+
+\bibitem[{Amakobe(2025)}]{amakobe2025luhya}
+Moody Amakobe. 2025.
+\newblock \href
+  {https://huggingface.co/datasets/mamakobe/luhya-multilingual-dataset} {Luhya
+  multilingual dataset}.
+\newblock Part of Project Tafsiri —
+  https://www.riskinfo.ai/post/project-tafsiri-bridging-indigenous-languages-and-ai.
+
+\bibitem[{Anonymous(2026)}]{waxal2026}
+Anonymous. 2026.
+\newblock Waxal: A large-scale multilingual african language speech corpus.
+\newblock \emph{arXiv preprint arXiv:2602.02734}.
+
+\bibitem[{Bianchi et~al.(2021)Bianchi, Terragni, Hovy, Nozza, and
+  Fersini}]{bianchi-etal-2021-cross}
+Federico Bianchi, Silvia Terragni, Dirk Hovy, Debora Nozza, and Elisabetta
+  Fersini. 2021.
+\newblock \href {https://doi.org/10.18653/v1/2021.eacl-main.143} {Cross-lingual
+  contextualized topic models with zero-shot learning}.
+\newblock In \emph{Proceedings of the 16th Conference of the {E}uropean Chapter
+  of the {A}ssociation for {C}omputational {L}inguistics: Main Volume}, pages
+  1676--1683, Online. Association for Computational Linguistics.
+
+\bibitem[{Blei et~al.(2003)Blei, Ng, and Jordan}]{blei2003latent}
+David~M Blei, Andrew~Y Ng, and Michael~I Jordan. 2003.
+\newblock Latent dirichlet allocation.
+\newblock \emph{Journal of Machine Learning Research}, 3(Jan):993--1022.
+
+\bibitem[{Chukwu(2026)}]{ilubench2026}
+Chuma~B. Chukwu. 2026.
+\newblock Il\`ubench: Cultural register switching in frontier language models.
+\newblock \url{https://huggingface.co/datasets/UUAMNI/ilubench}.
+\newblock V0.1. Protocol, seed probe set, and multi-model evidence, CC-BY-4.0.
+
+\bibitem[{Conneau et~al.(2020)Conneau, Khandelwal, Goyal, Chaudhary, Wenzek,
+  Guzmán, Grave, Ott, Zettlemoyer, and Stoyanov}]{conneau2020emerging}
+Alexis Conneau, Kartik Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume
+  Wenzek, Francisco Guzmán, Edouard Grave, Myle Ott, Luke Zettlemoyer, and
+  Veselin Stoyanov. 2020.
+\newblock Emerging cross-lingual structure in pretrained language models.
+\newblock In \emph{Proceedings of the 58th Annual Meeting of the Association
+  for Computational Linguistics}.
+
+\bibitem[{Conneau et~al.(2019)Conneau, Khandelwal, Goyal, Chaudhary, Wenzek,
+  Guzm{\'{a}}n, Grave, Ott, Zettlemoyer, and
+  Stoyanov}]{DBLP:journals/corr/abs-1911-02116}
+Alexis Conneau, Kartikay Khandelwal, Naman Goyal, Vishrav Chaudhary, Guillaume
+  Wenzek, Francisco Guzm{\'{a}}n, Edouard Grave, Myle Ott, Luke Zettlemoyer,
+  and Veselin Stoyanov. 2019.
+\newblock \href {https://arxiv.org/abs/1911.02116} {Unsupervised cross-lingual
+  representation learning at scale}.
+\newblock \emph{CoRR}, abs/1911.02116.
+
+\bibitem[{Eldan and Li(2023)}]{eldan2023tinystories}
+Ronen Eldan and Yuanzhi Li. 2023.
+\newblock Tinystories: How small can language models be and still speak
+  coherent english?
+\newblock \emph{arXiv preprint arXiv:2305.07759}.
+
+\bibitem[{He et~al.(2021{\natexlab{a}})He, Gao, and Chen}]{he2021debertav3}
+Pengcheng He, Jianfeng Gao, and Weizhu Chen. 2021{\natexlab{a}}.
+\newblock \href {https://arxiv.org/abs/2111.09543} {Debertav3: Improving
+  deberta using electra-style pre-training with gradient-disentangled embedding
+  sharing}.
+\newblock \emph{Preprint}, arXiv:2111.09543.
+
+\bibitem[{He et~al.(2021{\natexlab{b}})He, Liu, Gao, and Chen}]{he2021deberta}
+Pengcheng He, Xiaodong Liu, Jianfeng Gao, and Weizhu Chen. 2021{\natexlab{b}}.
+\newblock \href {https://openreview.net/forum?id=XPZIaotutsD} {Deberta:
+  Decoding-enhanced bert with disentangled attention}.
+\newblock In \emph{International Conference on Learning Representations}.
+
+\bibitem[{Hotelling(1936)}]{hotelling1936relations}
+Harold Hotelling. 1936.
+\newblock \href {https://doi.org/10.2307/2333955} {Relations between two sets
+  of variates}.
+\newblock \emph{Biometrika}, 28(3/4):321--377.
+
+\bibitem[{Lin(1991)}]{lin1991divergence}
+Jianhua Lin. 1991.
+\newblock \href {https://doi.org/10.1109/18.61115} {Divergence measures based
+  on the {S}hannon entropy}.
+\newblock \emph{IEEE Transactions on Information Theory}, 37(1):145--151.
+
+\bibitem[{mxronga(2023)}]{mxronga_yoruba_proverbs_parallel_corpora}
+mxronga. 2023.
+\newblock yoruba-proverbs-parallel-corpora.
+\newblock
+  \url{https://huggingface.co/datasets/mxronga/yoruba-proverbs-parallel-corpora}.
+\newblock Yoruba--English parallel proverbs dataset (source: yoruba.unl.edu).
+
+\bibitem[{Nguyen et~al.(2026)Nguyen, Hu, Anbalagan, Gagnier, Sadeghi, Abdou,
+  Pricope, Oliveira, D'Arcy, Smith, Ajayi, Al~Ghussin, Al-Khalili, Altomare,
+  Amir, Aziz, Chen, Dhar, El~Mekki, Elframawy, Eppa, Fernandez, Gimei,
+  Hariharan, Hoang, Kadiyala, Kozachek, Limkonchotiwat, Maity, Mo, Munot,
+  Naebzadeh, Nikitina, Pisarevskaya, Poudel, Purbey, Rabius Sany~Apu, Ramadhan,
+  Rizova, Serrano-Miranda, Silimkhan, Solis~Navarro, Sun, Suneesh, Sunkara,
+  Sunkara, Swindell, Yukhymenko, Zheng, Zheng, Adenuga, Afanasev, Agarwal,
+  Aissa, Alazraki, Altomare, Amuok, Anand, Anbalagan, Assis, Avalos, Avila,
+  Baannou, Bafna, Bagla, Bahrami, Balcha, Bannihatti~Kumar, Baucells,
+  Begmuratov, Berk, Bhatia, Bhattacharyya, Binte Md~Johan, Blanco~Ferreiro,
+  Bochini, Bopitiya, Borah, Bose, Bugaiova, Carvalho, Chen, Chen, Choenni,
+  Chundru, Cossio, Damnjanović, de~Gibert, De~Santis, Delgado, Dholé,
+  El~Assadi, El-Sayed, Elframawy, Essarhi, Etori, Fernandes, Gade,
+  García~Gilabert, González-Escapa, Hu, Huang, Ilasariya, Issam, Jokić,
+  Khalilov, Krzemiński, Lee, Li, Liu, Liu, Lothritz, Mehrafarin,
+  Miranda-Escalada, Mo, Mofakhami, Mohammed, Moreno-Vera, Movva, Nayem, Ngo,
+  Olusanya, Pàmies, Pandey, Paniv, Patel, Philippy, Poritski, Poudel, Radoła,
+  Rajaee, Rajwal, Rane, Ravi Shulthan~Habibi, Resck, Roy~Dipta, Sahu, Sánchez,
+  Sánchez~Clemente, Sant, Sarwar, Shihab, Singaraju, Smith, Stap, Su, Suresh,
+  Swami, Tan, Tasnim, Tounoussi, Triamamornwooth, Umar, Venkitachalam, Volchek,
+  Wang, Yadeta, Zawar, Zhang, Zhang, Fadaee, Arora, Boczka, and
+  Kreutzer}]{nguyen2026culturalriddles}
+My~Chiffon Nguyen, Tianyi Hu, Vinod Anbalagan, Henry Gagnier, Pouya Sadeghi,
+  Farah Abdou, Tidor-Vlad Pricope, Diego~MMS Oliveira, Jocelyn~K D'Arcy,
+  Madeline Smith, Oluwaseun~A Ajayi, Yusser Al~Ghussin, Zena Al-Khalili, Micol
+  Altomare, Shayan Amir, Ahanaf Aziz, Bryan Chen, Ruchira Dhar, Abdellah
+  El~Mekki, and 145 others. 2026.
+\newblock \href {https://arxiv.org/abs/2610.29968} {Culturalriddles: A
+  multicultural benchmark of riddles}.
+\newblock \emph{Preprint}, arXiv:2610.29968.
+
+\bibitem[{Nguyen et~al.(2023)Nguyen, Nguyen, Ta, Nguyen-Tang, Doan, and
+  Thanh-Tung}]{nguyen2023cosine}
+Ngoc-Hieu Nguyen, Hung-Quang Nguyen, The-Anh Ta, Thanh Nguyen-Tang, Khoa~D
+  Doan, and Hoang Thanh-Tung. 2023.
+\newblock A cosine similarity-based method for out-of-distribution detection.
+\newblock In \emph{ICML Workshop on Spurious Correlations, Invariance, and
+  Stability}.
+
+\bibitem[{{Qwen Team}(2024)}]{qwen2.5}
+{Qwen Team}. 2024.
+\newblock \href {https://qwenlm.github.io/blog/qwen2.5/} {Qwen2.5: A party of
+  foundation models}.
+
+\bibitem[{{\v R}eh{\r u}{\v r}ek and Sojka(2010)}]{rehurek_lrec}
+Radim {\v R}eh{\r u}{\v r}ek and Petr Sojka. 2010.
+\newblock {Software Framework for Topic Modelling with Large Corpora}.
+\newblock In \emph{{Proceedings of the LREC 2010 Workshop on New Challenges for
+  NLP Frameworks}}, pages 45--50, Valletta, Malta. ELRA.
+\newblock \url{http://is.muni.cz/publication/884893/en}.
+
+\bibitem[{Rousseeuw(1987)}]{rousseeuw1987silhouettes}
+Peter~J. Rousseeuw. 1987.
+\newblock \href {https://doi.org/10.1016/0377-0427(87)90125-7} {Silhouettes: a
+  graphical aid to the interpretation and validation of cluster analysis}.
+\newblock \emph{Journal of Computational and Applied Mathematics}, 20:53--65.
+
+\bibitem[{{rukiga-yoruba-datacuration}(2026)}]{rukiga_yoruba_short_text_proverbs_2026}
+{rukiga-yoruba-datacuration}. 2026.
+\newblock Rukiga-yoruba short text and proverbs dataset.
+\newblock
+  \url{https://huggingface.co/datasets/rukiga-yoruba-datacuration/rukiga-yoruba-short-text-proverbs}.
+\newblock Dataset hosted on Hugging Face; licensed under RYCDL v0.1.
+
+\bibitem[{{saaga}(2026)}]{saaga_yoruba_blindspots}
+{saaga}. 2026.
+\newblock {Yoruba Cultural Reasoning Blind Spots in Frontier Models}.
+\newblock \url{https://huggingface.co}.
+\newblock Hugging Face Dataset, Accessed: 2026-12-10.
+
+\bibitem[{Salton et~al.(1975)Salton, Wong, and Yang}]{salton1975vector}
+Gerard Salton, Anita Wong, and Chung-Shu Yang. 1975.
+\newblock A vector space model for automatic indexing.
+\newblock \emph{Communications of the ACM}, 18(11):613--620.
+
+\bibitem[{{Tamazight-NLP}(2026)}]{tamazight_nlp_1002_amazigh_proverbs}
+{Tamazight-NLP}. 2026.
+\newblock 1002-amazigh-proverbs.
+\newblock
+  \url{https://huggingface.co/datasets/Tamazight-NLP/1002-Amazigh-Proverbs}.
+\newblock Hugging Face dataset.
+
+\bibitem[{Yang et~al.(2024)Yang, Yang, Hui, Zheng, Yu, Zhou, Li, Li, Liu,
+  Huang, Dong, Wei, Lin, Tang, Wang, Yang, Tu, Zhang, Ma, Xu, Zhou, Bai, He,
+  Lin, Dang, Lu, Chen, Yang, Li, Xue, Ni, Zhang, Wang, Peng, Men, Gao, Lin,
+  Wang, Bai, Tan, Zhu, Li, Liu, Ge, Deng, Zhou, Ren, Zhang, Wei, Ren, Fan, Yao,
+  Zhang, Wan, Chu, Liu, Cui, Zhang, and Fan}]{qwen2}
+An~Yang, Baosong Yang, Binyuan Hui, Bo~Zheng, Bowen Yu, Chang Zhou, Chengpeng
+  Li, Chengyuan Li, Dayiheng Liu, Fei Huang, Guanting Dong, Haoran Wei, Huan
+  Lin, Jialong Tang, Jialin Wang, Jian Yang, Jianhong Tu, Jianwei Zhang,
+  Jianxin Ma, and 40 others. 2024.
+\newblock Qwen2 technical report.
+\newblock \emph{arXiv preprint arXiv:2407.10671}.
+
+\end{thebibliography}
