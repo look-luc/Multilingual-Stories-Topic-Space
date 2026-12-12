@@ -42,12 +42,24 @@ Language Models}
     \begin{abstract}
         Storytelling is an inherently human creation that brings communities together
         and preserves cultural knowledge. While pre-trained language models
-        excel at extracting topics in higher resource languages, the behavior on low-
-        and medium-resource narratives remains under represented. In this study,
-        we examine whether three open-source models, DeBERTa-v3-base, XLM-RoBERTa-base,
-        and Qwen2.5-7B-Instruct, produce consistent cross-lingual topic representations
-        across 53 low- and medium-resource languages, comparing their embedding geometries
-        against a Latent Dirichlet Allocation (LDA) lexical baseline.
+        excel at extracting topics in high-resource languages, their behavior on low-
+        to medium-resource narratives remains underrepresented. We examine cross-lingual
+        topic consistency across 53 low- and medium-resource languages by
+        comparing DeBERTa-v3 base \citep{he2021debertav3, he2021deberta}, XLM-RoBERTa-base
+        \citep{DBLP:journals/corr/abs-1911-02116}, and zero-instruction Qwen2.5-7B-Instruct
+        \citep{qwen2,qwen2.5} against a 25-topic Latent Dirichlet Allocation (LDA)
+        \citep{blei2003latent} baseline. Our data include spoken ASR transcripts,
+        proverbs, and riddles with severe sample-size imbalances. Across 1,485 language
+        pairs, the models induce markedly different geometries: XLM-RoBERTa exhibits
+        a near degenerate cosine cone (a mean of $0.9912$), Qwen2.5-7B-Instruct shows
+        wide dispersion and peripheral fragmentation (a mean of $0.2184$), and
+        DeBERTa-v3-base yields the highest, although still weak, cluster
+        separation (a mean Silhouette of $0.1856$). Our LDA topic divergence spans
+        from moderate to high dissimilarity (a mean JSD between
+        $0.172\text{ to }0.567$ with Igbo being an outlier), reflecting a mix of
+        linguistic/genre effects and whitespace tokenization artifacts. Our results
+        indicate that raw pooled embeddings can produce a risk of flattening cultural
+        nuances in non-Western narratives.
     \end{abstract}
 
     \section{Introduction}
@@ -251,20 +263,26 @@ Language Models}
         \end{tabular}
     \end{table*}
 
+    It is worth noting that we can see a skew in the number of data provided by
+    the datasets (seen in \autoref{tab:languages}). We can see that we have a maximum
+    entries of 41,833 in Wolaytta and a minimum entries of 5 in Igbo. We can
+    note the asymmetry in the type of data, the data ranges from ASR to proverb/riddle
+    tiers, we can even see duplicate/overlapping labels (e.g. Yoruba vs. Yoruba proverb).
+
     \section{Results}
     \label{sec:results} Using the pairwise LDA metrics can be strongly shaped by
     sample-size imbalances across the corpus. We can see see the spans from small
     proverb subsets such as Igbo ($n=5$) and Rukiga ($n=8$) up to tens of thousands
     of utterances in ASR sets such as Tigrinya ($n=40,856$) and Wolaytta ($n=41,8
     33$). In order to separate the thematic divergence from the finite-sample
-    artifacts, I provide a report correlations between $\log(n)$ and each LDA metric
-    (JSD, Word Pearson $r$, Word CCA, and Doc CCA) alongside stratified
-    comparisons across ASR narratives and proverb/riddle subsets, noting degenerate
-    ceilings such as Igbo ($1.000$). I further evaluate the cross-method
-    alignment by correlating at the language-level usign JSD and Doc CCA against
-    embedding-space cosine similarity and Silhouette scores (\autoref{tab:sil})
-    across DeBERTa \citep{he2021debertav3, he2021deberta}, Qwen, and XLM-RoBERTa \citep{DBLP:journals/corr/abs-1911-02116}
-    to test whether lexical topic agreement tracks contextual geometry.
+    artifacts, I provide a report correlations between each LDA metric (JSD, Word
+    Pearson $r$, Word CCA, and Doc CCA) alongside stratified comparisons across
+    ASR narratives and proverb/riddle subsets, noting degenerate ceilings such as
+    Igbo ($1.000$). I further evaluate the cross-method alignment by correlating
+    at the language-level usign JSD and Doc CCA against embedding-space cosine
+    similarity and Silhouette scores (\autoref{tab:sil}) across DeBERTa \citep{he2021debertav3, he2021deberta},
+    Qwen, and XLM-RoBERTa \citep{DBLP:journals/corr/abs-1911-02116} to test
+    whether lexical topic agreement tracks contextual geometry.
 
     \subsection{Embedding space}
     In \autoref{fig:embedd}, we can see that none of the models have similar embedding
@@ -319,7 +337,7 @@ Language Models}
     average in \autoref{tab:lda_lang_averages} can be explained with the same reason.
     We can see a small collection (only the first 5 topics) of the JSD and
     document CCA in \autoref{fig:heatmap-cca} and \autoref{fig:heatmap-jsd}. For our
-    word CCA averages, we can see that scores ranging from $0.099$ to $0.69$
+    word CCA averages, we can see that scores ranging from $0.099$ to $0. 69$
     indicates a spectrum from negligible correlation to a moderate-to-strong
     linear relationship across your canonical variate pairs. Again, Igbo shows
     some kind of overfitting coming back to the low amount of data. We can see that
