@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 17:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 17:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -772,22 +772,22 @@ Underfull \vbox (badness 4726) has occurred while \output is active []
 
 
 [4]
-Underfull \hbox (badness 1286) in paragraph at lines 319--328
+Underfull \hbox (badness 1286) in paragraph at lines 321--330
 []\T1/ptm/m/n/10.95 (+20) We can see that for the mean JSD spans
  []
 
 
 
 
-LaTeX Warning: Reference `lda' on page 5 undefined on input line 387.
 
+[5]
 
+LaTeX Warning: Reference `lda' on page 6 undefined on input line 391.
 
-[5] (./acl_latex.bbl
+(./acl_latex.bbl
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 15
 .
-
-(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
+ (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -853,6 +853,8 @@ Underfull \hbox (badness 1348) in paragraph at lines 142--147
  []
 
 
+
+[6]
 Underfull \hbox (badness 10000) in paragraph at lines 167--172
 []\T1/ptm/m/n/10 (+20) rukiga-yoruba-datacuration. 2026.  Rukiga-
  []
@@ -879,8 +881,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 167--172
  []
 
 
-
-[6]
 Underfull \hbox (badness 10000) in paragraph at lines 185--190
 []\T1/ptm/m/n/10 (+20) Tamazight-NLP. 2026.  1002-amazigh-
  []
@@ -908,41 +908,41 @@ ace
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<results/multilingual_models_embedding_space(1).png, id=318, 1394.5701pt x 622.
+<results/multilingual_models_embedding_space(1).png, id=343, 1394.5701pt x 622.
 9674pt>
 File: results/multilingual_models_embedding_space(1).png Graphic file (type png
 )
 <use results/multilingual_models_embedding_space(1).png>
 Package pdftex.def Info: results/multilingual_models_embedding_space(1).png  us
-ed on input line 488.
+ed on input line 492.
 (pdftex.def)             Requested size: 1394.56671pt x 622.96588pt.
 
-LaTeX Warning: Float too large for page by 92.45924pt on input line 492.
+LaTeX Warning: Float too large for page by 92.45924pt on input line 496.
 
-<results/cos_sim_heatmaps.pdf, id=319, 446.96013pt x 984.07603pt>
+<results/cos_sim_heatmaps.pdf, id=344, 446.96013pt x 984.07603pt>
 File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
 <use results/cos_sim_heatmaps.pdf>
-Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 496.
+Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 500.
 (pdftex.def)             Requested size: 446.95903pt x 984.07364pt.
 
-LaTeX Warning: Float too large for page by 21.99977pt on input line 500.
+LaTeX Warning: Float too large for page by 21.99977pt on input line 504.
 
-<results/lda_doc_cca_heatmaps.pdf, id=320, 337.62103pt x 788.947pt>
+<results/lda_doc_cca_heatmaps.pdf, id=345, 337.62103pt x 788.947pt>
 File: results/lda_doc_cca_heatmaps.pdf Graphic file (type pdf)
 <use results/lda_doc_cca_heatmaps.pdf>
 Package pdftex.def Info: results/lda_doc_cca_heatmaps.pdf  used on input line 5
-04.
+08.
 (pdftex.def)             Requested size: 337.6202pt x 788.94507pt.
 
-LaTeX Warning: Float too large for page by 22.00409pt on input line 508.
+LaTeX Warning: Float too large for page by 22.00409pt on input line 512.
 
-<results/lda_jsd_heatmaps.pdf, id=321, 337.62103pt x 788.947pt>
+<results/lda_jsd_heatmaps.pdf, id=346, 337.62103pt x 788.947pt>
 File: results/lda_jsd_heatmaps.pdf Graphic file (type pdf)
 <use results/lda_jsd_heatmaps.pdf>
-Package pdftex.def Info: results/lda_jsd_heatmaps.pdf  used on input line 512.
+Package pdftex.def Info: results/lda_jsd_heatmaps.pdf  used on input line 516.
 (pdftex.def)             Requested size: 337.6202pt x 788.94507pt.
 
-LaTeX Warning: Float too large for page by 22.00409pt on input line 516.
+LaTeX Warning: Float too large for page by 22.00409pt on input line 520.
 
 
 
@@ -972,11 +972,11 @@ Package rerunfilecheck Info: File `acl_latex.out' has not changed.
 Here is how much of TeX's memory you used:
  17578 strings out of 473190
  284842 string characters out of 5715801
- 756597 words of memory out of 5000000
+ 758597 words of memory out of 5000000
  40210 multiletter control sequences out of 15000+600000
  606007 words of font info for 260 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,93p,1635b,650s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1635b,646s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></u
@@ -987,10 +987,10 @@ xlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2
 025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-
 dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts
 /type1/urw/times/utmri8a.pfb>
-Output written on acl_latex.pdf (13 pages, 1359028 bytes).
+Output written on acl_latex.pdf (13 pages, 1360324 bytes).
 PDF statistics:
- 618 PDF objects out of 1000 (max. 8388607)
- 418 compressed objects within 5 object streams
+ 647 PDF objects out of 1000 (max. 8388607)
+ 447 compressed objects within 5 object streams
  68 named destinations out of 1000 (max. 500000)
  41615 words of extra memory for PDF output out of 42996 (max. 10000000)
 
