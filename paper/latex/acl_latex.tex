@@ -40,7 +40,14 @@ Language Models}
 \begin{document}
     \maketitle
     \begin{abstract}
-        test
+        Storytelling is an inherently human creation that brings communities together
+        and preserves cultural knowledge. While pre-trained language models
+        excel at extracting topics in higher resource languages, the behavior on low-
+        and medium-resource narratives remains under represented. In this study,
+        we examine whether three open-source models, DeBERTa-v3-base, XLM-RoBERTa-base,
+        and Qwen2.5-7B-Instruct, produce consistent cross-lingual topic representations
+        across 53 low- and medium-resource languages, comparing their embedding geometries
+        against a Latent Dirichlet Allocation (LDA) lexical baseline.
     \end{abstract}
 
     \section{Introduction}
@@ -356,9 +363,9 @@ Language Models}
     Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2}.
 
     When evaluated against the LDA baseline, the models frequently concentrate
-    stories into a single dominant topic, while a JSD score of $0.3759$ between the
-    top two topics reflects moderate thematic overlap alongside distinct cultural
-    and lexical variation. Overall, pre-trained models capture broad regional groupings
+    stories into a single dominant topic. A JSD score of $0.3759$ between the top
+    two topics reflects moderate thematic overlap alongside distinct cultural and
+    lexical variation. Overall, pre-trained models capture broad regional groupings
     across languages, but weak cluster separation and divergent latent spaces
     suggest that relying on raw embeddings or zero-instruction outputs risks
     flattening cultural nuances in low- and medium-resource storytelling. Future
@@ -367,32 +374,30 @@ Language Models}
     mitigate bias in downstream summarization and translation.
 
     \section*{Limitations}
-    There are a few limitations that need to be into consideration. Whitespace tokenization
-    from the LDA model does not perform morphological stemming or script-specific
-    segmentation. The JSD score was evaluated between Topic 0 and Topic 1 on a
-    single language distribution rather than averaged across all $10$ topic
-    pairs and all 24 languages. The last limitations that has came up is mixing spoken
-    ASR transcripts with synthetic children's stories conflates genre/domain effects
-    with language family effects. This mixing would come up in the under-representation
-    of actual story telling, especially with the synthetic. This mixing would
-    not be a good representation of the different span of types of storytelling.
-
-    Looking at the CCA scores, as stated in \autoref{sec:results}, we do see a
-    good amount of languages producing exactly $1.000000$ which could not
-    produce a representation of the linear alignment and correlation between our
-    topics.
+    Several limitations should be noted when interpreting these findings. First,
+    whitespace tokenization in the LDA baseline does not perform morphological
+    stemming or script-specific segmentation. This can inflate vocabulary sparsity
+    in agglutinative or non-Latin scripts. Second, the reported JSD diagnostic of
+    $0.3759$ was evaluated between Topic 0 and Topic 1 on a single language distribution
+    rather than averaged across all topic pairs and all languages. Third, combining
+    spoken ASR transcripts with proverb and riddle collections conflates genre and
+    domain effects with language-family effects, which may under-represent
+    longer-form traditional storytelling. Finally, extreme sample-size
+    disparities produce degenerate $1.000$ CCA ceilings in ultra-low-resource
+    subsets (such as Igbo), preventing reliable estimation of linear topic alignment
+    in those cases.
 
     \section*{Future work}
-    Some future work that would be interesting to conduct is to test some
-    instruction prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather
-    than relying on extracting the raw embeddings/zero-instruction outputs. Another
-    work that could be done is comparing a language specific LDA against a shared
-    multilingual topic baseline model to see whether a topic collapse, e.g. concentration
-    in Topic 1 in as seen in \autoref{lda}, comes from the LDA baseline, centroid
-    assignment, or truely model bias. A final future work would be evaluating downstream
-    impact on low-resource translation and/or summarization. Continuing with
-    this study, looking at how to improve the metrics would provide a better picture
-    if the models show bias for low-/med-resourced languages.
+    Several directions remain for future investigation. First, evaluating targeted
+    instruction prompts on Qwen2.5-7B-Instruct \citep{qwen2.5, qwen2} rather than
+    relying solely on zero-instruction pooled embeddings would clarify how prompting
+    reshapes causal topic geometry. Second would be swapping a non-instruct Qwen
+    model would change the outcome. Third, comparing language-specific LDA
+    models against a shared multilingual topic baseline would help determine
+    whether topic collapse stems from LDA vocabulary sparsity, centroid assignment,
+    or genuine model bias. Finally, measuring downstream performance on low-resource
+    machine translation and summarization would directly connect latent topic
+    alignment to practical cross-lingual utility.
 
     \section*{AI Use}
     Generative AI was used in the production of pseudocode and debugging. AI was used

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 17:28
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 17:35
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -720,13 +720,13 @@ File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 )
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 78--82
+Underfull \hbox (badness 10000) in paragraph at lines 85--89
 [][][]\T1/ptm/m/n/10.95 (+20) Adelani et al.[][] ([][]2022[][]) has de-vel-oped
 
  []
 
 
-Underfull \hbox (badness 2635) in paragraph at lines 78--82
+Underfull \hbox (badness 2635) in paragraph at lines 85--89
 \T1/ptm/m/n/10.95 (+20) MasakhaNEWS which is the largest dataset
  []
 
@@ -738,21 +738,20 @@ ocal/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}
 
 
 ]
+
 <results/embedding_space_pipeline.png, id=116, 1477.52pt x 543.02875pt>
 File: results/embedding_space_pipeline.png Graphic file (type png)
 <use results/embedding_space_pipeline.png>
 Package pdftex.def Info: results/embedding_space_pipeline.png  used on input li
-ne 146.
+ne 153.
 (pdftex.def)             Requested size: 341.43307pt x 125.48228pt.
-
-
 <results/LDA_pipeline.png, id=127, 1296.845pt x 544.0325pt>
 File: results/LDA_pipeline.png Graphic file (type png)
 <use results/LDA_pipeline.png>
-Package pdftex.def Info: results/LDA_pipeline.png  used on input line 161.
+Package pdftex.def Info: results/LDA_pipeline.png  used on input line 168.
 (pdftex.def)             Requested size: 341.43307pt x 143.22987pt.
 
-Underfull \hbox (badness 1688) in paragraph at lines 173--181
+Underfull \hbox (badness 1688) in paragraph at lines 180--188
 [][][]\T1/ptm/m/n/10.95 (+20) Anonymous[][] ([][]2026[][]) is a large mul-ti-li
 n-gual
  []
@@ -762,17 +761,23 @@ n-gual
 [2]
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
 
 [3 <./results/embedding_space_pipeline.png> <./results/LDA_pipeline.png>]
 (./results/cosine_sim.tex)
-Underfull \vbox (badness 4726) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
 
 
 [4]
-Underfull \hbox (badness 1286) in paragraph at lines 321--330
+Underfull \hbox (badness 1286) in paragraph at lines 328--337
 []\T1/ptm/m/n/10.95 (+20) We can see that for the mean JSD spans
  []
 
@@ -780,14 +785,11 @@ Underfull \hbox (badness 1286) in paragraph at lines 321--330
 
 
 
-[5]
-
-LaTeX Warning: Reference `lda' on page 6 undefined on input line 391.
-
-(./acl_latex.bbl
+[5] (./acl_latex.bbl
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 15
 .
- (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -810,6 +812,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--25
  []
 
 
+
+
 Underfull \hbox (badness 2111) in paragraph at lines 47--51
 []\T1/ptm/m/n/10 (+20) Chuma B. Chukwu. 2026.  Ilùbench: Cul-tural
  []
@@ -818,8 +822,6 @@ Underfull \hbox (badness 2111) in paragraph at lines 47--51
 Underfull \hbox (badness 6592) in paragraph at lines 47--51
 \T1/ptm/m/n/10 (+20) reg-is-ter switch-ing in fron-tier lan-guage mod-
  []
-
-
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 103--108
@@ -908,41 +910,41 @@ ace
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<results/multilingual_models_embedding_space(1).png, id=343, 1394.5701pt x 622.
+<results/multilingual_models_embedding_space(1).png, id=338, 1394.5701pt x 622.
 9674pt>
 File: results/multilingual_models_embedding_space(1).png Graphic file (type png
 )
 <use results/multilingual_models_embedding_space(1).png>
 Package pdftex.def Info: results/multilingual_models_embedding_space(1).png  us
-ed on input line 492.
+ed on input line 497.
 (pdftex.def)             Requested size: 1394.56671pt x 622.96588pt.
 
-LaTeX Warning: Float too large for page by 92.45924pt on input line 496.
+LaTeX Warning: Float too large for page by 92.45924pt on input line 501.
 
-<results/cos_sim_heatmaps.pdf, id=344, 446.96013pt x 984.07603pt>
+<results/cos_sim_heatmaps.pdf, id=339, 446.96013pt x 984.07603pt>
 File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
 <use results/cos_sim_heatmaps.pdf>
-Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 500.
+Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 505.
 (pdftex.def)             Requested size: 446.95903pt x 984.07364pt.
 
-LaTeX Warning: Float too large for page by 21.99977pt on input line 504.
+LaTeX Warning: Float too large for page by 21.99977pt on input line 509.
 
-<results/lda_doc_cca_heatmaps.pdf, id=345, 337.62103pt x 788.947pt>
+<results/lda_doc_cca_heatmaps.pdf, id=340, 337.62103pt x 788.947pt>
 File: results/lda_doc_cca_heatmaps.pdf Graphic file (type pdf)
 <use results/lda_doc_cca_heatmaps.pdf>
 Package pdftex.def Info: results/lda_doc_cca_heatmaps.pdf  used on input line 5
-08.
+13.
 (pdftex.def)             Requested size: 337.6202pt x 788.94507pt.
 
-LaTeX Warning: Float too large for page by 22.00409pt on input line 512.
+LaTeX Warning: Float too large for page by 22.00409pt on input line 517.
 
-<results/lda_jsd_heatmaps.pdf, id=346, 337.62103pt x 788.947pt>
+<results/lda_jsd_heatmaps.pdf, id=341, 337.62103pt x 788.947pt>
 File: results/lda_jsd_heatmaps.pdf Graphic file (type pdf)
 <use results/lda_jsd_heatmaps.pdf>
-Package pdftex.def Info: results/lda_jsd_heatmaps.pdf  used on input line 516.
+Package pdftex.def Info: results/lda_jsd_heatmaps.pdf  used on input line 521.
 (pdftex.def)             Requested size: 337.6202pt x 788.94507pt.
 
-LaTeX Warning: Float too large for page by 22.00409pt on input line 520.
+LaTeX Warning: Float too large for page by 22.00409pt on input line 525.
 
 
 
@@ -962,21 +964,17 @@ _jsd_heatmaps.pdf>] [12
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `acl_latex.out' has not changed.
 (rerunfilecheck)             Checksum: CA284B190265BA23362DAE2DA782B8AC;1423.
  ) 
 Here is how much of TeX's memory you used:
- 17578 strings out of 473190
- 284842 string characters out of 5715801
- 758597 words of memory out of 5000000
- 40210 multiletter control sequences out of 15000+600000
- 606007 words of font info for 260 fonts, out of 8000000 for 9000
+ 17574 strings out of 473190
+ 284813 string characters out of 5715801
+ 762597 words of memory out of 5000000
+ 40209 multiletter control sequences out of 15000+600000
+ 605877 words of font info for 258 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,93p,1635b,646s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1635b,642s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></u
@@ -987,10 +985,10 @@ xlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2
 025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-
 dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts
 /type1/urw/times/utmri8a.pfb>
-Output written on acl_latex.pdf (13 pages, 1360324 bytes).
+Output written on acl_latex.pdf (13 pages, 1360269 bytes).
 PDF statistics:
- 647 PDF objects out of 1000 (max. 8388607)
- 447 compressed objects within 5 object streams
+ 646 PDF objects out of 1000 (max. 8388607)
+ 446 compressed objects within 5 object streams
  68 named destinations out of 1000 (max. 500000)
  41615 words of extra memory for PDF output out of 42996 (max. 10000000)
 
