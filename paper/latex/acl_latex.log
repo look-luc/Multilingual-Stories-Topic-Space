@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 14:02
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.3.8)  11 DEC 2026 17:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -761,44 +761,33 @@ n-gual
 
 [2]
 
-(./results/cosine_sim.tex)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
 
 
 [3 <./results/embedding_space_pipeline.png> <./results/LDA_pipeline.png>]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+(./results/cosine_sim.tex)
+Underfull \vbox (badness 4726) has occurred while \output is active []
 
 
-
-
-Overfull \hbox (177.0803pt too wide) in paragraph at lines 295--354
- [][] 
- []
-
-
-LaTeX Warning: Float too large for page by 76.44633pt on input line 354.
-
-
-LaTeX Warning: Reference `lda' on page 4 undefined on input line 358.
-
-
-LaTeX Warning: Reference `tab:cca' on page 4 undefined on input line 362.
-
-
-Underfull \vbox (badness 3803) has occurred while \output is active []
 
 
 
 [4]
+Underfull \hbox (badness 1286) in paragraph at lines 319--328
+[]\T1/ptm/m/n/10.95 (+20) We can see that for the mean JSD spans
+ []
 
 
-LaTeX Warning: Reference `lda' on page 5 undefined on input line 420.
 
-(./acl_latex.bbl
+
+LaTeX Warning: Reference `lda' on page 5 undefined on input line 387.
+
+
+
+[5] (./acl_latex.bbl
 LaTeX Font Info:    Trying to load font information for T1+pcr on input line 15
 .
- (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
+
+(/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Package microtype Info: Loading generic protrusion settings for font family
@@ -821,8 +810,6 @@ Underfull \hbox (badness 10000) in paragraph at lines 19--25
  []
 
 
-
-[5]
 Underfull \hbox (badness 2111) in paragraph at lines 47--51
 []\T1/ptm/m/n/10 (+20) Chuma B. Chukwu. 2026.  Ilùbench: Cul-tural
  []
@@ -831,6 +818,8 @@ Underfull \hbox (badness 2111) in paragraph at lines 47--51
 Underfull \hbox (badness 6592) in paragraph at lines 47--51
 \T1/ptm/m/n/10 (+20) reg-is-ter switch-ing in fron-tier lan-guage mod-
  []
+
+
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 103--108
@@ -864,8 +853,6 @@ Underfull \hbox (badness 1348) in paragraph at lines 142--147
  []
 
 
-
-
 Underfull \hbox (badness 10000) in paragraph at lines 167--172
 []\T1/ptm/m/n/10 (+20) rukiga-yoruba-datacuration. 2026.  Rukiga-
  []
@@ -892,6 +879,8 @@ Underfull \hbox (badness 10000) in paragraph at lines 167--172
  []
 
 
+
+[6]
 Underfull \hbox (badness 10000) in paragraph at lines 185--190
 []\T1/ptm/m/n/10 (+20) Tamazight-NLP. 2026.  1002-amazigh-
  []
@@ -919,46 +908,56 @@ ace
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-<results/multilingual_models_embedding_space(1).png, id=277, 1394.5701pt x 622.
+<results/multilingual_models_embedding_space(1).png, id=318, 1394.5701pt x 622.
 9674pt>
 File: results/multilingual_models_embedding_space(1).png Graphic file (type png
 )
 <use results/multilingual_models_embedding_space(1).png>
 Package pdftex.def Info: results/multilingual_models_embedding_space(1).png  us
-ed on input line 457.
+ed on input line 488.
 (pdftex.def)             Requested size: 1394.56671pt x 622.96588pt.
 
-LaTeX Warning: Float too large for page by 92.45924pt on input line 461.
+LaTeX Warning: Float too large for page by 92.45924pt on input line 492.
 
-<results/cos_sim_heatmaps.pdf, id=278, 446.96013pt x 984.07603pt>
+<results/cos_sim_heatmaps.pdf, id=319, 446.96013pt x 984.07603pt>
 File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
 <use results/cos_sim_heatmaps.pdf>
-Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 465.
+Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 496.
 (pdftex.def)             Requested size: 446.95903pt x 984.07364pt.
 
-LaTeX Warning: Float too large for page by 21.99977pt on input line 469.
+LaTeX Warning: Float too large for page by 21.99977pt on input line 500.
 
-File: results/cos_sim_heatmaps.pdf Graphic file (type pdf)
-<use results/cos_sim_heatmaps.pdf>
-Package pdftex.def Info: results/cos_sim_heatmaps.pdf  used on input line 473.
-(pdftex.def)             Requested size: 446.95903pt x 984.07364pt.
+<results/lda_doc_cca_heatmaps.pdf, id=320, 337.62103pt x 788.947pt>
+File: results/lda_doc_cca_heatmaps.pdf Graphic file (type pdf)
+<use results/lda_doc_cca_heatmaps.pdf>
+Package pdftex.def Info: results/lda_doc_cca_heatmaps.pdf  used on input line 5
+04.
+(pdftex.def)             Requested size: 337.6202pt x 788.94507pt.
 
-LaTeX Warning: Float too large for page by 21.99977pt on input line 477.
+LaTeX Warning: Float too large for page by 22.00409pt on input line 508.
 
+<results/lda_jsd_heatmaps.pdf, id=321, 337.62103pt x 788.947pt>
+File: results/lda_jsd_heatmaps.pdf Graphic file (type pdf)
+<use results/lda_jsd_heatmaps.pdf>
+Package pdftex.def Info: results/lda_jsd_heatmaps.pdf  used on input line 512.
+(pdftex.def)             Requested size: 337.6202pt x 788.94507pt.
 
-
-[6] [7 <./results/multilingual_models_embedding_space(1).png>] [8 <./results/co
-s_sim_heatmaps.pdf>] [9]
-
-
-
-[10
-
-] [11
-
+LaTeX Warning: Float too large for page by 22.00409pt on input line 516.
 
 
-] (./acl_latex.aux (./results/silhouette_table.aux))
+
+
+
+[7
+
+] [8 <./results/multilingual_models_embedding_space(1).png>] [9 <./results/cos_
+sim_heatmaps.pdf>] [10 <./results/lda_doc_cca_heatmaps.pdf>] [11 <./results/lda
+_jsd_heatmaps.pdf>] [12
+
+
+
+] [13] (./acl_latex.aux
+(./results/silhouette_table.aux))
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -971,25 +970,27 @@ Package rerunfilecheck Info: File `acl_latex.out' has not changed.
 (rerunfilecheck)             Checksum: CA284B190265BA23362DAE2DA782B8AC;1423.
  ) 
 Here is how much of TeX's memory you used:
- 17558 strings out of 473190
- 284214 string characters out of 5715801
- 777466 words of memory out of 5000000
- 40193 multiletter control sequences out of 15000+600000
+ 17578 strings out of 473190
+ 284842 string characters out of 5715801
+ 756597 words of memory out of 5000000
+ 40210 multiletter control sequences out of 15000+600000
  606007 words of font info for 260 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,15n,93p,1635b,620s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,15n,93p,1635b,650s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb
-></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><
-/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></
-usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/loca
-l/texlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texli
-ve/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/te
-xmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/f
-onts/type1/urw/times/utmri8a.pfb>
-Output written on acl_latex.pdf (11 pages, 1304043 bytes).
+></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb><
+/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></u
+sr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></us
+r/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/
+local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/te
+xlive/2025/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/local/texlive/2
+025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-
+dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts
+/type1/urw/times/utmri8a.pfb>
+Output written on acl_latex.pdf (13 pages, 1359028 bytes).
 PDF statistics:
- 487 PDF objects out of 1000 (max. 8388607)
- 370 compressed objects within 4 object streams
- 65 named destinations out of 1000 (max. 500000)
- 41605 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 618 PDF objects out of 1000 (max. 8388607)
+ 418 compressed objects within 5 object streams
+ 68 named destinations out of 1000 (max. 500000)
+ 41615 words of extra memory for PDF output out of 42996 (max. 10000000)
 
